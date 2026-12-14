@@ -1,7 +1,9 @@
 # TWAT-Cache TODO List
+
 <!-- this_file: TODO.md -->
 
 ## Documentation Infrastructure
+
 - [ ] Add mkdocs dependencies to pyproject.toml dev group
 - [ ] Create src_docs directory structure with all subdirectories
 - [ ] Create index.md landing page with project overview
@@ -35,6 +37,7 @@
 - [ ] Set up mike for multi-version documentation
 
 ## Type Hints Enhancement
+
 - [ ] Add type hints to all functions in decorators.py
 - [ ] Add type hints to all functions in config.py
 - [ ] Add type hints to all functions in context.py
@@ -47,6 +50,7 @@
 - [ ] Create py.typed marker file for PEP 561
 
 ## Docstring Standardization
+
 - [ ] Add module docstrings to all Python files
 - [ ] Add Google-style docstrings to all classes
 - [ ] Add docstrings to all public methods
@@ -57,6 +61,7 @@
 - [ ] Add usage examples to decorator docstrings
 
 ## Code Refactoring
+
 - [ ] Extract complex decorator logic into helper functions
 - [ ] Consolidate duplicate validation code
 - [ ] Improve error messages with helpful context
@@ -67,6 +72,7 @@
 - [ ] Extract constants to dedicated module
 
 ## Logging Enhancement
+
 - [ ] Add structured logging throughout codebase
 - [ ] Implement DEBUG level logging for cache operations
 - [ ] Add INFO level logging for configuration changes
@@ -77,6 +83,7 @@
 - [ ] Create logging configuration options
 
 ## Error Handling
+
 - [ ] Create comprehensive exception hierarchy
 - [ ] Add specific exceptions for each error type
 - [ ] Implement retry logic for transient failures
@@ -87,6 +94,7 @@
 - [ ] Add timeout handling for all operations
 
 ## Test Coverage Expansion
+
 - [ ] Achieve 95% test coverage for decorators.py
 - [ ] Achieve 95% test coverage for config.py
 - [ ] Achieve 95% test coverage for context.py
@@ -99,6 +107,7 @@
 - [ ] Test Python 3.10, 3.11, 3.12 compatibility
 
 ## Test Infrastructure
+
 - [ ] Reorganize tests into unit/integration/performance
 - [ ] Create reusable test fixtures
 - [ ] Add parameterized tests for all engines
@@ -109,6 +118,7 @@
 - [ ] Create performance measurement utilities
 
 ## CI/CD Improvements
+
 - [ ] Add matrix testing for Python versions
 - [ ] Add OS compatibility testing
 - [ ] Configure codecov integration
@@ -119,6 +129,7 @@
 - [ ] Add release candidate testing
 
 ## Feature Development
+
 - [ ] Implement Redis cache engine
 - [ ] Implement Memcached engine
 - [ ] Add S3 backend support
@@ -131,6 +142,7 @@
 - [ ] Implement cache tagging
 
 ## Developer Experience
+
 - [ ] Create CLI tool for cache inspection
 - [ ] Add debug mode with verbose logging
 - [ ] Create cache visualization tools
@@ -139,6 +151,7 @@
 - [ ] Create VS Code extension snippet
 
 ## Plugin System
+
 - [ ] Design plugin architecture
 - [ ] Create plugin discovery mechanism
 - [ ] Define plugin API specification
@@ -147,6 +160,7 @@
 - [ ] Add plugin testing framework
 
 ## Integration Libraries
+
 - [ ] Create FastAPI middleware
 - [ ] Implement Django cache backend
 - [ ] Create Flask-Caching adapter
@@ -154,6 +168,7 @@
 - [ ] Implement SQLAlchemy integration
 
 ## Quality Tools
+
 - [ ] Configure Ruff with project rules
 - [ ] Set up mypy in strict mode
 - [ ] Configure pre-commit hooks
@@ -162,6 +177,7 @@
 - [ ] Configure spell checking for docs
 
 ## Community Resources
+
 - [ ] Create project logo
 - [ ] Set up Discord/Slack channel
 - [ ] Create contributor recognition system
@@ -170,28 +186,29 @@
 - [ ] Prepare conference talk
 
 ## Legacy Phase Tasks (From Original TODO.md)
-- [X] **Phase 1: Core Simplification & Decoupling**
-    - [X] Deprecate/Remove `backend_selector.py` and `hybrid_cache.py`
-    - [X] Consolidate Backend Selection Logic
-    - [X] Simplify Decorators in `decorators.py`
-    - [X] Standardize TTL Handling in Engines
-    - [X] Clarify/Remove `CacheEngine` from `engines/base.py`
-- [X] **Phase 1.5: Remove Non-MVP Features & Address Critical Test Issues**
-    - [X] Remove Redis Support
-    - [X] Remove `test_safe_key_serializer`
-    - [X] Fix Critical Bug in `FunctoolsCacheEngine`
-    - [X] Fix Critical Bug in `context.py`
-    - [X] Fix `AioCacheEngine` import issue
-    - [X] Fix `CacheToolsEngine` and `CacheBoxEngine` TTL constructor issue
+
+- [x] **Phase 1: Core Simplification & Decoupling**
+  - [x] Deprecate/Remove `backend_selector.py` and `hybrid_cache.py`
+  - [x] Consolidate Backend Selection Logic
+  - [x] Simplify Decorators in `decorators.py`
+  - [x] Standardize TTL Handling in Engines
+  - [x] Clarify/Remove `CacheEngine` from `engines/base.py`
+- [x] **Phase 1.5: Remove Non-MVP Features & Address Critical Test Issues**
+  - [x] Remove Redis Support
+  - [x] Remove `test_safe_key_serializer`
+  - [x] Fix Critical Bug in `FunctoolsCacheEngine`
+  - [x] Fix Critical Bug in `context.py`
+  - [x] Fix `AioCacheEngine` import issue
+  - [x] Fix `CacheToolsEngine` and `CacheBoxEngine` TTL constructor issue
 - [ ] **Phase 2: Configuration and API Refinement**
-    - [ ] Remove `cache_type` field from `CacheConfig`
-    - [ ] Remove non-MVP fields from `CacheConfig`
-    - [ ] Review `cache.py` for compatibility
-    - [ ] Refine `__init__.py` exports
+  - [ ] Remove `cache_type` field from `CacheConfig`
+  - [ ] Remove non-MVP fields from `CacheConfig`
+  - [ ] Review `cache.py` for compatibility
+  - [ ] Refine `__init__.py` exports
 - [ ] **Phase 3: Focusing on MVP Backends**
-    - [ ] Ensure `FunctoolsCacheEngine` robustness
-    - [ ] Ensure `DiskCacheEngine` robustness
-    - [ ] Ensure `AioCacheEngine` robustness
+  - [ ] Ensure `FunctoolsCacheEngine` robustness
+  - [ ] Ensure `DiskCacheEngine` robustness
+  - [ ] Ensure `AioCacheEngine` robustness
 - [ ] **Phase 4: Documentation and Testing**
-    - [ ] Update tests for API changes
-    - [ ] Update documentation for removed features
+  - [ ] Update tests for API changes
+  - [ ] Update documentation for removed features

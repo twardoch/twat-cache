@@ -4,47 +4,43 @@
 
 _**User**_
 
-Check  and implement
+Check and implement
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
 Let me help analyze and implement the intercut TODO items. First, I'll read through the project files to understand the current state.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/decorators.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me check the lru.py module to verify its implementation:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/lru.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me analyze the TODO items and implement them one by one:
 
 1. First, I'll rename `scache` to `mcache` and implement `ucache`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -92,19 +88,17 @@ _****_
   def bcache(
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
-
-
----
+______________________________________________________________________
 
 _**User**_
 
 we have ucache in @cache.py but it should be in @decorators.py so move and adjust
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
@@ -112,11 +106,11 @@ I notice that we have two implementations of `ucache` - one in `cache.py` and on
 
 1. First, I'll move the `CacheSettings` class and adjust the `ucache` implementation in `decorators.py`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
-```diff
+````diff
   # this_file: src/twat_cache/decorators.py
   
 + from dataclasses import dataclass
@@ -277,21 +271,19 @@ _****_
       )
 -     return engine.cache
   
-```
+````
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now I'll update `cache.py` to remove the duplicated code and import from decorators:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
-```diff
+````diff
   
   """
 - Main cache decorator interface.
@@ -394,21 +386,19 @@ _****_
 -     return decorator
   
   
-```
+````
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I've made the following changes:
 
 1. Moved the complete `ucache` implementation and `CacheSettings` class to `decorators.py`
-2. Updated `cache.py` to import from decorators and focus on cache management functions
-3. Made all specialized decorators (`mcache`, `bcache`, `fcache`) use `ucache` internally
-4. Added proper type hints and docstrings throughout
-5. Added `cache_type` to `CacheSettings` to support all use cases
+1. Updated `cache.py` to import from decorators and focus on cache management functions
+1. Made all specialized decorators (`mcache`, `bcache`, `fcache`) use `ucache` internally
+1. Added proper type hints and docstrings throughout
+1. Added `cache_type` to `CacheSettings` to support all use cases
 
 Wait, but let me do some critical reasoning:
 
@@ -416,9 +406,9 @@ Wait, but let me do some critical reasoning:
    - We should standardize on using the manager pattern throughout
    - Let me fix that in decorators.py
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from loguru import logger
@@ -429,79 +419,68 @@ _****_
   F = TypeVar("F", bound=Callable[..., Any])
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 The changes look good. Now we have:
 
 1. A single source of truth for cache decorators in `decorators.py`
-2. A unified configuration system with `CacheSettings`
-3. A consistent use of the engine manager pattern
-4. Specialized decorators (`mcache`, `bcache`, `fcache`) that are just convenient wrappers around `ucache`
-5. Cache management functions (`clear_cache`, `get_stats`) in `cache.py`
+1. A unified configuration system with `CacheSettings`
+1. A consistent use of the engine manager pattern
+1. Specialized decorators (`mcache`, `bcache`, `fcache`) that are just convenient wrappers around `ucache`
+1. Cache management functions (`clear_cache`, `get_stats`) in `cache.py`
 
 The code is now more maintainable and follows better architectural patterns. The `ucache` decorator serves as the main interface, while specialized decorators provide convenient shortcuts for common use cases.
 
----
+______________________________________________________________________
 
 _**User**_
 
 @decorators.py @cache.py @config.py We have CacheSettings, CacheConfig, wtf?
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
 Ah, good catch! We have a confusing duplication of cache configuration classes:
 
 1. `CacheSettings` in `decorators.py` (dataclass)
-2. `CacheConfig` in `config.py` (Pydantic model)
-3. `CacheConfigProtocol` in `types.py` (protocol)
+1. `CacheConfig` in `config.py` (Pydantic model)
+1. `CacheConfigProtocol` in `types.py` (protocol)
 
 This is messy and violates DRY. Let's consolidate this properly:
 
 1. First, let me check the protocol definition:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/types.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now I see the full picture. We have:
 
 1. `CacheConfigProtocol` in `types.py` - the interface definition
-2. `CacheConfig` in `config.py` - the Pydantic implementation with validation
-3. `CacheSettings` in `decorators.py` - a redundant dataclass implementation
+1. `CacheConfig` in `config.py` - the Pydantic implementation with validation
+1. `CacheSettings` in `decorators.py` - a redundant dataclass implementation
 
 Let's consolidate this properly:
 
 1. First, let's update `decorators.py` to use the Pydantic `CacheConfig`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
+_\*\*\*\*_
 
----
+______________________________________________________________________
 
-_****_
-
-
-
----
-
-
-
----
-
+______________________________________________________________________

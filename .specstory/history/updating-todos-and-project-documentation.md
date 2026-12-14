@@ -4,9 +4,9 @@
 
 _**User**_
 
-Read @TODO.md from 2.1.4. onwards. Rewrite that section, mark what's done, update @LOG.md 
+Read @TODO.md from 2.1.4. onwards. Rewrite that section, mark what's done, update @LOG.md
 
-As you develop, run 
+As you develop, run
 
 ```
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -14,61 +14,58 @@ uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run
 
 then continue on what's still TODO
 
-
----
+______________________________________________________________________
 
 _**Assistant**_
 
 I'll help you with this task. First, let me search for the TODO.md file and read its contents.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 <details>
             <summary>Searched codebase "TODO.md" • **25** results</summary>
-        
-| File | Lines |
-|------|-------|
-| `TODO.md` | L1-40 |
+
+| File                                                                        | Lines      |
+| --------------------------------------------------------------------------- | ---------- |
+| `TODO.md`                                                                   | L1-40      |
 | `.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1028-1095 |
-| `TODO.md` | L40-82 |
-| `.specstory/history/project-documentation-and-command-execution.md` | L6754-6780 |
+| `TODO.md`                                                                   | L40-82     |
+| `.specstory/history/project-documentation-and-command-execution.md`         | L6754-6780 |
 | `.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1194-1236 |
-| `LOG.md` | L155-212 |
-| `TODO.md` | L82-143 |
-| `.specstory/history/project-documentation-and-command-execution.md` | L1848-1920 |
-| `.specstory/history/todo-list-update-and-progress-logging.md` | L182-257 |
-| `.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L970-1028 |
-| `.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1-24 |
-| `.specstory/history/project-documentation-and-command-execution.md` | L6670-6754 |
-| `.specstory/history/todo-list-update-and-progress-logging.md` | L1-64 |
-| `.specstory/history/todo-list-update-and-progress-logging.md` | L257-322 |
-| `.specstory/history/todo-list-update-and-progress-logging.md` | L322-369 |
-| `.specstory/history/todo-list-update-and-progress-logging.md` | L126-182 |
-| `.specstory/history/implementing-todo-item.md` | L1-318 |
-| `.specstory/history/todo-list-update-and-progress-logging.md` | L64-126 |
-| `LOG.md` | L118-155 |
-| `.specstory/history/project-documentation-and-command-execution.md` | L1737-1848 |
-| `LOG.md` | L212-218 |
-| `.specstory/history/project-documentation-and-command-execution.md` | L1920-1993 |
-| `.specstory/history/project-documentation-and-command-execution.md` | L1-129 |
+| `LOG.md`                                                                    | L155-212   |
+| `TODO.md`                                                                   | L82-143    |
+| `.specstory/history/project-documentation-and-command-execution.md`         | L1848-1920 |
+| `.specstory/history/todo-list-update-and-progress-logging.md`               | L182-257   |
+| `.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L970-1028  |
+| `.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1-24      |
+| `.specstory/history/project-documentation-and-command-execution.md`         | L6670-6754 |
+| `.specstory/history/todo-list-update-and-progress-logging.md`               | L1-64      |
+| `.specstory/history/todo-list-update-and-progress-logging.md`               | L257-322   |
+| `.specstory/history/todo-list-update-and-progress-logging.md`               | L322-369   |
+| `.specstory/history/todo-list-update-and-progress-logging.md`               | L126-182   |
+| `.specstory/history/implementing-todo-item.md`                              | L1-318     |
+| `.specstory/history/todo-list-update-and-progress-logging.md`               | L64-126    |
+| `LOG.md`                                                                    | L118-155   |
+| `.specstory/history/project-documentation-and-command-execution.md`         | L1737-1848 |
+| `LOG.md`                                                                    | L212-218   |
+| `.specstory/history/project-documentation-and-command-execution.md`         | L1920-1993 |
+| `.specstory/history/project-documentation-and-command-execution.md`         | L1-129     |
 | `.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1095-1131 |
-| `.specstory/history/implementing-todo-item.md` | L6092-6168 |
+| `.specstory/history/implementing-todo-item.md`                              | L6092-6168 |
 
 </details>
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I'll help you update the TODO.md and LOG.md files, and then continue with the remaining tasks. First, let me analyze what's been done and what's still pending.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -1065,62 +1062,58 @@ CacheConfig() takes no arguments                                          ======
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Based on the test results and code analysis, let me update the TODO.md and LOG.md files to reflect the current state and what needs to be fixed. First, let me check the CacheConfig implementation since that's causing many test failures.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 <details>
             <summary>Searched codebase "class CacheConfig" • **25** results</summary>
-        
-| File | Lines |
-|------|-------|
-| `DEPENDENCIES.txt` | L1953-2015 |
-| `src/twat_cache/config.py` | L94-161 |
-| `src/twat_cache/engines/cachetools.py` | L1-63 |
-| `src/twat_cache/engines/cachebox.py` | L1-72 |
-| `DEPENDENCIES.txt` | L1893-1953 |
-| `src/twat_cache/config.py` | L73-94 |
-| `DEPENDENCIES.txt` | L1624-1660 |
-| `.specstory/history/project-documentation-and-command-execution.md` | L5002-5063 |
-| `src/twat_cache/config.py` | L161-210 |
-| `.specstory/history/project-review-and-implementation.md` | L119-183 |
-| `src/twat_cache/engines/diskcache.py` | L1-64 |
-| `tests/test_config.py` | L45-64 |
-| `src/twat_cache/config.py` | L1-73 |
-| `DEPENDENCIES.txt` | L1786-1838 |
-| `tests/test_config.py` | L170-185 |
-| `src/twat_cache/engines/aiocache.py` | L1-54 |
-| `DEPENDENCIES.txt` | L7370-7445 |
-| `.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1357-1420 |
-| `tests/test_config.py` | L117-150 |
-| `src/twat_cache/engines/base.py` | L67-130 |
-| `.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L321-361 |
-| `DEPENDENCIES.txt` | L9808-9874 |
-| `.specstory/history/running-lint-fix-command.md` | L2550-2615 |
-| `DEPENDENCIES.txt` | L10276-10330 |
-| `src/twat_cache/types.py` | L1-68 |
+
+| File                                                                        | Lines        |
+| --------------------------------------------------------------------------- | ------------ |
+| `DEPENDENCIES.txt`                                                          | L1953-2015   |
+| `src/twat_cache/config.py`                                                  | L94-161      |
+| `src/twat_cache/engines/cachetools.py`                                      | L1-63        |
+| `src/twat_cache/engines/cachebox.py`                                        | L1-72        |
+| `DEPENDENCIES.txt`                                                          | L1893-1953   |
+| `src/twat_cache/config.py`                                                  | L73-94       |
+| `DEPENDENCIES.txt`                                                          | L1624-1660   |
+| `.specstory/history/project-documentation-and-command-execution.md`         | L5002-5063   |
+| `src/twat_cache/config.py`                                                  | L161-210     |
+| `.specstory/history/project-review-and-implementation.md`                   | L119-183     |
+| `src/twat_cache/engines/diskcache.py`                                       | L1-64        |
+| `tests/test_config.py`                                                      | L45-64       |
+| `src/twat_cache/config.py`                                                  | L1-73        |
+| `DEPENDENCIES.txt`                                                          | L1786-1838   |
+| `tests/test_config.py`                                                      | L170-185     |
+| `src/twat_cache/engines/aiocache.py`                                        | L1-54        |
+| `DEPENDENCIES.txt`                                                          | L7370-7445   |
+| `.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1357-1420   |
+| `tests/test_config.py`                                                      | L117-150     |
+| `src/twat_cache/engines/base.py`                                            | L67-130      |
+| `.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L321-361     |
+| `DEPENDENCIES.txt`                                                          | L9808-9874   |
+| `.specstory/history/running-lint-fix-command.md`                            | L2550-2615   |
+| `DEPENDENCIES.txt`                                                          | L10276-10330 |
+| `src/twat_cache/types.py`                                                   | L1-68        |
 
 </details>
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see the issue. The `CacheConfig` class in `src/twat_cache/config.py` needs to be updated to properly handle field aliases and implement the abstract base class. Let me fix that first:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
               raise ValueError(msg)
@@ -1137,17 +1130,15 @@ _****_
   class GlobalConfig(BaseSettings):
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let me update the LOG.md file to reflect these changes:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -1206,19 +1197,15 @@ _****_
      - Need stress tests for memory limits and eviction policies
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let me update the TODO.md file to reflect the current state:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
     + **2.1.5.** Fix failing tests and complete test coverage:
@@ -1237,19 +1224,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the tests again to see what's still failing:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e .[all,dev,test]; hatch run test;
@@ -2271,81 +2254,79 @@ CacheConfig() takes no arguments
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me analyze the test failures and make the necessary fixes. First, let's look at the main issues:
 
 1. `CacheConfig` initialization issues:
+
    - Error: `TypeError: CacheConfig() takes no arguments`
    - This indicates we need to properly set up field initialization in the Pydantic model
 
-2. Cache validation issues:
+1. Cache validation issues:
+
    - Error: `AttributeError: 'dict' object has no attribute 'validate'`
    - Error: `AttributeError: 'CacheConfig' object has no attribute 'validate_maxsize'`
    - We need to implement proper validation methods
 
-3. Cache engine issues:
+1. Cache engine issues:
+
    - Error: `AttributeError: 'FunctoolsCacheEngine' object has no attribute '_cache'`
    - Stats tracking not working correctly (hits/misses)
    - List handling issues: `TypeError: unhashable type: 'list'`
 
 Let's fix these issues one by one. First, let's look at the `CacheConfig` class:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/config.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let's also check the base class:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/types.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's check the FunctoolsCacheEngine implementation:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/functools.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Based on the code analysis, here are the issues and fixes needed:
 
 1. `CacheConfig` initialization:
+
    - The issue is that we're using field aliases but not properly handling them in the Pydantic model
    - We need to update the model to properly handle field initialization
 
-2. Cache validation:
+1. Cache validation:
+
    - The `validate_maxsize` method is missing
    - We need to implement proper validation methods
 
-3. Cache engine issues:
+1. Cache engine issues:
+
    - The `_cache` attribute is not properly initialized
    - Stats tracking needs to be fixed
    - Need to handle unhashable types like lists
@@ -2354,9 +2335,9 @@ Let's make these fixes one by one:
 
 1. First, let's fix the `CacheConfig` class:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       maxsize_field: int | None = Field(
@@ -2428,17 +2409,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 2. Now let's fix the `FunctoolsCacheEngine` class to properly handle stats and unhashable types:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
           self._hits = 0
@@ -2517,19 +2496,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 3. Let's fix the linter errors in the `FunctoolsCacheEngine` class:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -2540,19 +2515,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 4. Let's fix the `GlobalConfig` class to properly handle environment variables and path conversion:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
           env="TWAT_CACHE_DEBUG",
@@ -2592,19 +2563,15 @@ _****_
                   rotation="10 MB",
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the tests again to see if we've fixed the issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e .[all,dev,test]; hatch run test;
@@ -3555,21 +3522,19 @@ CacheConfig() takes no arguments
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 We still have several issues to fix:
 
 1. `CacheConfig` initialization is still failing:
+
    - The error `TypeError: CacheConfig() takes no arguments` suggests we need to fix the field initialization
    - We need to update the model to properly handle field initialization with Pydantic v2
 
-2. Cache engine issues:
+1. Cache engine issues:
+
    - The `_cache` attribute is being accessed but doesn't exist
    - Stats tracking is not working correctly
    - Cache hits/misses are not being counted properly
@@ -3578,9 +3543,9 @@ Let's fix these issues:
 
 1. First, let's fix the `CacheConfig` class again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       """
@@ -3639,19 +3604,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 2. Now let's fix the `FunctoolsCacheEngine` class:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
           self._misses = 0
@@ -3685,21 +3646,15 @@ _****_
           self._misses = 0
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 3. Let's fix the `GlobalConfig` class to properly handle environment variables:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       )
@@ -3729,21 +3684,15 @@ _****_
       def get_cache_config(
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the tests again to see if we've fixed the issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e .[all,dev,test]; hatch run test;
@@ -4737,23 +4686,19 @@ CacheConfig() takes no arguments
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 We still have several issues to fix:
 
 1. `CacheConfig` initialization is still failing:
+
    - The error `TypeError: CacheConfig() takes no arguments` suggests we need to fix the model initialization
    - We need to make sure the model properly handles field initialization with Pydantic v2
 
-2. Cache engine issues:
+1. Cache engine issues:
+
    - The `_cache` attribute is being accessed but doesn't exist
    - Stats tracking is not working correctly
    - Cache hits/misses are not being counted properly
@@ -4762,9 +4707,9 @@ Let's fix these issues:
 
 1. First, let's fix the `CacheConfig` class again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       for cache configuration settings.
@@ -4789,21 +4734,15 @@ _****_
   class GlobalConfig(BaseSettings):
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 2. Let's fix the `GlobalConfig` class:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       defaults and environment variable configuration.
@@ -4834,23 +4773,15 @@ _****_
           self,
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 3. Let's fix the `FunctoolsCacheEngine` class:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -4862,21 +4793,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the tests again to see if we've fixed the issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e .[all,dev,test]; hatch run test;
@@ -5870,52 +5795,51 @@ CacheConfig() takes no arguments
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see several categories of issues that need to be fixed:
 
 1. CacheConfig initialization issues:
+
 - `TypeError: CacheConfig() takes no arguments` in multiple tests
 - Fields not being properly set (maxsize, folder_name, etc.)
 
 2. Validation issues:
+
 - `AttributeError: 'dict' object has no attribute 'validate'`
 - Validation methods not working as expected
 
 3. Cache engine issues:
+
 - `AttributeError: 'FunctoolsCacheEngine' object has no attribute '_cache'`
 - Stats tracking not working (hits/misses not incrementing)
 - Cache key handling issues
 
 Let's fix these issues one by one. First, let's look at the CacheConfig class:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/config.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's fix the CacheConfig class to properly handle initialization and validation. The main issues are:
 
 1. The class needs to properly handle field initialization
-2. The validation methods need to be integrated with Pydantic's validation system
-3. The type hints and field definitions need to be updated
+1. The validation methods need to be integrated with Pydantic's validation system
+1. The type hints and field definitions need to be updated
 
 Let me make these changes:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -6007,17 +5931,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's fix the GlobalConfig class to properly handle Path objects and validation:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
           default=1000,
@@ -6095,31 +6017,27 @@ _****_
                   rotation="10 MB",
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's fix the FunctoolsCacheEngine class to properly handle cache statistics and key management:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/functools.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me fix the FunctoolsCacheEngine class to properly handle cache statistics and key management:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from functools import lru_cache
@@ -6207,17 +6125,10 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
-
-
-
----
-
-
-
----
-
+______________________________________________________________________

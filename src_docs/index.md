@@ -34,28 +34,28 @@ TWAT-Cache is a versatile and high-performance Python library that simplifies ca
 <div class="grid cards" markdown>
 
 - :material-speedometer: **High Performance**
-    
-    Minimal overhead with support for multiple high-performance backends including Rust-based engines
+
+  Minimal overhead with support for multiple high-performance backends including Rust-based engines
 
 - :material-puzzle: **Multiple Backends**
-    
-    Choose from in-memory, disk-based, file-based, or async caching with automatic fallback
+
+  Choose from in-memory, disk-based, file-based, or async caching with automatic fallback
 
 - :material-cog: **Flexible Configuration**
-    
-    Fine-grained control over cache size, TTL, eviction policies, and compression
+
+  Fine-grained control over cache size, TTL, eviction policies, and compression
 
 - :material-api: **Simple API**
-    
-    One decorator to rule them all - just add `@ucache` to your functions
+
+  One decorator to rule them all - just add `@ucache` to your functions
 
 - :material-sync: **Async Support**
-    
-    First-class support for async/await with dedicated async cache decorators
+
+  First-class support for async/await with dedicated async cache decorators
 
 - :material-shield-check: **Type Safe**
-    
-    Full type hints and runtime validation with Pydantic
+
+  Full type hints and runtime validation with Pydantic
 
 </div>
 
@@ -63,27 +63,33 @@ TWAT-Cache is a versatile and high-performance Python library that simplifies ca
 
 === "Basic"
 
-    ```bash
-    pip install twat-cache
-    ```
-    
-    Includes in-memory and disk caching capabilities.
+````
+```bash
+pip install twat-cache
+```
+
+Includes in-memory and disk caching capabilities.
+````
 
 === "With All Backends"
 
-    ```bash
-    pip install "twat-cache[all]"
-    ```
-    
-    Includes all optional backends for maximum flexibility.
+````
+```bash
+pip install "twat-cache[all]"
+```
+
+Includes all optional backends for maximum flexibility.
+````
 
 === "Development"
 
-    ```bash
-    pip install "twat-cache[dev,test]"
-    ```
-    
-    Includes development and testing tools.
+````
+```bash
+pip install "twat-cache[dev,test]"
+```
+
+Includes development and testing tools.
+````
 
 ## 🎯 Quick Start
 
@@ -171,20 +177,20 @@ graph LR
 <div class="grid cards" markdown>
 
 - :material-rocket-launch: **[Getting Started](getting-started.md)**
-    
-    Install TWAT-Cache and create your first cached function in 5 minutes
+
+  Install TWAT-Cache and create your first cached function in 5 minutes
 
 - :material-book-open-variant: **[User Guide](user-guide/index.md)**
-    
-    Learn about decorators, configuration, and advanced features
+
+  Learn about decorators, configuration, and advanced features
 
 - :material-api: **[API Reference](api/index.md)**
-    
-    Detailed documentation of all classes and functions
+
+  Detailed documentation of all classes and functions
 
 - :material-test-tube: **[Examples](examples/index.md)**
-    
-    Real-world examples and best practices
+
+  Real-world examples and best practices
 
 </div>
 
@@ -196,7 +202,7 @@ We welcome contributions! Check out our [Developer Guide](dev-guide/contributing
 
 TWAT-Cache is released under the MIT License. See the [LICENSE](https://github.com/twat-framework/twat-cache/blob/main/LICENSE) file for details.
 
----
+______________________________________________________________________
 
 <div align="center">
   <p>Built with ❤️ by the TWAT Framework Team</p>

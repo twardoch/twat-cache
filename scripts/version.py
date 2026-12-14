@@ -24,7 +24,7 @@ def get_current_version() -> Optional[str]:
         if result.returncode == 0:
             tag = result.stdout.strip()
             # Extract version from tag (remove 'v' prefix if present)
-            if tag.startswith('v'):
+            if tag.startswith("v"):
                 return tag[1:]
             return tag
     except Exception:
@@ -35,12 +35,12 @@ def get_current_version() -> Optional[str]:
 def get_next_version(current: str, bump_type: str = "patch") -> str:
     """Calculate the next version based on current version and bump type."""
     # Parse semantic version
-    match = re.match(r'^(\d+)\.(\d+)\.(\d+)(?:-(.+))?$', current)
+    match = re.match(r"^(\d+)\.(\d+)\.(\d+)(?:-(.+))?$", current)
     if not match:
         raise ValueError(f"Invalid version format: {current}")
-    
+
     major, minor, patch = map(int, match.groups()[:3])
-    
+
     if bump_type == "major":
         return f"{major + 1}.0.0"
     elif bump_type == "minor":
@@ -54,10 +54,10 @@ def get_next_version(current: str, bump_type: str = "patch") -> str:
 def create_tag(version: str, message: str = None) -> bool:
     """Create a new git tag for the given version."""
     tag = f"v{version}"
-    
+
     if message is None:
         message = f"Release version {version}"
-    
+
     try:
         # Create annotated tag
         run_cmd(f'git tag -a {tag} -m "{message}"')
@@ -71,7 +71,7 @@ def create_tag(version: str, message: str = None) -> bool:
 def push_tag(version: str) -> bool:
     """Push a tag to remote repository."""
     tag = f"v{version}"
-    
+
     try:
         run_cmd(f"git push origin {tag}")
         print(f"Pushed tag: {tag}")
@@ -93,67 +93,72 @@ def list_tags() -> list:
 def main():
     """Main CLI interface."""
     import argparse
-    
+
     parser = argparse.ArgumentParser(description="Version management for twat-cache")
-    subparsers = parser.add_subparsers(dest='command', help='Available commands')
-    
+    subparsers = parser.add_subparsers(dest="command", help="Available commands")
+
     # Current version
-    subparsers.add_parser('current', help='Show current version')
-    
+    subparsers.add_parser("current", help="Show current version")
+
     # Next version
-    next_parser = subparsers.add_parser('next', help='Calculate next version')
-    next_parser.add_argument('bump_type', choices=['major', 'minor', 'patch'], 
-                            default='patch', nargs='?', help='Type of version bump')
-    
+    next_parser = subparsers.add_parser("next", help="Calculate next version")
+    next_parser.add_argument(
+        "bump_type",
+        choices=["major", "minor", "patch"],
+        default="patch",
+        nargs="?",
+        help="Type of version bump",
+    )
+
     # Create tag
-    tag_parser = subparsers.add_parser('tag', help='Create a new version tag')
-    tag_parser.add_argument('version', help='Version to tag')
-    tag_parser.add_argument('-m', '--message', help='Tag message')
-    
+    tag_parser = subparsers.add_parser("tag", help="Create a new version tag")
+    tag_parser.add_argument("version", help="Version to tag")
+    tag_parser.add_argument("-m", "--message", help="Tag message")
+
     # Push tag
-    push_parser = subparsers.add_parser('push', help='Push version tag to remote')
-    push_parser.add_argument('version', help='Version to push')
-    
+    push_parser = subparsers.add_parser("push", help="Push version tag to remote")
+    push_parser.add_argument("version", help="Version to push")
+
     # List tags
-    subparsers.add_parser('list', help='List all version tags')
-    
+    subparsers.add_parser("list", help="List all version tags")
+
     args = parser.parse_args()
-    
-    if args.command == 'current':
+
+    if args.command == "current":
         version = get_current_version()
         if version:
             print(version)
         else:
             print("No version tags found")
             sys.exit(1)
-    
-    elif args.command == 'next':
+
+    elif args.command == "next":
         current = get_current_version()
         if not current:
             print("0.1.0")  # Initial version
         else:
             print(get_next_version(current, args.bump_type))
-    
-    elif args.command == 'tag':
+
+    elif args.command == "tag":
         if create_tag(args.version, args.message):
             sys.exit(0)
         else:
             sys.exit(1)
-    
-    elif args.command == 'push':
+
+    elif args.command == "push":
         if push_tag(args.version):
             sys.exit(0)
         else:
             sys.exit(1)
-    
-    elif args.command == 'list':
+
+    elif args.command == "list":
         tags = list_tags()
         for tag in tags:
             print(tag)
-    
+
     else:
         parser.print_help()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

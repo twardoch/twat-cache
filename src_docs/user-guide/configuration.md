@@ -13,8 +13,8 @@ TWAT-Cache offers flexible configuration options at multiple levels. This guide 
 TWAT-Cache supports configuration at three levels, with increasing precedence:
 
 1. **Default Configuration** - Built-in sensible defaults
-2. **Environment Variables** - System-wide settings
-3. **Decorator Parameters** - Function-specific overrides
+1. **Environment Variables** - System-wide settings
+1. **Decorator Parameters** - Function-specific overrides
 
 ## Quick Configuration Examples
 
@@ -594,15 +594,15 @@ except ValueError as e:
 ### Configuration Not Applied?
 
 1. Check precedence: Decorator > Environment > Defaults
-2. Verify environment variables are set before import
-3. Ensure configuration object is valid
+1. Verify environment variables are set before import
+1. Ensure configuration object is valid
 
 ### Performance Issues?
 
 1. Monitor hit rates - aim for >80%
-2. Adjust maxsize based on memory usage
-3. Use appropriate eviction policy
-4. Consider TTL vs maxsize trade-offs
+1. Adjust maxsize based on memory usage
+1. Use appropriate eviction policy
+1. Consider TTL vs maxsize trade-offs
 
 ### Debug Configuration
 

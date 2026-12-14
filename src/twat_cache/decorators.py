@@ -26,22 +26,22 @@ Decorators:
         - Backends: CacheBox (Rust) > CacheTools > functools (fallback)
         - Use for: Fast, in-memory caching with no persistence needs
         - Features: LRU/LFU/FIFO policies, TTL support, size limits
-    
+
     bcache: Basic disk caching with persistence between runs.
         - Backends: DiskCache > Klepto (SQL) > memory fallback
         - Use for: Persistent caching that survives process restarts
         - Features: SQLite storage, TTL support, size limits
-    
+
     fcache: File-based caching optimized for large objects.
         - Backends: Joblib > Klepto > memory fallback
         - Use for: NumPy arrays, pandas DataFrames, large data structures
         - Features: Efficient serialization, compression support
-    
+
     acache: Async-capable caching for coroutine functions.
         - Backends: AioCache > async-wrapped memory cache
         - Use for: Async/await functions in async frameworks
         - Features: Non-blocking cache operations, TTL support
-    
+
     ucache: Universal caching with automatic backend selection.
         - Backends: Auto-selected based on function characteristics
         - Use for: General purpose caching (recommended default)
@@ -49,17 +49,17 @@ Decorators:
 
 Example:
     Basic usage with automatic backend selection::
-    
+
         from twat_cache import ucache
-        
+
         @ucache(maxsize=100, ttl=3600)
         def expensive_computation(x: int, y: int) -> int:
             return x ** y
-    
+
     Async function caching::
-    
+
         from twat_cache import acache
-        
+
         @acache(ttl=60)
         async def fetch_data(url: str) -> dict:
             async with aiohttp.ClientSession() as session:

@@ -4,9 +4,9 @@
 
 _**User**_
 
-@DEPENDENCIES.txt Study the dependencies code, and this codebase. @src @pyproject.toml @README.md @LOG.md In TODO.md make a detailed plan for expanding / adjusting our  codebase to optimally utilize the dependencies
+@DEPENDENCIES.txt Study the dependencies code, and this codebase. @src @pyproject.toml @README.md @LOG.md In TODO.md make a detailed plan for expanding / adjusting our codebase to optimally utilize the dependencies
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
@@ -14,7 +14,7 @@ Okay, I've reviewed the provided files, including the dependencies, codebase str
 
 **Plan Outline (in `TODO.md` format):**
 
-```markdown
+````markdown
 # twat-cache Development Plan - Addressing Dependencies and Linter Errors
 
 This document outlines the plan to address the current linter errors, integrate the dependencies more effectively, and expand the `twat-cache` codebase.
@@ -120,7 +120,7 @@ This document outlines the plan to address the current linter errors, integrate 
 - **4.3. Automated Releases:** Automate the release process using tools like `hatch`.
 
 This plan provides a roadmap for improving and expanding the `twat-cache` library. The phases are ordered by priority, starting with immediate fixes and progressing to more advanced features. Each step includes specific actions and considerations.
-```
+````
 
 Wait, but... before diving into Phase 2, let's address the immediate linter errors and basic integration issues (Phase 1). This will provide a stable foundation for further development. I'll start by providing the code edits for Phase 1.1.
 
@@ -280,12 +280,12 @@ class AioCacheEngine(BaseCacheEngine[P, R]):
 
 Key changes and explanations:
 
-*   **Imports:**  Corrected the imports as per the plan.  `BaseCacheEngine` is used, and `F` is imported from `twat_cache.types`.
-*   **Type Hints:** Added type hints to `cached`, `async_wrapper`, and `sync_wrapper`.  This addresses the linter's "untyped decorator" error.
-*   **`_get_cached_value` and `_set_cached_value`:** These methods are now implemented. They handle the actual interaction with the `aiocache` backend.  Critically, they use `asyncio.get_event_loop()` (or create a new loop if necessary) to ensure that the async calls to `self._cache.get` and `self._cache.set` are executed within an event loop. This is essential for making synchronous code interact with an asynchronous library.
-*   **`this_file`:** Added the magic record.
-*   **Removed `type: ignore`:** The `type: ignore` comments are removed as they are no longer needed.
-* **Call superclass constructor:** Added `super().__init__(config)` to call the superclass constructor.
+- **Imports:** Corrected the imports as per the plan. `BaseCacheEngine` is used, and `F` is imported from `twat_cache.types`.
+- **Type Hints:** Added type hints to `cached`, `async_wrapper`, and `sync_wrapper`. This addresses the linter's "untyped decorator" error.
+- **`_get_cached_value` and `_set_cached_value`:** These methods are now implemented. They handle the actual interaction with the `aiocache` backend. Critically, they use `asyncio.get_event_loop()` (or create a new loop if necessary) to ensure that the async calls to `self._cache.get` and `self._cache.set` are executed within an event loop. This is essential for making synchronous code interact with an asynchronous library.
+- **`this_file`:** Added the magic record.
+- **Removed `type: ignore`:** The `type: ignore` comments are removed as they are no longer needed.
+- **Call superclass constructor:** Added `super().__init__(config)` to call the superclass constructor.
 
 Wait, but... before moving on, let's address the changes needed in `src/twat_cache/engines/base.py`. We need to make sure the abstract methods are correctly defined and that the `cache` method uses them.
 
@@ -836,7 +836,7 @@ class JoblibEngine(BaseCacheEngine[P, R]):
         return cast(F, self._memory.cache(func))
 ```
 
-```python:src/twat_cache/engines/klepto
+`````python:src/twat_cache/engines/klepto
 
 ---
 
@@ -1063,11 +1063,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 2.  Add compression support to backends
 3.  Update documentation with new features
 4.  Add Redis and SQLite to CI/CD pipeline
-````
+`````
 
 Now, here's the refined `TODO.md` with more specific details, broken down into smaller, actionable tasks:
 
-````markdown:TODO.md
+```markdown:TODO.md
 # this_file: TODO.md
 
 # twat_cache TODO List
@@ -1217,11 +1217,11 @@ Now, here's the refined `TODO.md` with more specific details, broken down into s
 - **4.3. Automated Releases:** Automate releases with `hatch`.
 
 This refined `TODO.md` provides a much more detailed and actionable plan. It breaks down the tasks into smaller, manageable steps and clarifies the next immediate actions.
-````
+```
 
 Wait, but... before moving on to the tests, I need to finish implementing the `_get_cached_value`, `_set_cached_value`, and `clear` methods in the remaining engine files (`klepto.py`, `lru.py`). I'll also add the `this_file` magic record to each of them.
 
-````python:src/twat_cache/engines/klepto.py
+```python:src/twat_cache/engines/klepto.py
 # this_file: src/twat_cache/engines/klepto.py
 """Scientific computing cache engine using klepto package."""
 
@@ -1327,9 +1327,9 @@ class KleptoEngine(BaseCacheEngine[P, R]):
             return result
 
         return cast(F, wrapper)
-````
+```
 
-````python:src/twat_cache/engines/lru.py
+`````python:src/twat_cache/engines/lru.py
 #!/usr/bin/env -S uv run
 # /// script
 # dependencies = [
@@ -1468,11 +1468,11 @@ platformdirs>=4.2.1
 pydantic>=2.7.1
 pydantic-settings>=2.3.0
 typing-extensions>=4.11.0
-````
+`````
 
 Wait, but... I should also update the `pyproject.toml` file to reflect these dependencies and their minimum versions. This ensures that the project's dependencies are correctly managed.
 
-````diff:pyproject.toml
+```diff:pyproject.toml
 --- a/pyproject.toml
 +++ b/pyproject.toml
 @@ -17,10 +17,10 @@
@@ -1506,3 +1506,4 @@ Wait, but... I should also update the `pyproject.toml` file to reflect these dep
 
 ---
 
+```

@@ -4,14 +4,14 @@
 
 _**User**_
 
-1. Read @README.md to understand again what the project is about. 
+1. Read @README.md to understand again what the project is about.
 
-2. Run: 
-uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
+1. Run:
+   uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
 
-3. Read @TODO.md and start implementing the TODO steps. Periodically move the accomplished changes into @LOG.md and remove them from @TODO.md to keep it focused.
+1. Read @TODO.md and start implementing the TODO steps. Periodically move the accomplished changes into @LOG.md and remove them from @TODO.md to keep it focused.
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
@@ -19,41 +19,35 @@ Let me help you with this step by step.
 
 1. First, I'll check the README.md to understand the project:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
-
----
-
-_****_
+_\*\*\*\*_
 
 Read file: README.md
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
-
----
-
-_****_
+_\*\*\*\*_
 
 Read file: TODO.md
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now I'll run the commands you specified:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv
@@ -67,9 +61,9 @@ Activate with: source .venv/bin/activate
 (twat_cache) adam@Hamlet twat_cache %
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 source .venv/bin/activate
@@ -80,9 +74,9 @@ source .venv/bin/activate
 
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e .[all,dev,test]
@@ -94,17 +88,15 @@ zsh: no matches found: .[all,dev,test]
 (twat_cache) (twat_cache) adam@Hamlet twat_cache %
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see there was an issue with the shell interpreting the square brackets. Let me try with quotes:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e ".[all,dev,test]"
@@ -150,9 +142,9 @@ h/pub/twat-packages/_good/twat/plugins/repos/twat_cache)
 (twat_cache) (twat_cache) adam@Hamlet twat_cache %
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run lint:fix
@@ -529,9 +521,9 @@ Found 43 errors (8 fixed, 35 remaining).
 
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch test
@@ -654,15 +646,14 @@ ERROR tests/test_twat_cache.py
 (twat_cache) (twat_cache) adam@Hamlet twat_cache %
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Based on the output from running these commands, we have several issues to address:
 
 1. Linting Issues:
+
 - Multiple instances of too many arguments in function definitions
 - Redefinition of unused functions
 - Magic numbers in tests
@@ -671,49 +662,44 @@ Based on the output from running these commands, we have several issues to addre
 - Function complexity issues
 
 2. Test Issues:
+
 - Import errors for `twat_cache.types.F`
 - Relative import issues in test files
 - Module not found errors for 'tests'
 
 Let's start addressing these issues systematically. First, let's check the types module since that's causing the most critical errors:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
-
----
-
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/type_defs.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see the issue. The module is named `type_defs.py` but it's being imported as `types.py`. Let's fix this by updating the imports. First, let's check the joblib engine file:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/joblib.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see the issue. Let's fix the imports in the joblib engine file:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -724,78 +710,72 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's check if there are other files that need similar import fixes:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 <details>
             <summary>Grep search for "from twat_cache.types import" • **10** files</summary>
-        
-| File | Line | Match |
-|------|------|-------|
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L1629 | `from twat_cache.types import CacheConfig, F, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L2678 | `from twat_cache.types import CacheConfig, CacheKey` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L2857 | `+ from twat_cache.types import CacheConfig` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L286 | `+ from twat_cache.types import CacheConfig, CacheKey, F, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L294 | `+ from twat_cache.types import CacheConfig, CacheKey, F, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L321 | `- from twat_cache.types import CacheConfig, CacheKey, F, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L472 | `from twat_cache.types import BackendType, CacheConfig, CacheEngine, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L491 | `from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L563 | `from twat_cache.types import CacheConfig, CacheKey` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L1125 | `- from twat_cache.types import CacheConfig, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L1126 | `+ from twat_cache.types import CacheConfig, CacheKey, F, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2959 | `from twat_cache.types import F, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2999 | `from twat_cache.types import F, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3021 | `from twat_cache.types import F, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3323 | `from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3449 | `from twat_cache.types import CacheConfig, CacheKey` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3699 | `from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_twat_cache.py` | L26 | `from twat_cache.types import CacheConfig, CacheKey` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/updating-todo-and-running-development-commands.md` | L4811 | `from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L28 | `from twat_cache.types import F` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L139 | `from twat_cache.types import F, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L316 | `from twat_cache.types import CacheConfig, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L508 | `from twat_cache.types import F, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L585 | `from twat_cache.types import F, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L669 | `from twat_cache.types import F, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L750 | `from twat_cache.types import F, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1232 | `from twat_cache.types import F, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1352 | `from twat_cache.types import CacheConfig, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-setup-and-implementation-steps.md` | L2123 | `- from twat_cache.types import CacheConfig` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-overview-and-todo-execution.md` | L1719 | `- from twat_cache.types import F, P, R, CacheConfig` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-overview-and-todo-execution.md` | L2097 | `- from twat_cache.types import F, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-overview-and-todo-execution.md` | L2643 | `- from twat_cache.types import F, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/running-lint-fix-command.md` | L2357 | `from twat_cache.types import CacheConfig, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refining-decorators-and-integration-goals.md` | L677 | `- from twat_cache.types import CacheConfig` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L145 | `+ from twat_cache.types import CacheConfig, CacheKey` |
+
+| File                                                                                                                                                                               | Line  | Match                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | -------------------------------------------------------------------------- |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`            | L1629 | `from twat_cache.types import CacheConfig, F, P, R`                        |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`            | L2678 | `from twat_cache.types import CacheConfig, CacheKey`                       |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`            | L2857 | `+ from twat_cache.types import CacheConfig`                               |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md`         | L286  | `+ from twat_cache.types import CacheConfig, CacheKey, F, P, R`            |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md`         | L294  | `+ from twat_cache.types import CacheConfig, CacheKey, F, P, R`            |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md`         | L321  | `- from twat_cache.types import CacheConfig, CacheKey, F, P, R`            |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md`         | L472  | `from twat_cache.types import BackendType, CacheConfig, CacheEngine, P, R` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md`         | L491  | `from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md`         | L563  | `from twat_cache.types import CacheConfig, CacheKey`                       |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md`         | L1125 | `- from twat_cache.types import CacheConfig, CacheKey, P, R`               |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md`         | L1126 | `+ from twat_cache.types import CacheConfig, CacheKey, F, P, R`            |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md`         | L2959 | `from twat_cache.types import F, CacheKey, P, R`                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md`         | L2999 | `from twat_cache.types import F, CacheKey, P, R`                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md`         | L3021 | `from twat_cache.types import F, CacheKey, P, R`                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md`         | L3323 | `from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md`         | L3449 | `from twat_cache.types import CacheConfig, CacheKey`                       |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md`         | L3699 | `from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_twat_cache.py`                                                  | L26   | `from twat_cache.types import CacheConfig, CacheKey`                       |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/updating-todo-and-running-development-commands.md`      | L4811 | `from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L28   | `from twat_cache.types import F`                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L139  | `from twat_cache.types import F, CacheKey, P, R`                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L316  | `from twat_cache.types import CacheConfig, CacheKey, P, R`                 |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L508  | `from twat_cache.types import F, CacheKey, P, R`                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L585  | `from twat_cache.types import F, CacheKey, P, R`                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L669  | `from twat_cache.types import F, CacheKey, P, R`                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L750  | `from twat_cache.types import F, CacheKey, P, R`                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1232 | `from twat_cache.types import F, CacheKey, P, R`                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1352 | `from twat_cache.types import CacheConfig, CacheKey, P, R`                 |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-setup-and-implementation-steps.md`              | L2123 | `- from twat_cache.types import CacheConfig`                               |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-overview-and-todo-execution.md`                 | L1719 | `- from twat_cache.types import F, P, R, CacheConfig`                      |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-overview-and-todo-execution.md`                 | L2097 | `- from twat_cache.types import F, CacheKey, P, R`                         |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-overview-and-todo-execution.md`                 | L2643 | `- from twat_cache.types import F, CacheKey, P, R`                         |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/running-lint-fix-command.md`                            | L2357 | `from twat_cache.types import CacheConfig, CacheKey, P, R`                 |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refining-decorators-and-integration-goals.md`           | L677  | `- from twat_cache.types import CacheConfig`                               |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L145  | `+ from twat_cache.types import CacheConfig, CacheKey`                     |
 
 </details>
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
-
----
-
-_****_
-
-
+_\*\*\*\*_
 
 Let's fix the imports in the test file first:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from twat_cache.engines.klepto import KleptoEngine
@@ -806,216 +786,206 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let's also check for any other files that might need fixing:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 <details>
             <summary>Grep search for "twat_cache.types" • **7** files</summary>
-        
-| File | Line | Match |
-|------|------|-------|
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refining-decorators-and-integration-goals.md` | L677 | `- from twat_cache.types import CacheConfig` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refining-decorators-and-integration-goals.md` | L1034 | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refining-decorators-and-integration-goals.md` | L2035 | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refining-decorators-and-integration-goals.md` | L3063 | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refining-decorators-and-integration-goals.md` | L4130 | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refining-decorators-and-integration-goals.md` | L5189 | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refactoring-plan-for-twat-cache-system.md` | L62 | `*   **`twat_cache/types.py`:** No major changes.` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L286 | `+ from twat_cache.types import CacheConfig, CacheKey, F, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L294 | `+ from twat_cache.types import CacheConfig, CacheKey, F, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L321 | `- from twat_cache.types import CacheConfig, CacheKey, F, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L472 | `from twat_cache.types import BackendType, CacheConfig, CacheEngine, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L491 | `from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L563 | `from twat_cache.types import CacheConfig, CacheKey` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L748 | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L1125 | `- from twat_cache.types import CacheConfig, CacheKey, P, R` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L1126 | `+ from twat_cache.types import CacheConfig, CacheKey, F, P, R` |
+
+| File                                                                                                                                                                       | Line  | Match                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ---------------------------------------------------------------------------- |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refining-decorators-and-integration-goals.md`   | L677  | `- from twat_cache.types import CacheConfig`                                 |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refining-decorators-and-integration-goals.md`   | L1034 | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refining-decorators-and-integration-goals.md`   | L2035 | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refining-decorators-and-integration-goals.md`   | L3063 | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refining-decorators-and-integration-goals.md`   | L4130 | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refining-decorators-and-integration-goals.md`   | L5189 | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/refactoring-plan-for-twat-cache-system.md`      | L62   | `*   **`twat_cache/types.py`:** No major changes.`                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L286  | `+ from twat_cache.types import CacheConfig, CacheKey, F, P, R`              |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L294  | `+ from twat_cache.types import CacheConfig, CacheKey, F, P, R`              |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L321  | `- from twat_cache.types import CacheConfig, CacheKey, F, P, R`              |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L472  | `from twat_cache.types import BackendType, CacheConfig, CacheEngine, P, R`   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L491  | `from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine`      |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L563  | `from twat_cache.types import CacheConfig, CacheKey`                         |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L748  | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L1125 | `- from twat_cache.types import CacheConfig, CacheKey, P, R`                 |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L1126 | `+ from twat_cache.types import CacheConfig, CacheKey, F, P, R`              |
 | `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L1280 | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2772 | `src/twat_cache/types.py:83: in <module>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2774 | `src/twat_cache/types.py:92: in CacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2789 | `src/twat_cache/types.py:83: in <module>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2791 | `src/twat_cache/types.py:92: in CacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2806 | `src/twat_cache/types.py:83: in <module>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2808 | `src/twat_cache/types.py:92: in CacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2823 | `src/twat_cache/types.py:83: in <module>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2825 | `src/twat_cache/types.py:92: in CacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2859 | `Read file: src/twat_cache/types.py` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2959 | `from twat_cache.types import F, CacheKey, P, R` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2772 | `src/twat_cache/types.py:83: in <module>`                                    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2774 | `src/twat_cache/types.py:92: in CacheEngine`                                 |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2789 | `src/twat_cache/types.py:83: in <module>`                                    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2791 | `src/twat_cache/types.py:92: in CacheEngine`                                 |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2806 | `src/twat_cache/types.py:83: in <module>`                                    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2808 | `src/twat_cache/types.py:92: in CacheEngine`                                 |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2823 | `src/twat_cache/types.py:83: in <module>`                                    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2825 | `src/twat_cache/types.py:92: in CacheEngine`                                 |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2859 | `Read file: src/twat_cache/types.py`                                         |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2959 | `from twat_cache.types import F, CacheKey, P, R`                             |
 | `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2960 | `E   ImportError: cannot import name 'F' from 'twat_cache.types' (/Users/ad` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2962 | `s/twat_cache/src/twat_cache/types.py)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2999 | `from twat_cache.types import F, CacheKey, P, R` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2962 | `s/twat_cache/src/twat_cache/types.py)`                                      |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L2999 | `from twat_cache.types import F, CacheKey, P, R`                             |
 | `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3000 | `E   ImportError: cannot import name 'F' from 'twat_cache.types' (/Users/ad` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3002 | `s/twat_cache/src/twat_cache/types.py)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3021 | `from twat_cache.types import F, CacheKey, P, R` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3002 | `s/twat_cache/src/twat_cache/types.py)`                                      |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3021 | `from twat_cache.types import F, CacheKey, P, R`                             |
 | `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3022 | `E   ImportError: cannot import name 'F' from 'twat_cache.types' (/Users/ad` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3024 | `s/twat_cache/src/twat_cache/types.py)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3323 | `from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3449 | `from twat_cache.types import CacheConfig, CacheKey` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3699 | `from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3886 | `self = <twat_cache.types.CacheConfig object at 0x10ba97110>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3887 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3908 | `self = <twat_cache.types.CacheConfig object at 0x10b9987d0>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3909 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3930 | `self = <twat_cache.types.CacheConfig object at 0x10ba038c0>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3931 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3952 | `self = <twat_cache.types.CacheConfig object at 0x10ba006e0>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3953 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3974 | `self = <twat_cache.types.CacheConfig object at 0x10ba031a0>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3975 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3996 | `self = <twat_cache.types.CacheConfig object at 0x10ba72750>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3997 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4018 | `self = <twat_cache.types.CacheConfig object at 0x10ba02540>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4019 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4040 | `self = <twat_cache.types.CacheConfig object at 0x10ba03560>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4041 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4062 | `self = <twat_cache.types.CacheConfig object at 0x10b92fc20>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4063 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4084 | `self = <twat_cache.types.CacheConfig object at 0x10ba94710>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4085 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4106 | `self = <twat_cache.types.CacheConfig object at 0x10ba72f90>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4107 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4657 | `self = <twat_cache.types.CacheConfig object at 0x10ba03440>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4658 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4679 | `self = <twat_cache.types.CacheConfig object at 0x10ba006b0>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4681 | `cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4902 | `Read file: src/twat_cache/types.py` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/update-todo-and-log-for-project.md` | L118 | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/update-todo-and-log-for-project.md` | L2582 | `Read file: src/twat_cache/types.py` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/update-todo-and-log-for-project.md` | L4006 | `Read file: src/twat_cache/types.py` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/todo-list-update-and-progress-logging.md` | L25 | `| `src/twat_cache/types.py` | L68-101 |` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/todo-list-update-and-progress-logging.md` | L27 | `| `src/twat_cache/types.py` | L101-144 |` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/todo-list-update-and-progress-logging.md` | L74 | `| `src/twat_cache/types.py` | L68-101 |` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/merging-files-from-wrong-location.md` | L1078 | `Read file: src/twat_cache/types.py` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L127 | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L668 | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L792 | `self = <twat_cache.types.CacheConfig object at 0x1101bffe0>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L793 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L814 | `self = <twat_cache.types.CacheConfig object at 0x1101bef90>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L815 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L836 | `self = <twat_cache.types.CacheConfig object at 0x1101bdb50>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L837 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L858 | `self = <twat_cache.types.CacheConfig object at 0x1101d3b30>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L859 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L880 | `self = <twat_cache.types.CacheConfig object at 0x110253aa0>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L881 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L902 | `self = <twat_cache.types.CacheConfig object at 0x1101bfda0>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L903 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L924 | `self = <twat_cache.types.CacheConfig object at 0x1102bf560>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L925 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L946 | `self = <twat_cache.types.CacheConfig object at 0x1101d3fb0>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L947 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L968 | `self = <twat_cache.types.CacheConfig object at 0x1101bef00>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L969 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L990 | `self = <twat_cache.types.CacheConfig object at 0x1101bec90>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L991 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L1012 | `self = <twat_cache.types.CacheConfig object at 0x1102bf260>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L1013 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L1049 | `self = <twat_cache.types.CacheConfig object at 0x110251490>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L1052 | `cls = <class 'twat_cache.types.CacheConfig'>` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L1077 | `self = <twat_cache.types.CacheConfig object at 0x10f6df6b0>, args = ()` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md` | L1080 | `cls = <class 'twat_cache.types.CacheConfig'>` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3024 | `s/twat_cache/src/twat_cache/types.py)`                                      |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3323 | `from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine`      |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3449 | `from twat_cache.types import CacheConfig, CacheKey`                         |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3699 | `from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine`      |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3886 | `self = <twat_cache.types.CacheConfig object at 0x10ba97110>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3887 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3908 | `self = <twat_cache.types.CacheConfig object at 0x10b9987d0>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3909 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3930 | `self = <twat_cache.types.CacheConfig object at 0x10ba038c0>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3931 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3952 | `self = <twat_cache.types.CacheConfig object at 0x10ba006e0>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3953 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3974 | `self = <twat_cache.types.CacheConfig object at 0x10ba031a0>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3975 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3996 | `self = <twat_cache.types.CacheConfig object at 0x10ba72750>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L3997 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4018 | `self = <twat_cache.types.CacheConfig object at 0x10ba02540>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4019 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4040 | `self = <twat_cache.types.CacheConfig object at 0x10ba03560>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4041 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4062 | `self = <twat_cache.types.CacheConfig object at 0x10b92fc20>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4063 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4084 | `self = <twat_cache.types.CacheConfig object at 0x10ba94710>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4085 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4106 | `self = <twat_cache.types.CacheConfig object at 0x10ba72f90>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4107 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4657 | `self = <twat_cache.types.CacheConfig object at 0x10ba03440>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4658 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4679 | `self = <twat_cache.types.CacheConfig object at 0x10ba006b0>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4681 | `cls = <class 'twat_cache.types.CacheConfig'>`                               |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/project-documentation-and-command-execution.md` | L4902 | `Read file: src/twat_cache/types.py`                                         |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/update-todo-and-log-for-project.md`             | L118  | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/update-todo-and-log-for-project.md`             | L2582 | `Read file: src/twat_cache/types.py`                                         |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/update-todo-and-log-for-project.md`             | L4006 | `Read file: src/twat_cache/types.py`                                         |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/todo-list-update-and-progress-logging.md`       | L25   | \`                                                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/todo-list-update-and-progress-logging.md`       | L27   | \`                                                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/todo-list-update-and-progress-logging.md`       | L74   | \`                                                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/merging-files-from-wrong-location.md`           | L1078 | `Read file: src/twat_cache/types.py`                                         |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L127  | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L668  | `src/twat_cache/types.py:1:1: A005 Module `types` shadows a Python standard` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L792  | `self = <twat_cache.types.CacheConfig object at 0x1101bffe0>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L793  | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L814  | `self = <twat_cache.types.CacheConfig object at 0x1101bef90>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L815  | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L836  | `self = <twat_cache.types.CacheConfig object at 0x1101bdb50>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L837  | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L858  | `self = <twat_cache.types.CacheConfig object at 0x1101d3b30>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L859  | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L880  | `self = <twat_cache.types.CacheConfig object at 0x110253aa0>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L881  | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L902  | `self = <twat_cache.types.CacheConfig object at 0x1101bfda0>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L903  | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L924  | `self = <twat_cache.types.CacheConfig object at 0x1102bf560>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L925  | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L946  | `self = <twat_cache.types.CacheConfig object at 0x1101d3fb0>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L947  | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L968  | `self = <twat_cache.types.CacheConfig object at 0x1101bef00>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L969  | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L990  | `self = <twat_cache.types.CacheConfig object at 0x1101bec90>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L991  | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L1012 | `self = <twat_cache.types.CacheConfig object at 0x1102bf260>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L1013 | `kwargs = {'maxsize': 100}, cls = <class 'twat_cache.types.CacheConfig'>`    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L1049 | `self = <twat_cache.types.CacheConfig object at 0x110251490>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L1052 | `cls = <class 'twat_cache.types.CacheConfig'>`                               |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L1077 | `self = <twat_cache.types.CacheConfig object at 0x10f6df6b0>, args = ()`     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/documentation-update-and-task-management.md`    | L1080 | `cls = <class 'twat_cache.types.CacheConfig'>`                               |
 
 </details>
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
-
----
-
-_****_
+_\*\*\*\*_
 
 <details>
             <summary>Listed directory src/twat_cache/engines • **13** results</summary>
-        
-| Name |
-|-------|
-| 📄 `joblib.py` |
-| 📄 `__pycache__` |
-| 📄 `klepto.py` |
-| 📄 `__init__.py` |
-| 📄 `diskcache.py` |
-| 📄 `cachetools.py` |
-| 📄 `base.py` |
-| 📄 `cachebox.py` |
-| 📄 `aiocache.py` |
-| 📄 `functools.py` |
-| 📄 `manager.py` |
+
+| Name                     |
+| ------------------------ |
+| 📄 `joblib.py`           |
+| 📄 `__pycache__`         |
+| 📄 `klepto.py`           |
+| 📄 `__init__.py`         |
+| 📄 `diskcache.py`        |
+| 📄 `cachetools.py`       |
+| 📄 `base.py`             |
+| 📄 `cachebox.py`         |
+| 📄 `aiocache.py`         |
+| 📄 `functools.py`        |
+| 📄 `manager.py`          |
 | 📄 `functools_engine.py` |
-| 📄 `py.typed` |
+| 📄 `py.typed`            |
 
 </details>
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let's check each engine file for the incorrect import:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/aiocache.py
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/cachebox.py
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/cachetools.py
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/diskcache.py
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/klepto.py
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/functools.py
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
-
-
-
-
----
+______________________________________________________________________
 
 _**User**_
 
 go on
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
@@ -1023,9 +993,9 @@ Let me continue fixing the issues. Looking at the linter errors, we need to addr
 
 1. First, let's fix the type annotation in the `JoblibEngine.__init__` method:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from twat_cache.type_defs import F, CacheKey, P, R
@@ -1041,31 +1011,27 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's check the `is_available` property issue. The error suggests it's incompatible with the supertype. Let's check the base class:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/base.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see the issue. The `is_available` property in the base class is a classmethod, but in the `JoblibEngine` it's an instance property. Let's fix that:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
           self._memory.clear()
@@ -1078,19 +1044,12 @@ _****_
           return HAS_JOBLIB
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's check if there
 
----
+______________________________________________________________________
 
-
-
----
-
+______________________________________________________________________

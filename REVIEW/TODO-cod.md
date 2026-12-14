@@ -18,7 +18,7 @@ This plan proposes concrete, example-illustrated enhancements to improve twat-ca
 
 ## High-Impact Proposals
 
-1) Close the Redis Gap (Docs vs Code)
+1. Close the Redis Gap (Docs vs Code)
 
 - Problem: README references Redis support, but no `redis.py` engine exists in `src/twat_cache/engines/`.
 - Options:
@@ -60,7 +60,7 @@ This plan proposes concrete, example-illustrated enhancements to improve twat-ca
   ```
 - Update: add `redis` to `optional-dependencies` extras, extend manager registration, add tests and docs matrix.
 
-2) Add Simple CLI for Cache Ops
+2. Add Simple CLI for Cache Ops
 
 - Add an optional CLI entry with commands: `list`, `clear [name]`, `stats`.
 - Benefits: quick cache maintenance and demo, helpful in examples/tests.
@@ -83,37 +83,37 @@ This plan proposes concrete, example-illustrated enhancements to improve twat-ca
   ```
 - Docs: add CLI examples in `src_docs/user-guide/quickstart.md`.
 
-3) Strengthen Configuration and Paths
+3. Strengthen Configuration and Paths
 
 - Add optional env overrides (e.g., `TWAT_CACHE_DIR`, `TWAT_CACHE_TTL`).
 - Standardize cache directories with `platformdirs` everywhere (already listed under `all`).
 - Document precedence: explicit args > env > defaults.
 
-4) Improve Logging and Diagnostics
+4. Improve Logging and Diagnostics
 
 - Use `loguru` consistently with a verbose flag and structured context for engine selection and fallbacks.
 - Emit a one-line summary per chosen engine and reason, e.g.:
   "ucache selected DiskCacheEngine (joblib unavailable; folder_name set)".
 
-5) Test Coverage for Optional Backends
+5. Test Coverage for Optional Backends
 
 - Parametrize tests to run with/without optional extras; ensure graceful fallback when extras missing.
 - Add async engine tests for cancellation/timeouts.
 - Add property-based tests (hypothesis) for key-generation stability and collision safety.
 
-6) Performance Benchmarks and Guidance
+6. Performance Benchmarks and Guidance
 
 - Stabilize `tests/test_benchmark.py` with fixed data ranges and hist outputs.
 - Add a small `examples/benchmark_matrix.py` to compare engines by size/ttl.
 - Document results and guidance (which engine for which workload).
 
-7) Documentation Enhancements
+7. Documentation Enhancements
 
 - Add an “Engine Matrix” page comparing features and requirements.
 - Expand Quickstart with copy-paste minimal examples for each decorator.
 - Add “Troubleshooting” with common pitfalls (e.g., unhashable args, serialization, key size).
 
-8) Public API Review and Type Hygiene
+8. Public API Review and Type Hygiene
 
 - Ensure exported symbols in `__init__.py` match docs; deprecate aliases with warnings.
 - Finalize protocols and narrow Any usage in engines.
@@ -122,10 +122,12 @@ This plan proposes concrete, example-illustrated enhancements to improve twat-ca
 ## Detailed Task Breakdown (with Examples)
 
 - Engine Registration Audit
+
   - Verify `CacheEngineManager` registers new `RedisCacheEngine` conditionally.
   - Add unit tests: selection with `preferred_engine="redis"` and fallback when unavailable.
 
 - Env-based Config Overrides
+
   - Example:
     ```python
     # src/twat_cache/config.py
@@ -138,6 +140,7 @@ This plan proposes concrete, example-illustrated enhancements to improve twat-ca
   - Tests: set env in pytest with monkeypatch to assert effective config.
 
 - Keying/Serialization Guidance
+
   - Add docs showing how to use `secure=True` and custom key builders for unhashable args.
   - Example:
     ```python
@@ -148,9 +151,11 @@ This plan proposes concrete, example-illustrated enhancements to improve twat-ca
     ```
 
 - CLI Examples in Docs
+
   - Show `python -m twat_cache clear` and `python -m twat_cache stats` usage.
 
 - Bench Guidance Snippet
+
   - Example code to compare engines:
     ```python
     from twat_cache import mcache, bcache, fcache
@@ -201,4 +206,3 @@ Phase 4: Optional Engines and Docs (2–4 days)
 - Clear, actionable logs for engine selection and fallbacks.
 - Users can perform basic cache ops via CLI.
 - Docs accurately reflect supported engines and provide guidance per workload.
-

@@ -149,7 +149,9 @@ class FunctoolsCacheEngine(BaseCacheEngine[P, R]):
             @wraps(f)
             def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
                 key = json.dumps(tuple(args) + tuple(kwargs.items()), sort_keys=True)
-                logger.debug(f"[FUNCTOOLS] KEY={key!r} EXISTING_KEYS={list(self._cache.keys())!r}")
+                logger.debug(
+                    f"[FUNCTOOLS] KEY={key!r} EXISTING_KEYS={list(self._cache.keys())!r}"
+                )
                 result = self._get_cached_value(key)
                 if result is None:
                     self._misses += 1

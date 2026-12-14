@@ -4,13 +4,11 @@
 
 _**User**_
 
-Read @README.md that talks about this project and gives some technical details about the backends. Then analyze the source code and also read @TODO.md 
+Read @README.md that talks about this project and gives some technical details about the backends. Then analyze the source code and also read @TODO.md
 
-Now: Think about how the additional technical details about the various engines can inform our design decisions of our little twat_cache library. As it seems, many of these engines expose various caching strategies. From the end-user point of view, the most important distinction remains: "mcache" should be the fastest possible memory caching (with the best implicit option and optional selection, and with fallback to functools), "bcache" should be a fast yet persistant caching possibly using databases, where we don't have direct filesystem access to the cached objects, and "fcache" should be filesystem-based persistent, not necessarily super-fast but one where I could access one way or another the singleton objects. 
+Now: Think about how the additional technical details about the various engines can inform our design decisions of our little twat_cache library. As it seems, many of these engines expose various caching strategies. From the end-user point of view, the most important distinction remains: "mcache" should be the fastest possible memory caching (with the best implicit option and optional selection, and with fallback to functools), "bcache" should be a fast yet persistant caching possibly using databases, where we don't have direct filesystem access to the cached objects, and "fcache" should be filesystem-based persistent, not necessarily super-fast but one where I could access one way or another the singleton objects.
 
-
-
----
+______________________________________________________________________
 
 _**Assistant**_
 
@@ -19,78 +17,80 @@ I'll analyze the technical details and help think through the design decisions f
 1. First, let's understand the core requirements for each cache type:
 
 **mcache (Memory Cache)**
+
 - Primary goal: Fastest possible in-memory caching
 - Ideal backends (in order):
   1. cachebox (Rust-based, highest performance)
-  2. cachetools (flexible in-memory with various policies)
-  3. functools.lru_cache (always available fallback)
+  1. cachetools (flexible in-memory with various policies)
+  1. functools.lru_cache (always available fallback)
 
 **bcache (Basic/Database Cache)**
+
 - Primary goal: Persistent storage without direct file access
 - Ideal backends (in order):
   1. diskcache (SQLite + filesystem hybrid)
-  2. klepto with SQL backend
-  3. Fallback to mcache if no persistent options available
+  1. klepto with SQL backend
+  1. Fallback to mcache if no persistent options available
 
 **fcache (File Cache)**
+
 - Primary goal: Filesystem-based with direct access to cached objects
 - Ideal backends (in order):
   1. joblib (optimized for large objects, especially NumPy arrays)
-  2. klepto with file/directory backend
-  3. Fallback to mcache if no filesystem options available
+  1. klepto with file/directory backend
+  1. Fallback to mcache if no filesystem options available
 
 2. Key Design Decisions:
 
 Let me search the codebase to see how we're currently implementing these:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 <details>
             <summary>Searched codebase "mcache bcache fcache decorator implementation" • **25** results</summary>
-        
-| File | Lines |
-|------|-------|
-| `src/twat_cache/decorators.py` | L130-164 |
-| `src/twat_cache/decorators.py` | L164-187 |
-| `src/twat_cache/decorators.py` | L263-310 |
-| `src/twat_cache/decorators.py` | L110-130 |
-| `src/twat_cache/__init__.py` | L1-23 |
-| `src/twat_cache/decorators.py` | L214-263 |
-| `src/twat_cache/decorators.py` | L1-50 |
-| `src/twat_cache/engines/base.py` | L271-315 |
-| `src/twat_cache/engines/functools.py` | L118-178 |
+
+| File                                         | Lines    |
+| -------------------------------------------- | -------- |
+| `src/twat_cache/decorators.py`               | L130-164 |
+| `src/twat_cache/decorators.py`               | L164-187 |
+| `src/twat_cache/decorators.py`               | L263-310 |
+| `src/twat_cache/decorators.py`               | L110-130 |
+| `src/twat_cache/__init__.py`                 | L1-23    |
+| `src/twat_cache/decorators.py`               | L214-263 |
+| `src/twat_cache/decorators.py`               | L1-50    |
+| `src/twat_cache/engines/base.py`             | L271-315 |
+| `src/twat_cache/engines/functools.py`        | L118-178 |
 | `src/twat_cache/engines/functools_engine.py` | L118-178 |
-| `src/twat_cache/decorators.py` | L187-214 |
-| `src/twat_cache/engines/base.py` | L167-224 |
-| `src/twat_cache/__main__.py` | L60-118 |
-| `src/twat_cache/__main__.py` | L1-60 |
-| `src/twat_cache/engines/aiocache.py` | L1-54 |
-| `src/twat_cache/engines/diskcache.py` | L58-95 |
-| `src/twat_cache/engines/functools.py` | L70-118 |
-| `src/twat_cache/decorators.py` | L80-110 |
-| `src/twat_cache/engines/functools_engine.py` | L70-118 |
-| `src/twat_cache/engines/cachetools.py` | L1-63 |
-| `src/twat_cache/engines/cachebox.py` | L1-72 |
-| `src/twat_cache/type_defs.py` | L107-161 |
-| `src/twat_cache/engines/base.py` | L1-67 |
-| `src/twat_cache/engines/base.py` | L67-129 |
-| `src/twat_cache/engines/diskcache.py` | L1-58 |
+| `src/twat_cache/decorators.py`               | L187-214 |
+| `src/twat_cache/engines/base.py`             | L167-224 |
+| `src/twat_cache/__main__.py`                 | L60-118  |
+| `src/twat_cache/__main__.py`                 | L1-60    |
+| `src/twat_cache/engines/aiocache.py`         | L1-54    |
+| `src/twat_cache/engines/diskcache.py`        | L58-95   |
+| `src/twat_cache/engines/functools.py`        | L70-118  |
+| `src/twat_cache/decorators.py`               | L80-110  |
+| `src/twat_cache/engines/functools_engine.py` | L70-118  |
+| `src/twat_cache/engines/cachetools.py`       | L1-63    |
+| `src/twat_cache/engines/cachebox.py`         | L1-72    |
+| `src/twat_cache/type_defs.py`                | L107-161 |
+| `src/twat_cache/engines/base.py`             | L1-67    |
+| `src/twat_cache/engines/base.py`             | L67-129  |
+| `src/twat_cache/engines/diskcache.py`        | L1-58    |
 
 </details>
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me analyze the current implementation and propose some design improvements based on the technical details of the various engines:
 
 3. Design Improvements:
 
 a) For `mcache` (Memory Cache):
+
 ```python
 def mcache(maxsize: int | None = None) -> Callable[[Callable[P, R]], Callable[P, R]]:
     """Memory-based caching using fastest available backend.
@@ -119,6 +119,7 @@ def mcache(maxsize: int | None = None) -> Callable[[Callable[P, R]], Callable[P,
 ```
 
 b) For `bcache` (Basic/Database Cache):
+
 ```python
 def bcache(
     folder_name: str | None = None, 
@@ -161,6 +162,7 @@ def bcache(
 ```
 
 c) For `fcache` (File Cache):
+
 ```python
 def fcache(
     folder_name: str | None = None, 
@@ -200,26 +202,31 @@ def fcache(
 4. Key Design Principles:
 
 1. Clear Backend Hierarchy:
+
    - Each decorator has a well-defined priority order for backends
    - Seamless fallback to simpler options
    - Transparent logging of fallbacks
 
-2. Optimized for Use Case:
+1. Optimized for Use Case:
+
    - `mcache`: Pure speed with Rust implementation when available
    - `bcache`: Database-backed persistence with SQL optimization
    - `fcache`: Filesystem access with large object optimization
 
-3. Consistent Interface:
+1. Consistent Interface:
+
    - All decorators accept same basic parameters
    - Common error handling and logging
    - Unified stats tracking
 
-4. Smart Defaults:
+1. Smart Defaults:
+
    - Automatic selection of best available backend
    - Reasonable default cache sizes
    - Automatic cache directory management
 
-5. Robust Error Handling:
+1. Robust Error Handling:
+
    - Exception caching to avoid recomputation
    - Graceful fallbacks
    - Clear warning messages
@@ -227,36 +234,40 @@ def fcache(
 Wait, but let me do some additional critical reasoning:
 
 1. Performance Considerations:
+
 - We should consider adding TTL (Time To Live) support for `bcache` and `fcache`
 - For `mcache`, we might want to add support for different eviction policies
 - We could add async support via aiocache for high-concurrency scenarios
 
 2. Security Considerations:
+
 - For `bcache` and `fcache`, we should ensure proper file permissions
 - We should sanitize cache keys to prevent path traversal
 - Consider adding encryption options for sensitive data
 
 3. Usability Improvements:
+
 - Add clear documentation about which backend is being used
 - Provide methods to inspect cache contents
 - Add utilities for cache maintenance (cleanup, stats)
 
 4. Edge Cases:
+
 - Handle large objects gracefully in memory cache
 - Proper cleanup of file handles
 - Race condition handling in multi-process scenarios
 
 Would you like me to implement any of these additional improvements or would you like to discuss any particular aspect in more detail?
 
----
+______________________________________________________________________
 
 _**User**_
 
-Also add "acache" decortor for async. Let's keep the async stufd separate. 
+Also add "acache" decortor for async. Let's keep the async stufd separate.
 
-Now: Edit @TODO.md to adjust the plan to our new objectives. Then edit the TESTS to reflect our new objectives. 
+Now: Edit @TODO.md to adjust the plan to our new objectives. Then edit the TESTS to reflect our new objectives.
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
@@ -264,9 +275,9 @@ I'll help update the TODO.md and tests to reflect our new objectives, including 
 
 First, let me edit TODO.md:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -394,62 +405,58 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now, let me look at the current tests to update them:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 <details>
             <summary>Searched codebase "test files for cache decorators" • **25** results</summary>
-        
-| File | Lines |
-|------|-------|
-| `tests/test_engines.py` | L67-88 |
-| `tests/test_decorators.py` | L47-74 |
-| `tests/test_decorators.py` | L1-47 |
-| `tests/test_decorators.py` | L74-98 |
-| `tests/test_decorators.py` | L98-122 |
-| `tests/test_cache.py` | L1-41 |
-| `tests/test_cache.py` | L64-86 |
-| `tests/test_cache.py` | L41-64 |
-| `tests/test_cache.py` | L197-218 |
+
+| File                       | Lines    |
+| -------------------------- | -------- |
+| `tests/test_engines.py`    | L67-88   |
+| `tests/test_decorators.py` | L47-74   |
+| `tests/test_decorators.py` | L1-47    |
+| `tests/test_decorators.py` | L74-98   |
+| `tests/test_decorators.py` | L98-122  |
+| `tests/test_cache.py`      | L1-41    |
+| `tests/test_cache.py`      | L64-86   |
+| `tests/test_cache.py`      | L41-64   |
+| `tests/test_cache.py`      | L197-218 |
 | `tests/test_twat_cache.py` | L214-227 |
 | `tests/test_decorators.py` | L145-162 |
 | `tests/test_decorators.py` | L122-145 |
-| `tests/test_cache.py` | L175-197 |
-| `tests/test_cache.py` | L132-157 |
-| `tests/test_cache.py` | L111-132 |
-| `tests/test_twat_cache.py` | L55-68 |
-| `tests/test_cache.py` | L157-175 |
+| `tests/test_cache.py`      | L175-197 |
+| `tests/test_cache.py`      | L132-157 |
+| `tests/test_cache.py`      | L111-132 |
+| `tests/test_twat_cache.py` | L55-68   |
+| `tests/test_cache.py`      | L157-175 |
 | `tests/test_twat_cache.py` | L227-237 |
-| `tests/test_cache.py` | L86-111 |
-| `tests/test_twat_cache.py` | L68-78 |
+| `tests/test_cache.py`      | L86-111  |
+| `tests/test_twat_cache.py` | L68-78   |
 | `tests/test_twat_cache.py` | L195-208 |
 | `tests/test_twat_cache.py` | L154-168 |
 | `tests/test_twat_cache.py` | L175-188 |
-| `tests/test_twat_cache.py` | L48-55 |
-| `tests/test_twat_cache.py` | L96-110 |
+| `tests/test_twat_cache.py` | L48-55   |
+| `tests/test_twat_cache.py` | L96-110  |
 
 </details>
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me update the test files to reflect our new objectives. I'll start with test_decorators.py since it's the main test file for our decorators:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # dependencies = [
@@ -854,17 +861,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let me update the test_cache.py file to include tests for our new features:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # dependencies = [
@@ -1027,44 +1032,44 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 The linter errors are related to missing type stubs and the fact that we haven't implemented the `acache` decorator and TTL support yet. These will be resolved once we implement those features.
 
 Let me know if you'd like me to:
+
 1. Implement the `acache` decorator and TTL support
-2. Add more test cases for specific features
-3. Make any other improvements to the test suite
+1. Add more test cases for specific features
+1. Make any other improvements to the test suite
 
 The key improvements we've made to the test suite include:
+
 1. Testing each backend explicitly for each decorator
-2. Testing fallback behavior
-3. Adding TTL tests
-4. Adding security tests
-5. Adding async support tests
-6. Adding race condition tests
+1. Testing fallback behavior
+1. Adding TTL tests
+1. Adding security tests
+1. Adding async support tests
+1. Adding race condition tests
 
 These changes align with our updated objectives from TODO.md and provide better test coverage for our enhanced functionality.
 
----
+______________________________________________________________________
 
 _**User**_
 
-Update  @LOG.md about what recent changes. Then update @TODO.md and there make a VERY COMPREHENSIVE PLAN that outlines in minute detail the changes to the codebase that will make the code reflect our goals and objectives. Right in @TODO.md write the object and function signatures of the API as it should be, for every file in the codebase  
+Update @LOG.md about what recent changes. Then update @TODO.md and there make a VERY COMPREHENSIVE PLAN that outlines in minute detail the changes to the codebase that will make the code reflect our goals and objectives. Right in @TODO.md write the object and function signatures of the API as it should be, for every file in the codebase
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
 I'll help update both files to reflect our current status and create a detailed plan. Let me start with LOG.md:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   to ensure that the code is linted and tested. This will inform your next steps. 
@@ -1123,29 +1128,20 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now, let me update TODO.md with a comprehensive plan including API signatures:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
+_\*\*\*\*_
 
----
+______________________________________________________________________
 
-_****_
-
-
-
----
-
-
-
----
-
+______________________________________________________________________

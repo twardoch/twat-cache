@@ -57,6 +57,7 @@ python cache_demo.py
 ```
 
 Output:
+
 ```
 Computing 10... (this takes 2 seconds)
 Result: 100, Time: 2.00s
@@ -219,6 +220,7 @@ print(f"Second run: {time.time() - start_time:.2f}s")
 ```
 
 Output:
+
 ```
 Loading sales_2024.csv...
 Transforming value with square
@@ -246,9 +248,9 @@ You've learned the basics! Here's where to go next:
 ### Best Practices
 
 1. **Start with `@ucache`** - it automatically picks the best backend
-2. **Set appropriate `maxsize`** to prevent memory issues
-3. **Use `ttl` for time-sensitive data** like API responses
-4. **Choose the right decorator** for your data type:
+1. **Set appropriate `maxsize`** to prevent memory issues
+1. **Use `ttl` for time-sensitive data** like API responses
+1. **Choose the right decorator** for your data type:
    - `@mcache` for small, frequently accessed data
    - `@bcache` for data that should persist
    - `@fcache` for large objects like arrays
@@ -257,6 +259,7 @@ You've learned the basics! Here's where to go next:
 ## Common Patterns
 
 ### API Response Caching
+
 ```python
 @ucache(ttl=300)  # 5-minute cache
 def get_weather(city):
@@ -264,6 +267,7 @@ def get_weather(city):
 ```
 
 ### Database Query Caching
+
 ```python
 @bcache(folder_name="db_cache", ttl=3600)  # 1-hour persistent cache
 def get_user_profile(user_id):
@@ -271,6 +275,7 @@ def get_user_profile(user_id):
 ```
 
 ### Computation Caching
+
 ```python
 @mcache(maxsize=1000)  # Keep last 1000 results
 def fibonacci(n):
@@ -284,8 +289,8 @@ def fibonacci(n):
 ### Cache Not Working?
 
 1. Check that function arguments are hashable
-2. Verify the cache backend is installed
-3. Enable debug logging:
+1. Verify the cache backend is installed
+1. Enable debug logging:
 
 ```python
 import os
@@ -295,8 +300,8 @@ os.environ["TWAT_CACHE_DEBUG"] = "1"
 ### Performance Issues?
 
 1. Monitor cache hit rate with `cache_info()`
-2. Adjust `maxsize` based on memory usage
-3. Consider different backends for your use case
+1. Adjust `maxsize` based on memory usage
+1. Consider different backends for your use case
 
 ## Summary
 

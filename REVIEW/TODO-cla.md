@@ -1,4 +1,5 @@
 # twat-cache Repository Improvement Plan
+
 <!-- this_file: REVIEW/TODO-cla.md -->
 
 ## Executive Summary
@@ -8,6 +9,7 @@ This document outlines a comprehensive improvement plan for the twat-cache repos
 ## Current State Analysis
 
 ### Strengths
+
 - **Well-architected codebase**: Clean separation between decorators, engines, configuration, and context management
 - **Comprehensive engine support**: 7 different cache engines with proper fallback mechanisms
 - **Modern Python tooling**: Uses Ruff, MyPy, pytest, and modern packaging with pyproject.toml
@@ -17,24 +19,28 @@ This document outlines a comprehensive improvement plan for the twat-cache repos
 ### Critical Issues Identified
 
 #### 1. Documentation Gaps
+
 - **Missing public API documentation**: Only README.md serves as main documentation
 - **Incomplete docstrings**: Many functions lack proper Google-style docstrings
 - **No developer onboarding guide**: Contributing.md missing, setup process unclear
 - **API reference absent**: No automated API documentation generation
 
 #### 2. Code Quality Issues
+
 - **Type hints inconsistency**: Not all functions have complete type annotations
 - **Large files**: decorators.py at 747 lines needs refactoring
 - **Missing error handling**: Some edge cases not properly handled
 - **Inconsistent logging**: Ad-hoc logging implementation
 
 #### 3. Testing Limitations
+
 - **No coverage metrics**: No way to measure actual test coverage
 - **Missing integration tests**: Limited cross-component testing
 - **No performance benchmarks**: test_benchmark.py exists but needs enhancement
 - **Async testing gaps**: Limited async functionality testing
 
 #### 4. Development Experience
+
 - **Complex TODO.md**: 170+ items without prioritization
 - **Scattered configuration**: Multiple config files need consolidation
 - **Missing tooling**: No pre-commit hooks, inconsistent linting setup
@@ -45,10 +51,12 @@ This document outlines a comprehensive improvement plan for the twat-cache repos
 ### Priority 1: Critical Fixes (Week 1-2)
 
 #### 1.1 Documentation Infrastructure
+
 **Problem**: Users and contributors lack proper documentation
 **Solution**: Implement comprehensive documentation system
 
 **Specific Actions:**
+
 ```markdown
 - [ ] Set up MkDocs Material with modern theme and features
 - [ ] Create documentation structure:
@@ -62,6 +70,7 @@ This document outlines a comprehensive improvement plan for the twat-cache repos
 ```
 
 **Example Implementation:**
+
 ```yaml
 # mkdocs.yml enhancement
 theme:
@@ -75,10 +84,12 @@ theme:
 ```
 
 #### 1.2 Type System Completion
+
 **Problem**: Inconsistent type hints affecting developer experience
 **Solution**: Complete type annotation coverage
 
 **Specific Actions:**
+
 ```markdown
 - [ ] Add type hints to all public functions in decorators.py
 - [ ] Complete type annotations in config.py and context.py
@@ -89,6 +100,7 @@ theme:
 ```
 
 **Example Code Enhancement:**
+
 ```python
 # Before
 def mcache(maxsize=128, ttl=None, policy="lru"):
@@ -102,10 +114,12 @@ def mcache(
 ```
 
 #### 1.3 Testing Infrastructure Overhaul
+
 **Problem**: Cannot measure test quality or ensure comprehensive coverage
 **Solution**: Implement modern testing infrastructure
 
 **Specific Actions:**
+
 ```markdown
 - [ ] Set up pytest-cov for coverage measurement
 - [ ] Reorganize tests into logical categories:
@@ -119,6 +133,7 @@ def mcache(
 ```
 
 **Example Test Structure:**
+
 ```python
 # tests/unit/test_decorators.py
 @pytest.mark.parametrize("engine", ["functools", "cachetools", "cachebox"])
@@ -130,10 +145,12 @@ def test_mcache_with_engines(engine, ttl, monkeypatch):
 ### Priority 2: Code Quality Enhancements (Week 3-4)
 
 #### 2.1 Refactor Large Modules
+
 **Problem**: decorators.py at 747 lines is complex and hard to maintain
 **Solution**: Break down into focused, single-responsibility modules
 
 **Specific Actions:**
+
 ```markdown
 - [ ] Extract backend selection logic to separate module
 - [ ] Move key generation to utils module
@@ -143,6 +160,7 @@ def test_mcache_with_engines(engine, ttl, monkeypatch):
 ```
 
 **Example Refactoring:**
+
 ```python
 # New structure
 src/twat_cache/
@@ -159,10 +177,12 @@ src/twat_cache/
 ```
 
 #### 2.2 Error Handling and Validation Enhancement
+
 **Problem**: Inconsistent error handling and user input validation
 **Solution**: Comprehensive error handling system
 
 **Specific Actions:**
+
 ```markdown
 - [ ] Create custom exception hierarchy with clear error messages
 - [ ] Add input validation for all public APIs
@@ -173,6 +193,7 @@ src/twat_cache/
 ```
 
 **Example Error Handling:**
+
 ```python
 class CacheConfigurationError(TwatCacheError):
     """Raised when cache configuration is invalid."""
@@ -192,10 +213,12 @@ def validate_maxsize(maxsize: int) -> int:
 ```
 
 #### 2.3 Performance Optimization
+
 **Problem**: No performance monitoring or optimization
 **Solution**: Implement performance tracking and optimization
 
 **Specific Actions:**
+
 ```markdown
 - [ ] Add performance monitoring to all decorators
 - [ ] Implement cache hit/miss ratio tracking
@@ -208,10 +231,12 @@ def validate_maxsize(maxsize: int) -> int:
 ### Priority 3: Developer Experience (Week 5-6)
 
 #### 3.1 Development Tooling Enhancement
+
 **Problem**: Inconsistent development environment and tooling
 **Solution**: Standardize and automate development workflow
 
 **Specific Actions:**
+
 ```markdown
 - [ ] Set up comprehensive pre-commit hooks
 - [ ] Create development environment setup automation
@@ -222,6 +247,7 @@ def validate_maxsize(maxsize: int) -> int:
 ```
 
 **Example Pre-commit Configuration:**
+
 ```yaml
 # .pre-commit-config.yaml
 repos:
@@ -239,10 +265,12 @@ repos:
 ```
 
 #### 3.2 CLI and Tooling Development
+
 **Problem**: No command-line interface for cache management
 **Solution**: Create comprehensive CLI tools
 
 **Specific Actions:**
+
 ```markdown
 - [ ] Develop cache inspection CLI commands
 - [ ] Add cache statistics and monitoring tools
@@ -253,6 +281,7 @@ repos:
 ```
 
 **Example CLI Interface:**
+
 ```bash
 # Cache management commands
 twat-cache stats                    # Show global cache statistics
@@ -263,10 +292,12 @@ twat-cache benchmark [engine]      # Performance testing
 ```
 
 #### 3.3 Configuration Management Improvement
+
 **Problem**: Configuration scattered across multiple files
 **Solution**: Centralized, validated configuration system
 
 **Specific Actions:**
+
 ```markdown
 - [ ] Enhance CacheConfig with environment variable support
 - [ ] Add configuration file support (TOML/YAML)
@@ -279,10 +310,12 @@ twat-cache benchmark [engine]      # Performance testing
 ### Priority 4: Advanced Features (Week 7-8)
 
 #### 4.1 Cache Engine Enhancements
+
 **Problem**: Limited engine capabilities and features
 **Solution**: Expand engine functionality and add new engines
 
 **Specific Actions:**
+
 ```markdown
 - [ ] Implement Redis cache engine for distributed caching
 - [ ] Add Memcached support for high-performance scenarios
@@ -293,6 +326,7 @@ twat-cache benchmark [engine]      # Performance testing
 ```
 
 **Example New Engine:**
+
 ```python
 class RedisCacheEngine(BaseCacheEngine):
     """Redis-based distributed cache engine."""
@@ -309,10 +343,12 @@ class RedisCacheEngine(BaseCacheEngine):
 ```
 
 #### 4.2 Monitoring and Observability
+
 **Problem**: No visibility into cache performance and behavior
 **Solution**: Comprehensive monitoring and observability
 
 **Specific Actions:**
+
 ```markdown
 - [ ] Implement structured logging with correlation IDs
 - [ ] Add metrics collection (Prometheus compatible)
@@ -323,10 +359,12 @@ class RedisCacheEngine(BaseCacheEngine):
 ```
 
 #### 4.3 Plugin System Development
+
 **Problem**: No extensibility for custom cache engines or behaviors
 **Solution**: Comprehensive plugin architecture
 
 **Specific Actions:**
+
 ```markdown
 - [ ] Design plugin discovery and loading mechanism
 - [ ] Create plugin API specification
@@ -339,10 +377,12 @@ class RedisCacheEngine(BaseCacheEngine):
 ### Priority 5: Community and Ecosystem (Week 9-10)
 
 #### 5.1 Integration Libraries
+
 **Problem**: No integration with popular frameworks
 **Solution**: Create framework-specific integrations
 
 **Specific Actions:**
+
 ```markdown
 - [ ] FastAPI middleware for automatic caching
 - [ ] Django cache backend implementation
@@ -353,6 +393,7 @@ class RedisCacheEngine(BaseCacheEngine):
 ```
 
 **Example FastAPI Integration:**
+
 ```python
 from fastapi import FastAPI
 from twat_cache.integrations.fastapi import CacheMiddleware
@@ -371,10 +412,12 @@ async def get_user(user_id: int):
 ```
 
 #### 5.2 Community Resources
+
 **Problem**: No community infrastructure for support and contribution
 **Solution**: Build comprehensive community resources
 
 **Specific Actions:**
+
 ```markdown
 - [ ] Create comprehensive contributing guidelines
 - [ ] Set up GitHub issue templates
@@ -388,10 +431,12 @@ async def get_user(user_id: int):
 ### Priority 6: Quality Assurance (Ongoing)
 
 #### 6.1 Automated Quality Checks
+
 **Problem**: Manual quality assurance is error-prone
 **Solution**: Comprehensive automated quality pipeline
 
 **Specific Actions:**
+
 ```markdown
 - [ ] Set up security scanning with Bandit
 - [ ] Implement dependency vulnerability checking
@@ -402,10 +447,12 @@ async def get_user(user_id: int):
 ```
 
 #### 6.2 Release Management
+
 **Problem**: No standardized release process
 **Solution**: Automated, reliable release pipeline
 
 **Specific Actions:**
+
 ```markdown
 - [ ] Implement semantic versioning automation
 - [ ] Create automated changelog generation
@@ -418,65 +465,80 @@ async def get_user(user_id: int):
 ## Implementation Timeline
 
 ### Phase 1: Foundation (Weeks 1-2)
+
 **Focus**: Critical infrastructure and documentation
+
 - Documentation system setup
 - Type system completion
 - Testing infrastructure
 - Basic CI/CD improvements
 
 **Success Metrics**:
+
 - Documentation site live and accessible
 - 100% type hint coverage
 - 90%+ test coverage
 - All CI checks passing
 
 ### Phase 2: Quality (Weeks 3-4)
+
 **Focus**: Code quality and maintainability
+
 - Large module refactoring
 - Error handling enhancement
 - Performance optimization
 - Code organization improvement
 
 **Success Metrics**:
+
 - No files >300 lines
 - Comprehensive error handling
 - Performance benchmarks established
-- Code duplication <5%
+- Code duplication \<5%
 
 ### Phase 3: Experience (Weeks 5-6)
+
 **Focus**: Developer and user experience
+
 - Development tooling
 - CLI development
 - Configuration management
 - Debugging capabilities
 
 **Success Metrics**:
+
 - Complete development setup automation
 - Functional CLI interface
 - Centralized configuration
 - Enhanced debugging tools
 
 ### Phase 4: Features (Weeks 7-8)
+
 **Focus**: Advanced functionality
+
 - New cache engines
 - Monitoring capabilities
 - Plugin system
 - Advanced features
 
 **Success Metrics**:
+
 - 2+ new cache engines
 - Monitoring dashboard
 - Plugin system functional
 - Advanced features documented
 
 ### Phase 5: Community (Weeks 9-10)
+
 **Focus**: Community building and ecosystem
+
 - Framework integrations
 - Community resources
 - Marketing materials
 - Ecosystem expansion
 
 **Success Metrics**:
+
 - 3+ framework integrations
 - Active community channels
 - Published content
@@ -485,17 +547,20 @@ async def get_user(user_id: int):
 ## Risk Mitigation
 
 ### Technical Risks
+
 - **Breaking Changes**: Maintain strict backward compatibility with deprecation warnings
 - **Performance Regression**: Continuous benchmarking in CI
 - **Dependency Conflicts**: Careful version management and testing
 - **Security Issues**: Regular security audits and automated scanning
 
 ### Resource Risks
+
 - **Development Capacity**: Prioritize high-impact, low-effort improvements first
 - **Maintenance Burden**: Focus on automation and self-service resources
 - **Community Support**: Build gradual community engagement
 
 ### Quality Risks
+
 - **Test Coverage Regression**: Mandatory coverage checks in CI
 - **Documentation Staleness**: Automated documentation testing
 - **Code Quality Decay**: Automated quality gates and regular reviews
@@ -503,15 +568,17 @@ async def get_user(user_id: int):
 ## Success Metrics
 
 ### Quantitative Metrics
+
 - **Test Coverage**: >95% line coverage, >90% branch coverage
 - **Type Coverage**: 100% of public APIs type-annotated
 - **Documentation**: 100% of public APIs documented
-- **Performance**: <1μs decorator overhead, <10ms cache miss
-- **Code Quality**: <5% duplication, <15 complexity score
+- **Performance**: \<1μs decorator overhead, \<10ms cache miss
+- **Code Quality**: \<5% duplication, \<15 complexity score
 - **Community**: >100 GitHub stars, >10 contributors
 
 ### Qualitative Metrics
-- **Developer Experience**: <5 minute setup time, clear error messages
+
+- **Developer Experience**: \<5 minute setup time, clear error messages
 - **User Experience**: Comprehensive examples, intuitive API
 - **Code Maintainability**: Clear architecture, modular design
 - **Community Health**: Active discussions, helpful responses

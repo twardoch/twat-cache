@@ -6,17 +6,17 @@ _**User**_
 
 1. Read @README.md — note that in the .venv you have the actual code of the 3rd party libs to consult!
 
-2. Read @LOG.md and @TODO.md
+1. Read @LOG.md and @TODO.md
 
-3. Step back and reason about the rationale: we wanted a simple package that exposes some decorators and passes all the cache heavy lifting to the 3rd parties. Check the implementation and tell me how we match. 
+1. Step back and reason about the rationale: we wanted a simple package that exposes some decorators and passes all the cache heavy lifting to the 3rd parties. Check the implementation and tell me how we match.
 
-4. Reduce the common API of our code to the minimum, don't try to expose a universal API that does everything. For that, implement an easy passthru that just exposes the objects or functions provided by the 3rd parties
+1. Reduce the common API of our code to the minimum, don't try to expose a universal API that does everything. For that, implement an easy passthru that just exposes the objects or functions provided by the 3rd parties
 
-5. What DOES matter, though, is ease of use. We wanted the 3 specialized decorators (mcache, bcache, fcache) and a universal ucache decorator. What I want is a seamless integration of the engines so that if a given engine isn't available, we issue a logger warning but a fallback mechanism kicks in. 
+1. What DOES matter, though, is ease of use. We wanted the 3 specialized decorators (mcache, bcache, fcache) and a universal ucache decorator. What I want is a seamless integration of the engines so that if a given engine isn't available, we issue a logger warning but a fallback mechanism kicks in.
 
-6. Rewrite our goals in @TODO.md to match the above
+1. Rewrite our goals in @TODO.md to match the above
 
-7. Adjusts the tests so they’re sensible and realistic. 
+1. Adjusts the tests so they’re sensible and realistic.
 
 YOUR CATCHPHRASE IS:
 
@@ -28,7 +28,7 @@ REPEAT IT OFTEN.
 
 Then adjust our implementation, and continue TODO
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
@@ -36,92 +36,89 @@ I'll help you analyze and refine the project according to your requirements. Let
 
 First, let me check the README and TODO files:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: README.md
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me check TODO.md:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: TODO.md
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me check the implementation of our cache engines:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 <details>
             <summary>Searched codebase "How are cache engines implemented in the codebase?" • **25** results</summary>
-        
-| File | Lines |
-|------|-------|
-| `src/twat_cache/engines/manager.py` | L79-127 |
-| `src/twat_cache/engines/manager.py` | L228-270 |
-| `src/twat_cache/engines/manager.py` | L185-228 |
-| `src/twat_cache/engines/base.py` | L201-270 |
-| `src/twat_cache/engines/__init__.py` | L1-23 |
-| `src/twat_cache/engines/manager.py` | L127-185 |
-| `src/twat_cache/engines/cachebox.py` | L1-72 |
-| `src/twat_cache/engines/base.py` | L1-67 |
-| `src/twat_cache/engines/diskcache.py` | L1-63 |
-| `src/twat_cache/engines/aiocache.py` | L1-54 |
-| `src/twat_cache/engines/cachetools.py` | L1-63 |
-| `src/twat_cache/engines/manager.py` | L1-79 |
-| `src/twat_cache/engines/diskcache.py` | L63-112 |
-| `src/twat_cache/engines/base.py` | L130-201 |
-| `src/twat_cache/engines/joblib.py` | L19-82 |
-| `src/twat_cache/engines/joblib.py` | L1-19 |
-| `src/twat_cache/engines/base.py` | L270-315 |
-| `src/twat_cache/engines/functools.py` | L1-62 |
-| `src/twat_cache/engines/cachetools.py` | L63-81 |
-| `src/twat_cache/engines/joblib.py` | L82-93 |
-| `src/twat_cache/engines/aiocache.py` | L54-112 |
-| `src/twat_cache/engines/functools.py` | L162-208 |
-| `src/twat_cache/engines/klepto.py` | L57-104 |
-| `src/twat_cache/engines/base.py` | L67-130 |
-| `src/twat_cache/engines/klepto.py` | L1-57 |
+
+| File                                   | Lines    |
+| -------------------------------------- | -------- |
+| `src/twat_cache/engines/manager.py`    | L79-127  |
+| `src/twat_cache/engines/manager.py`    | L228-270 |
+| `src/twat_cache/engines/manager.py`    | L185-228 |
+| `src/twat_cache/engines/base.py`       | L201-270 |
+| `src/twat_cache/engines/__init__.py`   | L1-23    |
+| `src/twat_cache/engines/manager.py`    | L127-185 |
+| `src/twat_cache/engines/cachebox.py`   | L1-72    |
+| `src/twat_cache/engines/base.py`       | L1-67    |
+| `src/twat_cache/engines/diskcache.py`  | L1-63    |
+| `src/twat_cache/engines/aiocache.py`   | L1-54    |
+| `src/twat_cache/engines/cachetools.py` | L1-63    |
+| `src/twat_cache/engines/manager.py`    | L1-79    |
+| `src/twat_cache/engines/diskcache.py`  | L63-112  |
+| `src/twat_cache/engines/base.py`       | L130-201 |
+| `src/twat_cache/engines/joblib.py`     | L19-82   |
+| `src/twat_cache/engines/joblib.py`     | L1-19    |
+| `src/twat_cache/engines/base.py`       | L270-315 |
+| `src/twat_cache/engines/functools.py`  | L1-62    |
+| `src/twat_cache/engines/cachetools.py` | L63-81   |
+| `src/twat_cache/engines/joblib.py`     | L82-93   |
+| `src/twat_cache/engines/aiocache.py`   | L54-112  |
+| `src/twat_cache/engines/functools.py`  | L162-208 |
+| `src/twat_cache/engines/klepto.py`     | L57-104  |
+| `src/twat_cache/engines/base.py`       | L67-130  |
+| `src/twat_cache/engines/klepto.py`     | L1-57    |
 
 </details>
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me analyze the current state and propose changes based on your requirements:
 
 1. **Current State Analysis**:
+
 - We have a robust but complex caching system with multiple backends
 - Each backend has its own implementation with specific features
 - The code tries to provide a universal API across all backends
 - There's a lot of boilerplate and repeated code
 
 2. **Core Issues**:
+
 - Too much abstraction trying to unify different caching approaches
 - Complex configuration system
 - Trying to handle too many edge cases
 - Not enough focus on ease of use
 
 3. **Your Requirements**:
+
 - Simple package with decorators
 - Let 3rd parties do the heavy lifting
 - Minimal common API
@@ -133,11 +130,11 @@ Let me analyze the current state and propose changes based on your requirements:
 
 Let me update the TODO.md first to reflect our new direction:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
-```diff
+````diff
   # twat_cache TODO List
   
 - ## Overview
@@ -325,80 +322,80 @@ _****_
 +    - Fall back gracefully with warning
 +    - Always have functools.lru_cache as backup
   
-```
+````
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Wait, but let me think critically about this plan:
 
 1. **Potential Issues**:
+
 - We still need to maintain backward compatibility for existing users
 - The fallback mechanism needs to be smart about performance implications
 - We need to handle async functions properly
 
 2. **Additional Considerations**:
+
 - Should we keep the engine manager for backend selection?
 - How do we handle cache invalidation across backends?
 - What about cache key generation?
 
 Let me check our test suite to see what we need to adjust:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 <details>
             <summary>Searched codebase "test files in the codebase" • **25** results</summary>
-        
-| File | Lines |
-|------|-------|
-| `tests/test_config.py` | L145-163 |
-| `tests/test_config.py` | L81-101 |
-| `tests/test_config.py` | L65-81 |
+
+| File                       | Lines    |
+| -------------------------- | -------- |
+| `tests/test_config.py`     | L145-163 |
+| `tests/test_config.py`     | L81-101  |
+| `tests/test_config.py`     | L65-81   |
 | `tests/test_twat_cache.py` | L110-118 |
-| `tests/test_twat_cache.py` | L1-42 |
-| `tests/test_config.py` | L163-188 |
-| `tests/test_engines.py` | L1-35 |
-| `tests/test_twat_cache.py` | L88-96 |
-| `tests/test_config.py` | L101-120 |
-| `tests/test_cache.py` | L1-41 |
-| `tests/test_config.py` | L188-199 |
-| `tests/test_engines.py` | L47-54 |
-| `tests/test_config.py` | L46-65 |
+| `tests/test_twat_cache.py` | L1-42    |
+| `tests/test_config.py`     | L163-188 |
+| `tests/test_engines.py`    | L1-35    |
+| `tests/test_twat_cache.py` | L88-96   |
+| `tests/test_config.py`     | L101-120 |
+| `tests/test_cache.py`      | L1-41    |
+| `tests/test_config.py`     | L188-199 |
+| `tests/test_engines.py`    | L47-54   |
+| `tests/test_config.py`     | L46-65   |
 | `tests/test_twat_cache.py` | L130-138 |
-| `tests/test_cache.py` | L132-157 |
-| `tests/test_engines.py` | L133-152 |
-| `tests/test_twat_cache.py` | L96-110 |
-| `tests/test_engines.py` | L88-98 |
-| `tests/test_engines.py` | L54-67 |
+| `tests/test_cache.py`      | L132-157 |
+| `tests/test_engines.py`    | L133-152 |
+| `tests/test_twat_cache.py` | L96-110  |
+| `tests/test_engines.py`    | L88-98   |
+| `tests/test_engines.py`    | L54-67   |
 | `tests/test_twat_cache.py` | L214-227 |
 | `tests/test_twat_cache.py` | L195-208 |
-| `tests/test_engines.py` | L152-178 |
+| `tests/test_engines.py`    | L152-178 |
 | `tests/test_twat_cache.py` | L188-195 |
-| `tests/test_config.py` | L1-46 |
-| `tests/test_twat_cache.py` | L55-68 |
+| `tests/test_config.py`     | L1-46    |
+| `tests/test_twat_cache.py` | L55-68   |
 
 </details>
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Based on the test files, I see we need to make several adjustments:
 
 1. **Simplify Test Suite**:
+
 - Remove complex configuration tests
 - Focus on testing the core decorators
 - Add specific tests for fallback behavior
 - Keep basic functionality tests
 
 2. **Adjust Test Structure**:
+
 - Create separate test files for each decorator
 - Add integration tests for ucache fallback
 - Add simple performance benchmarks
@@ -406,9 +403,9 @@ Based on the test files, I see we need to make several adjustments:
 
 Let me propose a new test structure:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
 - 
@@ -609,17 +606,15 @@ _****_
 + 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me fix the linter error:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   """
@@ -629,19 +624,17 @@ _****_
   from pathlib import Path
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let me propose a simplified implementation of our decorators:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
-```diff
+````diff
 - """Specialized cache decorators for different use cases."""
 - 
 + #!/usr/bin/env -S uv run
@@ -946,19 +939,17 @@ _****_
 + 
 +     return decorator
   
-```
+````
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me run our catchphrase to check if everything works:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -1632,34 +1623,35 @@ or: assert None == 'test_value'                                           ======
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see several issues that need to be fixed:
 
 1. **Cache Key Generation**:
+
 - Lists are unhashable, need to convert to tuples
 - Need to handle kwargs properly
 - Need to handle complex types
 
 2. **Backend Issues**:
+
 - Backends not properly initialized
 - Cache persistence not working
 - Stats not working correctly
 
 3. **Test Issues**:
+
 - Config parameter not supported in ucache
 - Fallback tests failing
 - Stats tests failing
 
 Let me fix these issues one by one. First, let's fix the cache key generation and backend initialization:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -1828,17 +1820,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me fix the linter errors:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   #   "diskcache",
@@ -1943,19 +1933,15 @@ _****_
           if preferred_engine == "fast" and HAS_CACHEBOX:
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Let me run our catchphrase again to check if the changes helped:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -2671,37 +2657,36 @@ or: assert None == 'test_value'
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see several issues that need to be fixed:
 
 1. **Cache Key Generation**:
+
 - The key generation is working better now, but we need to handle kwargs properly
 - Need to fix the cache clearing mechanism
 
 2. **Backend Issues**:
+
 - Need to fix the stats tracking
 - Need to fix the backend availability checks
 - Need to fix the cache persistence
 
 3. **Test Issues**:
+
 - Need to fix the config handling in ucache
 - Need to fix the fallback tests
 - Need to fix the stats tests
 
 Let me fix these issues one by one. First, let's fix the cache clearing and stats:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
-```diff
+````diff
   
   """
 - Main cache interface.
@@ -2878,21 +2863,17 @@ _****_
 + 
 +     return stats
   
-```
+````
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's update the decorators to use the new cache registry:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   import functools
@@ -2962,19 +2943,15 @@ _****_
           return wrapper
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Let me run our catchphrase again to check if the changes helped:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -3668,31 +3645,29 @@ or: assert None == 'test_value'
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see several issues that need to be fixed:
 
 1. **Cache Registry Issues**:
+
 - Cache clearing is working but not updating the call count
 - Stats are not being properly tracked
 - Need to fix the config handling
 
 2. **Backend Issues**:
+
 - Need to fix the backend availability checks
 - Need to fix the cache persistence
 - Need to fix the stats tracking
 
 Let me fix these issues one by one. First, let's fix the cache registry and stats:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -3856,21 +3831,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's update the decorators to use the new stats system:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   import uuid
@@ -4027,21 +3996,15 @@ _****_
           return wrapper
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Let me run our catchphrase again to check if the changes helped:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -4668,35 +4631,32 @@ or: assert None == 'test_value'
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 I see several remaining issues:
 
 1. **Config Handling**:
+
 - Need to fix the config handling in ucache
 - Need to fix the backend availability checks
 
 2. **Cache Persistence**:
+
 - Need to fix the backend persistence
 - Need to fix the cache directory handling
 
 3. **Exception Handling**:
+
 - Need to fix exception caching
 - Need to fix kwargs handling
 
 Let me fix these issues one by one. First, let's fix the config handling:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # dependencies = [
@@ -4972,23 +4932,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's update the decorators to use the new config system:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   import uuid
@@ -5095,23 +5047,15 @@ _****_
       def decorator(func: Callable[P, R]) -> Callable[P, R]:
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 Let me run our catchphrase again to check if the changes fixed the issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -5362,19 +5306,15 @@ ERROR tests/test_config.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see we need to fix the test files to match our new simplified config system. Let me update the test files:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # dependencies = [
@@ -5599,19 +5539,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Let me run our catchphrase again to check if the changes fixed the issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -6623,48 +6559,38 @@ ror: 'CacheConfig' object has no attribute 'get_maxsize'
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 I see several issues that need to be fixed:
 
 1. **Config Compatibility**:
+
 - Need to fix the config compatibility with the old engine system
 - Need to fix the cache directory handling
 
 2. **Engine Issues**:
+
 - Need to fix the engine validation
 - Need to fix the backend availability checks
 - Need to fix the cache persistence
 
 Let me fix these issues one by one. First, let's fix the config compatibility:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
-
----
-
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Let me fix the engine validation:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
               "misses": self._misses,
@@ -6723,21 +6649,15 @@ _****_
                   elif isinstance(result, Exception):
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Let me run our catchphrase again to check if the changes fixed the issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -7749,34 +7669,28 @@ ror: 'CacheConfig' object has no attribute 'get_maxsize'
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 I see several issues that need to be fixed:
 
 1. **Config Compatibility**:
+
 - Need to fix the get_maxsize() method in CacheConfig
 - Need to fix the cache_dir parameter handling
 
 2. **Engine Issues**:
+
 - Need to fix the backend availability checks
 - Need to fix the cache persistence
 - Need to fix the exception handling
 
 Let me fix these issues one by one. First, let's fix the config compatibility:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -7909,21 +7823,15 @@ _****_
                   if result is None:
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Let me fix the engine validation:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -7963,17 +7871,10 @@ _****_
               return wrapper
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
-
-
-
----
-
-
-
----
-
+______________________________________________________________________

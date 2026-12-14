@@ -126,6 +126,7 @@ def test_different_backends() -> None:
     ]
 
     for config in configs:
+
         @ucache(
             maxsize=config.maxsize,
             folder_name=config.folder_name,

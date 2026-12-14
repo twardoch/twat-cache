@@ -4,9 +4,9 @@
 
 _**User**_
 
-Read @TODO.md from 2.1. onwards. Rewrite that section, mark what's done, update @LOG.md 
+Read @TODO.md from 2.1. onwards. Rewrite that section, mark what's done, update @LOG.md
 
-As you develop, run 
+As you develop, run
 
 ```
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -14,16 +14,15 @@ uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run
 
 then continue on what's still TODO
 
-
----
+______________________________________________________________________
 
 _**Assistant**_
 
 I'll help you analyze and update the TODO list. First, let me check the current state of the project.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test
@@ -368,31 +367,27 @@ d_validator` cannot be appli...                                           !!!!!!
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see there are some critical issues to fix, particularly with the Pydantic field validators in the config system. Let me check the current state of the config file to understand the issue better.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/config.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see the issue. The Pydantic field validators are being used incorrectly. Let me fix the config file first, then I'll update the TODO list.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       """Cache configuration settings."""
@@ -540,17 +535,15 @@ _****_
                   retention="1 week",
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let me run the tests again to see if the Pydantic validator issues are resolved:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run test
@@ -1572,31 +1565,27 @@ CacheConfig() takes no arguments
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see several issues that need to be fixed. Let me update the TODO list based on the test results and then start fixing the issues. First, let me check the current state of the project by reading LOG.md:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: LOG.md
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now I'll update the TODO.md with a revised plan based on the test results and current state:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
     + ✅ **1.1.1. Correct Imports:**
@@ -1753,17 +1742,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now I'll update LOG.md with the latest changes and next steps:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # Changelog
@@ -1943,47 +1930,39 @@ _****_
   # Conslidation UI Project Analysis & Plan
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now that I've updated both TODO.md and LOG.md, let's start fixing the critical issues. The first priority is to fix the CacheConfig initialization issue. Let me check the current implementation:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/types.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let me check the config implementation:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/config.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see the issue. The CacheConfig class is trying to inherit from both BaseModel and CacheConfigBase (which is an ABC), but it's not properly implementing the abstract methods. Let me fix this:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -2075,19 +2054,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now I need to update the types.py file to remove the ABC since we're using Pydantic's model system instead:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -2205,19 +2180,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let me run the tests again to see if the CacheConfig initialization issue is fixed:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run test
@@ -3239,26 +3210,22 @@ Protocols cannot be instantiated
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see several issues that need to be fixed:
 
 1. The CacheConfig in types.py is now a Protocol but it's being used as a concrete class in tests
-2. The get_maxsize() method is missing but still being called
-3. Property access is not working correctly
-4. Path handling in GlobalConfig needs fixing
+1. The get_maxsize() method is missing but still being called
+1. Property access is not working correctly
+1. Path handling in GlobalConfig needs fixing
 
 Let me fix these issues one by one. First, let's fix the CacheConfig implementation:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -3311,19 +3278,15 @@ _****_
       def validate(self) -> None:
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let me fix the types.py file to properly define the Protocol:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       """Protocol defining the required configuration interface for cache engines."""
@@ -3371,21 +3334,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let me run the tests again to see what other issues need to be fixed:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run test
@@ -4397,45 +4354,41 @@ Protocols cannot be instantiated
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see several critical issues that need to be fixed:
 
 1. The main issue is that we're trying to use `CacheConfig` as a Protocol but also trying to instantiate it, which is causing the "Protocols cannot be instantiated" error.
-2. The `get_maxsize()` method is missing from the Config object.
-3. There are issues with property validation and type conversion.
+1. The `get_maxsize()` method is missing from the Config object.
+1. There are issues with property validation and type conversion.
 
 Let me check the current implementation of the config files:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/config.py
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/types.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see the issue now. We need to make several changes:
 
 1. First, let's fix the `CacheConfig` class in `config.py` to properly implement the Protocol:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -4486,17 +4439,15 @@ _****_
       def configure_logging(self) -> None:
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's update the `GlobalConfig` class to use the new configuration system:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -4610,31 +4561,27 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's update the test configuration to use the new system. First, let me check the test configuration:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: tests/test_config.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let's update the test configuration to work with our new implementation:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   import pytest
@@ -4722,23 +4669,19 @@ _****_
       assert cache_config.use_sql == global_config.default_use_sql
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
-
----
-
-_****_
-
-
+_\*\*\*\*_
 
 Now let's run the tests again to see if we've fixed the issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run test
@@ -4795,17 +4738,15 @@ ERROR tests/test_engines.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see the issue - we renamed `config` to `global_config` in the config.py file but the test is still trying to import the old name. Let me fix that:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from twat_cache.engines.manager import EngineManager, get_engine_manager
@@ -4816,25 +4757,19 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
-
----
-
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run test
@@ -4891,23 +4826,14 @@ ERROR tests/test_engines.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
+_\*\*\*\*_
 
+______________________________________________________________________
 
-
----
-
-_****_
-
-
-
----
-
-
-
----
-
+______________________________________________________________________

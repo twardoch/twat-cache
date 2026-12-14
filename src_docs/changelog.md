@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
 - Comprehensive MkDocs documentation with Material theme
 - Expanded test coverage across all modules
 - Type hints throughout the codebase
@@ -21,11 +22,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Performance benchmarking suite
 
 ### Changed
+
 - Improved error messages with actionable solutions
 - Enhanced logging with structured output
 - Refactored engine selection logic for better performance
 
 ### Fixed
+
 - Context manager compatibility with async functions
 - Memory leak in long-running cache instances
 - Edge cases in TTL expiration handling
@@ -33,9 +36,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0] - 2024-07-01
 
 ### Added
+
 - Initial release of TWAT-Cache
 - Universal cache decorator (`@ucache`)
-- Async cache decorator (`@acache`) 
+- Async cache decorator (`@acache`)
 - Multiple cache engine support:
   - FuncTools (built-in Python LRU cache)
   - CacheTools (advanced in-memory caching)
@@ -50,10 +54,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Full type hints and mypy support
 
 ### Security
+
 - Input validation for all cache keys
 - Safe serialization of cache entries
 
----
+______________________________________________________________________
 
 ## Version Guidelines
 
@@ -71,5 +76,5 @@ We use Semantic Versioning (MAJOR.MINOR.PATCH):
 - **Minor releases**: Monthly with new features
 - **Major releases**: Annually or for breaking changes
 
-[Unreleased]: https://github.com/twat-framework/twat-cache/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/twat-framework/twat-cache/releases/tag/v1.0.0
+[unreleased]: https://github.com/twat-framework/twat-cache/compare/v1.0.0...HEAD

@@ -76,15 +76,15 @@ class AioCacheEngine(BaseCacheEngine[P, R]):
 
         # Use the cache class type instead of instance
         cache_type = type(self._cache)
-        
+
         return cast(
             Callable[P, R],
             cached(
                 ttl=self._config.ttl,
                 cache=cache_type,
                 namespace=self._config.folder_name,
-                endpoint=getattr(self._cache, 'endpoint', None),
-                port=getattr(self._cache, 'port', None),
+                endpoint=getattr(self._cache, "endpoint", None),
+                port=getattr(self._cache, "port", None),
             )(func),
         )
 
@@ -161,4 +161,3 @@ class AioCacheEngine(BaseCacheEngine[P, R]):
             "size": len(self._cache),
             "backend": self._cache.__class__.__name__,
         }
-

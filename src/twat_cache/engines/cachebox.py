@@ -151,4 +151,3 @@ class CacheBoxEngine(BaseCacheEngine[P, R]):
             "maxsize": self._cache.maxsize,
             "policy": self._config.policy,
         }
-

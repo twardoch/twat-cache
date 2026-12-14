@@ -242,6 +242,7 @@ class BaseCacheEngine(ABC, Generic[P, R]):
         """Get the name of the cache engine."""
         return self.__class__.__name__
 
+
 # The CacheEngine class previously defined here was a concrete in-memory implementation
 # that was largely redundant or confusing given FunctoolsCacheEngine and other specific
 # engine implementations. It has been removed as part of streamlining for MVP.

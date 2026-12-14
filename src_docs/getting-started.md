@@ -106,9 +106,9 @@ print(f"Time: {time.time() - start:.2f} seconds")
 When you add the `@ucache` decorator:
 
 1. **First Call**: The function executes normally, but the result is stored in cache
-2. **Subsequent Calls**: If the same arguments are used, the cached result is returned instantly
-3. **Automatic Key Generation**: Arguments are automatically converted to cache keys
-4. **Smart Backend Selection**: `ucache` automatically picks the best available cache engine
+1. **Subsequent Calls**: If the same arguments are used, the cached result is returned instantly
+1. **Automatic Key Generation**: Arguments are automatically converted to cache keys
+1. **Smart Backend Selection**: `ucache` automatically picks the best available cache engine
 
 ## Basic Configuration
 
@@ -173,16 +173,16 @@ asyncio.run(main())
 
 TWAT-Cache provides several decorators for different use cases:
 
-| Decorator | Use Case | Backend |
-|-----------|----------|---------|
-| `@ucache` | General purpose (recommended) | Auto-selected |
-| `@acache` | Async functions | aiocache |
-| `@mcache` | Memory-only caching | cachetools/cachebox |
-| `@bcache` | Basic disk caching | diskcache |
-| `@fcache` | Large objects (NumPy, pandas) | joblib |
+| Decorator | Use Case                      | Backend             |
+| --------- | ----------------------------- | ------------------- |
+| `@ucache` | General purpose (recommended) | Auto-selected       |
+| `@acache` | Async functions               | aiocache            |
+| `@mcache` | Memory-only caching           | cachetools/cachebox |
+| `@bcache` | Basic disk caching            | diskcache           |
+| `@fcache` | Large objects (NumPy, pandas) | joblib              |
 
 !!! tip "Pro Tip"
-    Start with `@ucache` - it automatically selects the best backend for your use case!
+Start with `@ucache` - it automatically selects the best backend for your use case!
 
 ## Next Steps
 
@@ -191,35 +191,35 @@ Now that you've created your first cached function, explore more features:
 <div class="grid cards" markdown>
 
 - :material-book-open-variant: **[User Guide](user-guide/index.md)**
-    
-    Deep dive into all features and configuration options
+
+  Deep dive into all features and configuration options
 
 - :material-cog: **[Configuration Guide](user-guide/configuration.md)**
-    
-    Learn about advanced configuration and environment variables
+
+  Learn about advanced configuration and environment variables
 
 - :material-test-tube: **[Examples](examples/index.md)**
-    
-    See real-world examples and best practices
+
+  See real-world examples and best practices
 
 - :material-api: **[API Reference](api/index.md)**
-    
-    Complete API documentation
+
+  Complete API documentation
 
 </div>
 
 ## Quick Tips
 
 !!! success "Best Practices"
-    - Use `@ucache` for most cases - it's smart about backend selection
-    - Set appropriate `maxsize` to prevent memory issues
-    - Use `ttl` for time-sensitive data like API responses
-    - Monitor cache performance with debug logging
+\- Use `@ucache` for most cases - it's smart about backend selection
+\- Set appropriate `maxsize` to prevent memory issues
+\- Use `ttl` for time-sensitive data like API responses
+\- Monitor cache performance with debug logging
 
 !!! warning "Common Pitfalls"
-    - Don't cache functions with side effects
-    - Be careful with mutable arguments (lists, dicts)
-    - Remember that cached functions won't see database updates
+\- Don't cache functions with side effects
+\- Be careful with mutable arguments (lists, dicts)
+\- Remember that cached functions won't see database updates
 
 ## Getting Help
 
@@ -228,6 +228,6 @@ Now that you've created your first cached function, explore more features:
 - 💬 Join our community discussions
 - 📧 Contact the maintainers
 
----
+______________________________________________________________________
 
 Ready to dive deeper? Head to the [User Guide](user-guide/index.md) to learn about all the features TWAT-Cache has to offer!

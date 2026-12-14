@@ -10,13 +10,13 @@ TWAT-Cache provides five main decorators, each optimized for specific use cases.
 
 ## Overview
 
-| Decorator | Purpose | Best For | Persistence |
-|-----------|---------|----------|-------------|
-| `@ucache` | Universal (auto-selects backend) | General use (recommended) | Varies |
-| `@mcache` | Memory caching | Speed-critical operations | No |
-| `@bcache` | Basic disk caching | Persistent storage | Yes |
-| `@fcache` | File caching | Large objects | Yes |
-| `@acache` | Async caching | Async/await functions | No |
+| Decorator | Purpose                          | Best For                  | Persistence |
+| --------- | -------------------------------- | ------------------------- | ----------- |
+| `@ucache` | Universal (auto-selects backend) | General use (recommended) | Varies      |
+| `@mcache` | Memory caching                   | Speed-critical operations | No          |
+| `@bcache` | Basic disk caching               | Persistent storage        | Yes         |
+| `@fcache` | File caching                     | Large objects             | Yes         |
+| `@acache` | Async caching                    | Async/await functions     | No          |
 
 ## Universal Cache: `@ucache`
 
@@ -73,8 +73,8 @@ def my_function(x):
 `@ucache` automatically selects backends based on:
 
 1. Function characteristics (sync/async)
-2. Available backends
-3. Your preferred_engine setting
+1. Available backends
+1. Your preferred_engine setting
 
 ```python
 # Automatically uses async backend
@@ -119,8 +119,8 @@ def cached_function(x):
 ### Backend Priority
 
 1. **CacheBox** (Rust): Fastest, if installed
-2. **CacheTools**: Feature-rich Python implementation
-3. **functools.lru_cache**: Built-in fallback
+1. **CacheTools**: Feature-rich Python implementation
+1. **functools.lru_cache**: Built-in fallback
 
 ### Use Cases
 
@@ -437,7 +437,7 @@ except KeyError:
 ### 1. Choose the Right Decorator
 
 - **Small, frequent**: Use `@mcache`
-- **Large objects**: Use `@fcache`  
+- **Large objects**: Use `@fcache`
 - **Persistence needed**: Use `@bcache`
 - **Async code**: Use `@acache`
 - **Not sure**: Use `@ucache`

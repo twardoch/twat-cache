@@ -15,7 +15,7 @@ overrides and ensure proper resource cleanup.
 Context Managers:
     engine_context: Create a temporary cache engine with specific configuration.
         Ensures proper cleanup when exiting the context.
-    
+
     CacheContext: Class-based context manager for more complex scenarios.
         Supports nested contexts and configuration inheritance.
 
@@ -28,25 +28,25 @@ Use Cases:
 
 Example:
     Basic usage with temporary configuration::
-    
+
         from twat_cache.context import engine_context
         from twat_cache import ucache
-        
+
         # Temporarily use a different cache configuration
         with engine_context(maxsize=50, ttl=60) as engine:
             @ucache
             def compute(x):
                 return x ** 2
-            
+
             result = compute(5)  # Uses temporary configuration
-    
+
     Using CacheContext for nested scenarios::
-    
+
         from twat_cache.context import CacheContext
-        
+
         with CacheContext(engine="memory", maxsize=100) as ctx1:
             # All caching in this block uses memory engine
-            
+
             with CacheContext(ttl=30) as ctx2:
                 # Inherits memory engine, adds TTL
                 result = cached_function()
@@ -106,7 +106,7 @@ def engine_context(
         if engine_name not in manager.list_engines():
             raise EngineNotAvailableError(engine_name)
         config_dict = engine_config.to_dict()
-        config_dict['preferred_engine'] = engine_name
+        config_dict["preferred_engine"] = engine_name
         final_engine_config = CacheConfig.from_dict(config_dict)
     else:
         final_engine_config = engine_config
@@ -170,7 +170,9 @@ def get_or_create_engine(
         msg = "No suitable engine could be created for the given configuration"
         raise EngineError(msg)
 
-    logger.debug("Created engine %s via get_or_create_engine", engine.__class__.__name__)
+    logger.debug(
+        "Created engine %s via get_or_create_engine", engine.__class__.__name__
+    )
     return engine
 
 
@@ -208,7 +210,7 @@ class CacheContext:
         current_config = self.config
         if self.engine_name:
             config_dict = self.config.to_dict()
-            config_dict['preferred_engine'] = self.engine_name
+            config_dict["preferred_engine"] = self.engine_name
             current_config = CacheConfig.from_dict(config_dict)
 
         self.engine = manager.create_engine_instance(current_config)
@@ -221,7 +223,9 @@ class CacheContext:
             msg = "No suitable engine could be created for the given configuration in CacheContext"
             raise EngineError(msg)
 
-        logger.debug(f"Created engine {self.engine.__class__.__name__} via CacheContext")
+        logger.debug(
+            f"Created engine {self.engine.__class__.__name__} via CacheContext"
+        )
         return self.engine
 
     def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:

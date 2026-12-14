@@ -4,9 +4,9 @@
 
 _**User**_
 
-F@TODO.md @README.md @VARIA.md @twat_cache O.md read Core goals and then execute TASK speced there. 
+F@TODO.md @README.md @VARIA.md @twat_cache O.md read Core goals and then execute TASK speced there.
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
@@ -18,51 +18,55 @@ Here's the revised plan, focusing on simplification and leveraging existing libr
 
 **DETAILED PLAN**
 
-1.  **Consolidate Decorators:** Instead of four separate decorators (`mcache`, `bcache`, `fcache`, `ucache`), we'll have *one* primary decorator: `twat_cache`. This decorator will handle backend selection and fallback logic internally. This significantly reduces code duplication.
+1. **Consolidate Decorators:** Instead of four separate decorators (`mcache`, `bcache`, `fcache`, `ucache`), we'll have *one* primary decorator: `twat_cache`. This decorator will handle backend selection and fallback logic internally. This significantly reduces code duplication.
 
-2.  **Simplify Engine Management:** Instead of the complex `EngineManager`, we'll use a simple prioritized list of backend types and a factory function to instantiate them. We'll keep the ability to specify a `preferred_engine`, but the fallback logic will be much simpler.
+1. **Simplify Engine Management:** Instead of the complex `EngineManager`, we'll use a simple prioritized list of backend types and a factory function to instantiate them. We'll keep the ability to specify a `preferred_engine`, but the fallback logic will be much simpler.
 
-3.  **Leverage `functools.lru_cache` as the Base:** We'll *always* use `functools.lru_cache` as the innermost wrapper. This provides a consistent interface and basic caching functionality even if no optional backends are installed. Other backends will *wrap* the `lru_cache` instance, adding their specific features (disk persistence, serialization, etc.).
+1. **Leverage `functools.lru_cache` as the Base:** We'll *always* use `functools.lru_cache` as the innermost wrapper. This provides a consistent interface and basic caching functionality even if no optional backends are installed. Other backends will *wrap* the `lru_cache` instance, adding their specific features (disk persistence, serialization, etc.).
 
-4.  **Simplified Configuration:** We'll use a single `CacheConfig` dataclass (which already exists, but we'll refine it) to hold configuration options. We'll remove the complex config system and rely on simple keyword arguments to the decorator.
+1. **Simplified Configuration:** We'll use a single `CacheConfig` dataclass (which already exists, but we'll refine it) to hold configuration options. We'll remove the complex config system and rely on simple keyword arguments to the decorator.
 
-5.  **Key Generation:** We'll improve the `make_key` function to handle a wider variety of input types more robustly, including dataclasses and Pydantic models. We'll use `json.dumps` with `sort_keys=True` and a custom encoder to handle unhashable types.
+1. **Key Generation:** We'll improve the `make_key` function to handle a wider variety of input types more robustly, including dataclasses and Pydantic models. We'll use `json.dumps` with `sort_keys=True` and a custom encoder to handle unhashable types.
 
-6.  **Cache Statistics:** We'll maintain a simple mechanism for tracking cache hits, misses, and size, but we'll simplify the `_active_caches` registry.
+1. **Cache Statistics:** We'll maintain a simple mechanism for tracking cache hits, misses, and size, but we'll simplify the `_active_caches` registry.
 
-7. **Serialization:** We will use `json` for serialization, and allow users to specify a custom serializer if needed.
+1. **Serialization:** We will use `json` for serialization, and allow users to specify a custom serializer if needed.
 
 **CODE STRUCTURES (and Pseudocode)**
 
-*   **`twat_cache/__init__.py`:**  No major changes, just export the main `twat_cache` decorator and `get_cache_path`.
+- **`twat_cache/__init__.py`:** No major changes, just export the main `twat_cache` decorator and `get_cache_path`.
 
-*   **`twat_cache/cache.py`:**
-    *   `clear_cache`: Simplified to clear all caches or a specific one by name.
-    *   `get_stats`: Simplified to return basic stats.
-    *   `_active_caches`:  We'll keep this, but it will store less information (mainly just the wrapper function and basic stats).
+- **`twat_cache/cache.py`:**
 
-*   **`twat_cache/config.py`:**
-    *   `CacheConfig`: Keep this, but remove `cache_type`. Add `serializer` (optional, defaults to `json`).
+  - `clear_cache`: Simplified to clear all caches or a specific one by name.
+  - `get_stats`: Simplified to return basic stats.
+  - `_active_caches`: We'll keep this, but it will store less information (mainly just the wrapper function and basic stats).
 
-*   **`twat_cache/decorators.py`:**
-    *   `twat_cache`: The *only* decorator.  It will take `folder_name`, `maxsize`, `preferred_engine`, and `serializer` as keyword arguments.
-        *   Internally, it will create a `CacheConfig`.
-        *   It will use a helper function (`_get_backend`) to select and instantiate the appropriate backend.
-        *   It will *always* create a `functools.lru_cache` instance.
-        *   If a backend is available, it will wrap the `lru_cache` instance with the backend's caching logic.
-        *   It will register the cache (wrapper function and stats) in `_active_caches`.
+- **`twat_cache/config.py`:**
 
-*   **`twat_cache/engines/`:**  We'll keep this directory, but drastically simplify the files.
-    *   `base.py`:  Keep the `BaseCacheEngine`, but simplify it.  It will no longer need to handle key generation or argument processing. It will primarily define the interface for `get`, `set`, and `clear`.
-    *   `functools.py`:  This will now simply contain a wrapper around `functools.lru_cache` to conform to the `BaseCacheEngine` interface.
-    *   `diskcache.py`, `cachebox.py`, `joblib.py`, etc.:  These will be significantly simplified. They will *only* implement the `get`, `set`, and `clear` methods, leveraging their respective libraries. They will *not* handle argument processing or key generation. They will wrap the `functools.lru_cache` instance.
-    *   `manager.py`:  This will be *removed*. Its functionality will be replaced by a simple helper function in `decorators.py`.
+  - `CacheConfig`: Keep this, but remove `cache_type`. Add `serializer` (optional, defaults to `json`).
 
-*   **`twat_cache/paths.py`:** No major changes.
+- **`twat_cache/decorators.py`:**
 
-*   **`twat_cache/types.py`:** No major changes.
+  - `twat_cache`: The *only* decorator. It will take `folder_name`, `maxsize`, `preferred_engine`, and `serializer` as keyword arguments.
+    - Internally, it will create a `CacheConfig`.
+    - It will use a helper function (`_get_backend`) to select and instantiate the appropriate backend.
+    - It will *always* create a `functools.lru_cache` instance.
+    - If a backend is available, it will wrap the `lru_cache` instance with the backend's caching logic.
+    - It will register the cache (wrapper function and stats) in `_active_caches`.
 
-*   **`twat_cache/utils.py`:** Add `make_key` function here.
+- **`twat_cache/engines/`:** We'll keep this directory, but drastically simplify the files.
+
+  - `base.py`: Keep the `BaseCacheEngine`, but simplify it. It will no longer need to handle key generation or argument processing. It will primarily define the interface for `get`, `set`, and `clear`.
+  - `functools.py`: This will now simply contain a wrapper around `functools.lru_cache` to conform to the `BaseCacheEngine` interface.
+  - `diskcache.py`, `cachebox.py`, `joblib.py`, etc.: These will be significantly simplified. They will *only* implement the `get`, `set`, and `clear` methods, leveraging their respective libraries. They will *not* handle argument processing or key generation. They will wrap the `functools.lru_cache` instance.
+  - `manager.py`: This will be *removed*. Its functionality will be replaced by a simple helper function in `decorators.py`.
+
+- **`twat_cache/paths.py`:** No major changes.
+
+- **`twat_cache/types.py`:** No major changes.
+
+- **`twat_cache/utils.py`:** Add `make_key` function here.
 
 **SNIPPETS and PSEUDOCODE**
 
@@ -425,22 +429,21 @@ class CacheConfig:
 
 This detailed plan and the accompanying code snippets provide a solid foundation for refactoring `twat_cache`. The key improvements are:
 
-*   **Reduced Code Duplication:** The single `twat_cache` decorator and simplified engine structure significantly reduce redundancy.
-*   **Simplified Logic:** The fallback mechanism is much easier to understand and maintain.
-*   **Improved Key Generation:** The `make_key` function is more robust.
-*   **Leveraging `functools.lru_cache`:** This provides a consistent base and simplifies the engine implementations.
-*   **Clearer Configuration:** The `CacheConfig` dataclass is streamlined.
+- **Reduced Code Duplication:** The single `twat_cache` decorator and simplified engine structure significantly reduce redundancy.
+- **Simplified Logic:** The fallback mechanism is much easier to understand and maintain.
+- **Improved Key Generation:** The `make_key` function is more robust.
+- **Leveraging `functools.lru_cache`:** This provides a consistent base and simplifies the engine implementations.
+- **Clearer Configuration:** The `CacheConfig` dataclass is streamlined.
 
 The next step is to implement these changes in the codebase. I will start by editing `src/twat_cache/decorators.py`, `src/twat_cache/utils.py`, `src/twat_cache/engines/base.py`, `src/twat_cache/engines/functools.py`, `src/twat_cache/cache.py`, and `src/twat_cache/config.py` as outlined above. Then I will simplify the other engine files, and finally remove `src/twat_cache/engines/manager.py`.
 
-
----
+______________________________________________________________________
 
 _**User**_
 
 continue
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
@@ -448,36 +451,35 @@ Okay, I've made the initial edits to `decorators.py`, `base.py`, `functools.py`,
 
 Wait, but... before moving on, let's double-check a few things:
 
-1.  **Decorator Logic:** The `twat_cache` decorator now correctly handles the selection of the backend and the fallback logic. It uses the `_get_backend` helper function to determine the appropriate engine based on availability and the `preferred_engine` setting. The `functools.lru_cache` is now implicitly used via the `FunctoolsCacheEngine`.
+1. **Decorator Logic:** The `twat_cache` decorator now correctly handles the selection of the backend and the fallback logic. It uses the `_get_backend` helper function to determine the appropriate engine based on availability and the `preferred_engine` setting. The `functools.lru_cache` is now implicitly used via the `FunctoolsCacheEngine`.
 
-2.  **Engine Base Class:** The `BaseCacheEngine` now defines the core `get`, `set`, and `clear` methods, which all backend implementations must provide. The `CacheEngine` class is removed, and the concrete engines now inherit directly from `BaseCacheEngine`. The `is_available` method is added as a classmethod.
+1. **Engine Base Class:** The `BaseCacheEngine` now defines the core `get`, `set`, and `clear` methods, which all backend implementations must provide. The `CacheEngine` class is removed, and the concrete engines now inherit directly from `BaseCacheEngine`. The `is_available` method is added as a classmethod.
 
-3.  **Functools Engine:** The `FunctoolsCacheEngine` is significantly simplified. It now correctly wraps `functools.lru_cache`.
+1. **Functools Engine:** The `FunctoolsCacheEngine` is significantly simplified. It now correctly wraps `functools.lru_cache`.
 
-4. **DiskCache Engine:** The `DiskCacheEngine` is simplified.
+1. **DiskCache Engine:** The `DiskCacheEngine` is simplified.
 
-5.  **Key Generation:** The `make_key` function is moved to `utils.py` and uses a custom JSON encoder to handle dataclasses. It also takes an optional `serializer` argument.
+1. **Key Generation:** The `make_key` function is moved to `utils.py` and uses a custom JSON encoder to handle dataclasses. It also takes an optional `serializer` argument.
 
-6.  **Cache Statistics:** The `cache.py` file now correctly tracks hits, misses, and size. The `register_cache` function stores the backend instance directly.
+1. **Cache Statistics:** The `cache.py` file now correctly tracks hits, misses, and size. The `register_cache` function stores the backend instance directly.
 
-7. **Config:** The `config.py` file now includes `serializer` in the `CacheConfig` and removes `use_sql` from the dataclass fields (keeping it as a read-only property).
+1. **Config:** The `config.py` file now includes `serializer` in the `CacheConfig` and removes `use_sql` from the dataclass fields (keeping it as a read-only property).
 
 Next, I will simplify the remaining engine files (`cachebox.py`, `joblib.py`, `klepto.py`, `aiocache.py`, `cachetools.py`) to conform to the new `BaseCacheEngine` interface, removing all logic that is now handled in `decorators.py` or `utils.py`. After that, I will remove the `engines/manager.py` file, and update `engines/__init__.py` accordingly. Finally, I will update `src/twat_cache/__init__.py` and `src/twat_cache/__main__.py` to reflect the changes. I will also update `DEPENDENCIES.txt` and `pyproject.toml` to reflect the changes in dependencies.
 
-
----
+______________________________________________________________________
 
 _**User**_
 
-Write exactly what you've do@LOG.md LOG.md and then update what needs to ve done in @TODO.md 
+Write exactly what you've do@LOG.md LOG.md and then update what needs to ve done in @TODO.md
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
 Okay, here are the updates for `LOG.md` and `TODO.md`:
 
-````markdown:LOG.md
+`````markdown:LOG.md
 ---
 this_file: LOG.md
 ---
@@ -1419,7 +1421,8 @@ Remember to run:
 
 ````bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
-````
+`````
+
 ````
 
 I've updated the TODO.md with the revised goals, task list, and added the `.cache` attribute exposure to the goals and testing sections. I've also marked many of the refactoring tasks as done. The next step is to implement the `.cache` attribute exposure and then simplify the remaining engine files.
@@ -1447,3 +1450,4 @@ _**Assistant**_
 
 ---
 
+````

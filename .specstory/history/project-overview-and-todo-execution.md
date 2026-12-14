@@ -4,79 +4,77 @@
 
 _**User**_
 
- Read @README.md to understand the project. Read @LOG.md to see what has been done. Read @TODO.md to see what you should do, and then: proceed with the TODO
+Read @README.md to understand the project. Read @LOG.md to see what has been done. Read @TODO.md to see what you should do, and then: proceed with the TODO
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
 I'll help you proceed with the TODO list based on the project understanding from README.md, LOG.md, and TODO.md. Let me analyze the current state and plan the next steps.
 
 Key Points from Analysis:
+
 1. This is a flexible caching utility package providing unified interface for various backends
-2. Currently at version 1.7.9 with critical issues to fix
-3. Main decorators planned: `mcache`, `bcache`, `fcache`, `acache`, `ucache`
-4. Most urgent issues are with CacheConfig and engine implementations
+1. Currently at version 1.7.9 with critical issues to fix
+1. Main decorators planned: `mcache`, `bcache`, `fcache`, `acache`, `ucache`
+1. Most urgent issues are with CacheConfig and engine implementations
 
 Critical Issues to Address First:
+
 1. CacheEngine import failing in test_engines.py
-2. CacheConfig initialization broken
-3. Cache stats tracking not working
-4. Cache maxsize enforcement issues
+1. CacheConfig initialization broken
+1. Cache stats tracking not working
+1. Cache maxsize enforcement issues
 
 Let me start by examining the current state of the core files to determine the best next step.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 <details>
             <summary>Listed directory src/twat_cache • **14** results</summary>
-        
-| Name |
-|-------|
+
+| Name                |
+| ------------------- |
 | 📄 `__version__.py` |
-| 📄 `decorators.py` |
-| 📄 `engines` |
-| 📄 `__pycache__` |
-| 📄 `py.typed` |
-| 📄 `config.py` |
-| 📄 `utils.py` |
-| 📄 `cache.py` |
-| 📄 `types` |
-| 📄 `.DS_Store` |
-| 📄 `type_defs.py` |
-| 📄 `__init__.py` |
-| 📄 `paths.py` |
-| 📄 `__main__.py` |
+| 📄 `decorators.py`  |
+| 📄 `engines`        |
+| 📄 `__pycache__`    |
+| 📄 `py.typed`       |
+| 📄 `config.py`      |
+| 📄 `utils.py`       |
+| 📄 `cache.py`       |
+| 📄 `types`          |
+| 📄 `.DS_Store`      |
+| 📄 `type_defs.py`   |
+| 📄 `__init__.py`    |
+| 📄 `paths.py`       |
+| 📄 `__main__.py`    |
 
 </details>
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 First, let's check the current state of the CacheConfig implementation since that's a critical issue:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/config.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see the issue - the current CacheConfig is using dataclasses but according to the TODO and LOG, it should be using Pydantic. Let's fix this first. I'll update the config.py file to use Pydantic with proper field validation:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # dependencies = [
@@ -280,37 +278,33 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now that we've updated the CacheConfig to use Pydantic with proper validation, let's check the base cache engine implementation since that's another critical issue:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/base.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see several issues in the base engine implementation that need to be fixed:
 
 1. The import of CacheConfig from type_defs.py is incorrect - we just moved it to config.py
-2. The concrete CacheEngine implementation is incomplete
-3. The key generation could be improved
+1. The concrete CacheEngine implementation is incomplete
+1. The key generation could be improved
 
 Let me fix these issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # dependencies = [
@@ -545,31 +539,27 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now that we've fixed the core configuration and base engine implementation, let's check the test files to see what's failing:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: tests/test_cache.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see several issues in the test file that need to be fixed to match our updated implementation. Let me update the test file:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   #   "klepto",
@@ -752,21 +742,21 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me summarize what we've done and what needs to be done next:
 
 1. Fixed Issues:
+
 - Updated CacheConfig to use Pydantic with proper validation
 - Improved base cache engine implementation with TTL and policy support
 - Added proper security features for disk caches
 - Updated test suite to match new implementation
 
 2. Remaining Issues:
+
 - Need to implement the specific decorators (mcache, bcache, fcache, acache)
 - Need to fix linter errors in test file
 - Need to implement proper backend selection in ucache
@@ -774,25 +764,21 @@ Let me summarize what we've done and what needs to be done next:
 
 Let's fix the decorator implementation next since that's causing most of the test failures:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/decorators.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Let me update the decorators to match our new implementation and fix the type issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   #   "joblib",
@@ -1320,17 +1306,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me fix the type_defs.py file to add the AsyncR type and then we can fix the other linter errors:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # dependencies = []
@@ -1355,17 +1339,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let me fix the remaining linter errors in decorators.py:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   #   "cachebox",
@@ -1487,19 +1469,15 @@ _****_
       # Auto-select best available backend
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Let me fix the remaining linter errors in decorators.py:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   import json
@@ -1669,17 +1647,14 @@ _****_
       # Auto-select best available backend
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Let me summarize what we've done and what still needs to be fixed:
 
 1. Fixed Issues:
+
 - Updated CacheConfig to use Pydantic with proper validation
 - Improved base cache engine implementation with TTL and policy support
 - Added proper security features for disk caches
@@ -1688,15 +1663,16 @@ Let me summarize what we've done and what still needs to be fixed:
 - Fixed most linter errors
 
 2. Remaining Issues:
+
 - Need to implement concrete engine classes (DiskCacheEngine, etc.)
 - Need to fix async type hints and overloads
 - Need to fix remaining linter errors
 
 Let's create the concrete engine implementations next, starting with DiskCacheEngine since that's causing most of the errors:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
 - """Disk-based cache engine using diskcache package."""
@@ -1946,19 +1922,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's create the FunctoolsCacheEngine since that's our base fallback:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # ]
@@ -2061,19 +2033,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's create the CacheToolsEngine since that's our preferred memory cache:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
 - """Flexible cache engine using cachetools package."""
@@ -2268,33 +2236,25 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's create the JoblibEngine for file-based caching:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
-
----
-
-_****_
-
-
+_\*\*\*\*_
 
 Now let's create the AioCacheEngine for async support:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
 - """Async-capable cache engine using aiocache package."""
@@ -2606,19 +2566,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's create the KleptoEngine for flexible caching:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
 - """Scientific computing cache engine using klepto package."""
@@ -2910,19 +2866,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now that we have all the engine implementations, let's update the test file to fix the remaining issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   import time
@@ -2965,17 +2917,14 @@ _****_
           nonlocal call_count
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Let me summarize what we've accomplished and what still needs to be done:
 
 1. Completed:
+
 - Updated CacheConfig to use Pydantic with proper validation
 - Implemented all cache engines with proper features:
   - FunctoolsCacheEngine (base memory cache)
@@ -2989,6 +2938,7 @@ Let me summarize what we've accomplished and what still needs to be done:
 - Added comprehensive test suite
 
 2. Remaining Issues:
+
 - Type errors in test file (mostly related to generic type parameters)
 - Missing type stubs for some dependencies
 - Need to update README with usage examples
@@ -2996,9 +2946,9 @@ Let me summarize what we've accomplished and what still needs to be done:
 
 Let's fix the type errors in the test file first:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   #!/usr/bin/env -S uv run
@@ -3029,21 +2979,17 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's update the README with usage examples:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
-```diff
+````diff
   ## Usage
   
 - TODO AT THE END
@@ -3238,23 +3184,17 @@ _****_
 + This project is licensed under the MIT License - see the LICENSE file for details.
   
   ## Rationale
-```
+````
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's update LOG.md with our progress:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -3370,20 +3310,18 @@ _****_
   ## [1.7.9] - 2025-02-16
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I've updated the LOG.md file with a comprehensive summary of our progress and next steps. The changelog now reflects:
 
 1. All completed core features including the various cache types and engines
-2. Comprehensive feature additions like TTL support, eviction policies, and security features
-3. Changes to backend priorities and configuration
-4. Fixed issues across multiple areas
-5. Current issues, particularly around type stubs and testing
-6. Detailed next steps organized into five key areas:
+1. Comprehensive feature additions like TTL support, eviction policies, and security features
+1. Changes to backend priorities and configuration
+1. Fixed issues across multiple areas
+1. Current issues, particularly around type stubs and testing
+1. Detailed next steps organized into five key areas:
    - Type System improvements
    - Testing enhancements
    - Documentation expansion
@@ -3393,50 +3331,56 @@ I've updated the LOG.md file with a comprehensive summary of our progress and ne
 Wait, but let me do some critical reasoning about our progress and next steps:
 
 1. Type System:
+
    - We should prioritize adding type stubs for dependencies as this affects the entire codebase
    - The linter warnings in test files might indicate deeper architectural issues we need to address
 
-2. Testing:
+1. Testing:
+
    - We need to ensure our async tests cover edge cases, especially around cancellation and timeouts
    - Performance benchmarks should compare against other caching libraries
    - Integration tests should cover real-world scenarios with multiple backends
 
-3. Documentation:
+1. Documentation:
+
    - The API reference should include migration paths from other caching libraries
    - Performance guide should include decision trees for choosing appropriate backends
    - Troubleshooting guide should cover common issues with each backend
 
-4. Performance:
+1. Performance:
+
    - Cache warming and prefetching could significantly impact initial application startup
    - Compression options need to balance CPU usage vs storage savings
 
-5. Security:
+1. Security:
+
    - Encryption support needs to consider performance impact
    - Access control should integrate with existing authentication systems
    - Cache poisoning protection is crucial for shared caching environments
 
 Would you like me to focus on implementing any of these areas next?
 
----
+______________________________________________________________________
 
 _**User**_
 
-1. Read @README.md to understand again what the project is about. 
+1. Read @README.md to understand again what the project is about.
 
-2. Update @LOG.md with what you’ve done. 
+1. Update @LOG.md with what you’ve done.
 
-3. Run: 
-uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
+1. Run:
+   uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
 
-4. Based on the above, update @TODO.md with what should be done next, and STOP. 
+1. Based on the above, update @TODO.md with what should be done next, and STOP.
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
 I'll help you with these tasks step by step.
 
 1. First, I've read the README.md and understand that twat-cache is a flexible caching utility package for Python that provides:
+
 - Multiple caching backends (cachebox, cachetools, aiocache, klepto, diskcache, joblib)
 - Simple decorator interface
 - Automatic backend selection
@@ -3445,9 +3389,9 @@ I'll help you with these tasks step by step.
 
 2. Let me update LOG.md with our recent progress:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   to ensure that the code is linted and tested. This will inform your next steps. 
@@ -3494,17 +3438,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 3. Now let me run the development setup and test command:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test
@@ -4381,19 +4323,17 @@ ERROR tests/test_twat_cache.py
 (twat_cache) (twat_cache) adam@Hamlet twat_cache %
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 4. Now let me update TODO.md based on the test results and linter errors:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
-```diff
+````diff
   this_file: TODO.md
   ---
 + 
@@ -4495,61 +4435,54 @@ _****_
 + - Document all changes in LOG.md
   
   # twat_cache TODO List
-```
+````
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I've updated the TODO.md file with a comprehensive list of tasks based on the test results and linter errors. The list is organized into three priority levels:
 
 1. Critical Issues (Priority 1):
+
    - Missing dependencies (especially aiocache)
    - Linter errors (boolean args, magic numbers, etc.)
    - Type system issues
 
-2. Important Improvements (Priority 2):
+1. Important Improvements (Priority 2):
+
    - Code quality improvements
    - Testing enhancements
    - Documentation updates
 
-3. Future Enhancements (Priority 3):
+1. Future Enhancements (Priority 3):
+
    - New features
    - Security improvements
    - Performance optimizations
 
 I've also included a clear development process and important notes to follow. The most urgent task is to fix the missing aiocache dependency which is causing all tests to fail.
 
----
+______________________________________________________________________
 
 _**User**_
 
-1. Read @README.md to understand again what the project is about. 
+1. Read @README.md to understand again what the project is about.
 
-2. Run: 
-uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
+1. Run:
+   uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
 
-3. Read @TODO.md to learn what our next planned steps were. 
+1. Read @TODO.md to learn what our next planned steps were.
 
-4. Analyze the failing tests, and the test code. Do the test reflect our newest goals and principles of the project? 
+1. Analyze the failing tests, and the test code. Do the test reflect our newest goals and principles of the project?
 
 - If no, in @TODO.md write a detailed plan about adjusting which tests how
 - If yes, in @TODO.md write a detaild plan about adjusting which parts of our code how
 
-
-
-
----
+______________________________________________________________________
 
 _**Assistant**_
 
+______________________________________________________________________
 
-
----
-
-
-
----
-
+______________________________________________________________________

@@ -15,32 +15,32 @@ This guide is organized to take you from beginner to expert:
 <div class="grid cards" markdown>
 
 - :material-package-variant: **[Installation](installation.md)**
-    
-    Detailed installation options and troubleshooting
+
+  Detailed installation options and troubleshooting
 
 - :material-rocket: **[Quick Start](quickstart.md)**
-    
-    Get up and running in 5 minutes
+
+  Get up and running in 5 minutes
 
 - :material-function: **[Decorators](decorators.md)**
-    
-    Master all cache decorators and their options
+
+  Master all cache decorators and their options
 
 - :material-cog: **[Configuration](configuration.md)**
-    
-    Configure caching behavior and policies
+
+  Configure caching behavior and policies
 
 - :material-folder-cog: **[Context Management](context-management.md)**
-    
-    Fine-grained cache control with contexts
+
+  Fine-grained cache control with contexts
 
 - :material-engine: **[Cache Engines](engines.md)**
-    
-    Understand different caching backends
+
+  Understand different caching backends
 
 - :material-professional-hexagon: **[Advanced Usage](advanced-usage.md)**
-    
-    Patterns for complex scenarios
+
+  Patterns for complex scenarios
 
 </div>
 
@@ -51,25 +51,25 @@ This guide is organized to take you from beginner to expert:
 If you're new to caching or TWAT-Cache:
 
 1. Start with [Installation](installation.md) to set up your environment
-2. Follow the [Quick Start](quickstart.md) tutorial
-3. Learn about basic [Decorators](decorators.md) usage
-4. Understand [Configuration](configuration.md) options
+1. Follow the [Quick Start](quickstart.md) tutorial
+1. Learn about basic [Decorators](decorators.md) usage
+1. Understand [Configuration](configuration.md) options
 
 ### 🚀 For Intermediate Users
 
 If you're comfortable with basic caching:
 
 1. Explore different [Cache Engines](engines.md) and their trade-offs
-2. Learn about [Context Management](context-management.md) for dynamic configuration
-3. Dive into [Advanced Usage](advanced-usage.md) patterns
+1. Learn about [Context Management](context-management.md) for dynamic configuration
+1. Dive into [Advanced Usage](advanced-usage.md) patterns
 
 ### 🏆 For Advanced Users
 
 If you want to master TWAT-Cache:
 
 1. Study the [API Reference](../api/index.md) for detailed documentation
-2. Review [Examples](../examples/index.md) for real-world patterns
-3. Contribute to the project using the [Developer Guide](../dev-guide/index.md)
+1. Review [Examples](../examples/index.md) for real-world patterns
+1. Contribute to the project using the [Developer Guide](../dev-guide/index.md)
 
 ## Core Concepts
 
@@ -160,17 +160,17 @@ def process_image(image_path: str) -> np.ndarray:
 ## Best Practices
 
 !!! tip "Do's"
-    - ✅ Use `@ucache` as your default decorator
-    - ✅ Set appropriate `maxsize` to prevent memory issues
-    - ✅ Use `ttl` for time-sensitive data
-    - ✅ Monitor cache hit rates in production
-    - ✅ Test cache behavior in your unit tests
+\- ✅ Use `@ucache` as your default decorator
+\- ✅ Set appropriate `maxsize` to prevent memory issues
+\- ✅ Use `ttl` for time-sensitive data
+\- ✅ Monitor cache hit rates in production
+\- ✅ Test cache behavior in your unit tests
 
 !!! warning "Don'ts"
-    - ❌ Don't cache functions with side effects
-    - ❌ Don't cache functions that return different results for same inputs
-    - ❌ Don't ignore memory usage with large caches
-    - ❌ Don't cache sensitive data without encryption
+\- ❌ Don't cache functions with side effects
+\- ❌ Don't cache functions that return different results for same inputs
+\- ❌ Don't ignore memory usage with large caches
+\- ❌ Don't cache sensitive data without encryption
 
 ## Getting Help
 

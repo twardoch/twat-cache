@@ -25,14 +25,17 @@ import pytest
 import importlib.util
 
 # Only ucache and acache are kept from decorators.py
-from twat_cache.decorators import ucache, acache # Removed mcache, bcache, fcache
+from twat_cache.decorators import ucache, acache  # Removed mcache, bcache, fcache
+
 # make_key is also in decorators, but not directly tested here it seems.
 # If other specific exception/config from decorators.py are needed, they'd be imported.
-from twat_cache.config import create_cache_config # For mock_config if used by ucache/acache tests
-from twat_cache.exceptions import EngineNotAvailableError # For acache no_engine test
+from twat_cache.config import (
+    create_cache_config,
+)  # For mock_config if used by ucache/acache tests
+from twat_cache.exceptions import EngineNotAvailableError  # For acache no_engine test
 
 from tests.test_constants import (
-    CACHE_SIZE, # Used in mock_config, and some ucache/acache tests might use it
+    CACHE_SIZE,  # Used in mock_config, and some ucache/acache tests might use it
     CACHE_TTL,  # Used in mock_config, and some ucache/acache tests might use it
     EXPECTED_CALLS_SINGLE,
     EXPECTED_CALLS_DOUBLE,
@@ -107,6 +110,7 @@ async def test_async_cache() -> None:
     result2 = await expensive_func(SQUARE_INPUT)
     assert result2 == SQUARE_RESULT
     assert call_count == EXPECTED_CALLS_SINGLE
+
 
 # Removed test_key_generation (the one using mcache) and test_ttl_cache (using mcache)
 # A new test_make_key_generation (if needed) is separate and tests the make_key utility directly.

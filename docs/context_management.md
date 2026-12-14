@@ -7,9 +7,9 @@ The `twat_cache` library provides powerful context management utilities that all
 Cache context management in `twat_cache` serves several important purposes:
 
 1. **Resource Management**: Ensures that cache resources (files, connections, memory) are properly cleaned up when no longer needed
-2. **Temporary Configuration**: Allows you to temporarily override cache settings for specific code blocks
-3. **Engine Selection**: Provides a way to explicitly select a specific cache engine for a block of code
-4. **Error Handling**: Guarantees cleanup even when exceptions occur
+1. **Temporary Configuration**: Allows you to temporarily override cache settings for specific code blocks
+1. **Engine Selection**: Provides a way to explicitly select a specific cache engine for a block of code
+1. **Error Handling**: Guarantees cleanup even when exceptions occur
 
 ## Available Context Managers
 
@@ -150,13 +150,13 @@ with engine_context(
 
 1. **Use Context Managers**: Always use context managers (`with` statements) when possible to ensure proper resource cleanup.
 
-2. **Specify Engine Requirements**: When you need specific features, explicitly specify the engine name or configuration parameters that provide those features.
+1. **Specify Engine Requirements**: When you need specific features, explicitly specify the engine name or configuration parameters that provide those features.
 
-3. **Handle Exceptions**: Context managers will clean up resources even when exceptions occur, but you should still handle exceptions appropriately for your application logic.
+1. **Handle Exceptions**: Context managers will clean up resources even when exceptions occur, but you should still handle exceptions appropriately for your application logic.
 
-4. **Reuse Contexts**: For repeated operations with the same configuration, create a `CacheContext` instance once and reuse it.
+1. **Reuse Contexts**: For repeated operations with the same configuration, create a `CacheContext` instance once and reuse it.
 
-5. **Avoid Nesting**: While it's technically possible to nest context managers, it can lead to confusion. Try to keep your cache context structure simple.
+1. **Avoid Nesting**: While it's technically possible to nest context managers, it can lead to confusion. Try to keep your cache context structure simple.
 
 ## Advanced Usage
 
@@ -244,4 +244,4 @@ finally:
 
 ## Conclusion
 
-Cache context management in `twat_cache` provides a flexible and robust way to work with cache engines while ensuring proper resource management. By using these context management utilities, you can write cleaner, more maintainable code that efficiently handles cache resources. 
+Cache context management in `twat_cache` provides a flexible and robust way to work with cache engines while ensuring proper resource management. By using these context management utilities, you can write cleaner, more maintainable code that efficiently handles cache resources.

@@ -4,20 +4,19 @@
 
 _**User**_
 
+1. Update @LOG.md with recent changes.
 
-1. Update @LOG.md with recent changes. 
+1. @TODO.md DO.md and continue from 2.1.2, check which things are done, and update both files, then implement those TODO that aren't done yet.
 
-2. @TODO.md DO.md and continue from 2.1.2, check which things are done, and update both files, then implement those TODO that aren't done yet. 
-
-3. Run: 
+1. Run:
 
 ```
 uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test
 ```
 
-4. Adjust @LOG.md and @TODO.md 
+4. Adjust @LOG.md and @TODO.md
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
@@ -25,106 +24,98 @@ I'll help you with these tasks step by step.
 
 First, let me check the current state of the project and recent changes.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 <details>
             <summary>Searched codebase "this_file magic record in Python files" • **25** results</summary>
-        
-| File | Lines |
-|------|-------|
-| `src/twat_cache/__init__.py` | L1-14 |
-| `src/twat_cache/__main__.py` | L1-60 |
-| `src/twat_cache/engines/base.py` | L1-67 |
-| `src/twat_cache/decorators.py` | L65-94 |
-| `src/twat_cache/engines/py.typed` | Lundefined-undefined |
-| `src/twat_cache/engines/klepto.py` | L1-57 |
-| `src/twat_cache/engines/diskcache.py` | L64-77 |
-| `src/twat_cache/engines/diskcache.py` | L1-64 |
-| `src/twat_cache/utils.py` | L1-36 |
-| `src/twat_cache/engines/aiocache.py` | L1-54 |
-| `src/twat_cache/py.typed` | Lundefined-undefined |
-| `src/twat_cache/engines/lru.py` | L1-57 |
-| `src/twat_cache/__main__.py` | L60-118 |
-| `src/twat_cache/cache.py` | L1-45 |
-| `src/twat_cache/engines/joblib.py` | L19-82 |
-| `src/twat_cache/engines/manager.py` | L82-130 |
-| `src/twat_cache/engines/cachetools.py` | L1-63 |
-| `src/twat_cache/engines/klepto.py` | L57-104 |
-| `src/twat_cache/engines/manager.py` | L1-82 |
-| `src/twat_cache/engines/__init__.py` | L1-23 |
-| `src/twat_cache/engines/joblib.py` | L82-93 |
-| `src/twat_cache/engines/manager.py` | L273-283 |
-| `src/twat_cache/paths.py` | L1-75 |
-| `src/twat_cache/decorators.py` | L36-65 |
-| `src/twat_cache/decorators.py` | L1-36 |
+
+| File                                   | Lines                |
+| -------------------------------------- | -------------------- |
+| `src/twat_cache/__init__.py`           | L1-14                |
+| `src/twat_cache/__main__.py`           | L1-60                |
+| `src/twat_cache/engines/base.py`       | L1-67                |
+| `src/twat_cache/decorators.py`         | L65-94               |
+| `src/twat_cache/engines/py.typed`      | Lundefined-undefined |
+| `src/twat_cache/engines/klepto.py`     | L1-57                |
+| `src/twat_cache/engines/diskcache.py`  | L64-77               |
+| `src/twat_cache/engines/diskcache.py`  | L1-64                |
+| `src/twat_cache/utils.py`              | L1-36                |
+| `src/twat_cache/engines/aiocache.py`   | L1-54                |
+| `src/twat_cache/py.typed`              | Lundefined-undefined |
+| `src/twat_cache/engines/lru.py`        | L1-57                |
+| `src/twat_cache/__main__.py`           | L60-118              |
+| `src/twat_cache/cache.py`              | L1-45                |
+| `src/twat_cache/engines/joblib.py`     | L19-82               |
+| `src/twat_cache/engines/manager.py`    | L82-130              |
+| `src/twat_cache/engines/cachetools.py` | L1-63                |
+| `src/twat_cache/engines/klepto.py`     | L57-104              |
+| `src/twat_cache/engines/manager.py`    | L1-82                |
+| `src/twat_cache/engines/__init__.py`   | L1-23                |
+| `src/twat_cache/engines/joblib.py`     | L82-93               |
+| `src/twat_cache/engines/manager.py`    | L273-283             |
+| `src/twat_cache/paths.py`              | L1-75                |
+| `src/twat_cache/decorators.py`         | L36-65               |
+| `src/twat_cache/decorators.py`         | L1-36                |
 
 </details>
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me analyze the current state and recent changes. I'll also check the LOG.md and TODO.md files to understand what needs to be done.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: LOG.md
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: TODO.md
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Based on the LOG.md and TODO.md files, I can see that we have several tasks to tackle. Let's address them in order:
 
 1. First, let's rename the `scache` decorator to `mcache` and update the `ucache` decorator in decorators.py.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/decorators.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see that the `scache` decorator has already been renamed to `mcache`, and the `ucache` decorator is already in place with the correct functionality. Let's move on to the next task.
 
 2. Let's check the fallback module and verify it uses `functools`.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/lru.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see that the LRU cache implementation is currently using a custom dictionary-based implementation. Let's rename it to `functools.py` and update it to use `functools.lru_cache`. I'll make this change:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # ]
@@ -249,17 +240,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me fix the linter errors by adding the missing import:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
 - 
@@ -299,17 +288,15 @@ _****_
 + 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see that the edit didn't work quite right. Let me try again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from .base import BaseCacheEngine
@@ -328,17 +315,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now we need to rename the file and update any references to it. Let me do that:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 mv src/twat_cache/engines/lru.py src/twat_cache/engines/functools.py
@@ -353,98 +338,92 @@ cache/engines/functools.py
 (twat_cache) adam@Hamlet twat_cache %
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's update any references to the old module name:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 <details>
             <summary>Grep search for "LRUCacheEngine" • **9** files</summary>
-        
-| File | Line | Match |
-|------|------|-------|
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_twat_cache.py` | L21 | `from twat_cache.engines.lru import LRUCacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_twat_cache.py` | L46 | `def lru_engine(base_config: CacheConfig) -> LRUCacheEngine:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_twat_cache.py` | L48 | `return LRUCacheEngine(base_config)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_twat_cache.py` | L51 | `def test_lru_cache_get_set(lru_engine: LRUCacheEngine) -> None:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_twat_cache.py` | L64 | `def test_lru_cache_clear(lru_engine: LRUCacheEngine) -> None:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_twat_cache.py` | L74 | `def test_lru_cache_maxsize(lru_engine: LRUCacheEngine) -> None:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/merging-files-from-wrong-location.md` | L378 | `self._register_engine("memory", LRUCacheEngine)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/src/twat_cache/engines/__init__.py` | L9 | `from twat_cache.engines.lru import LRUCacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/src/twat_cache/engines/__init__.py` | L21 | `"LRUCacheEngine",` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L95 | `⟪ 143 characters skipped ⟫hould always work, falling back to the `LRUCacheEngine` if no other backends are available.` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1113 | `- Add tests for `LRUCacheEngine`:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1183 | `- Ensure `ucache` always works, falling back to `LRUCacheEngine`.` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1356 | `class LRUCacheEngine(BaseCacheEngine[P, R]):` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/untitled.md` | L149 | `- class LRUCacheEngine(BaseCacheEngine[P, R]):` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/TODO.md` | L60 | `- Add tests for `LRUCacheEngine`:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/TODO.md` | L130 | `- Ensure `ucache` always works, falling back to `LRUCacheEngine`.` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/src/twat_cache/engines/manager.py` | L25 | `from .lru import LRUCacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/src/twat_cache/engines/manager.py` | L110 | `self._register_engine("memory", LRUCacheEngine)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L24 | `from twat_cache.engines.lru import LRUCacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L87 | `return LRUCacheEngine(base_config)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L91 | `def lru_engine(base_config: TestCacheConfig) -> LRUCacheEngine[Any, Any]:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L93 | `return LRUCacheEngine(base_config)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L171 | `engine = LRUCacheEngine(test_config)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L177 | `def test_lru_cache_maxsize_enforcement(lru_engine: LRUCacheEngine) -> None:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L192 | `def test_lru_cache_clear(lru_engine: LRUCacheEngine) -> None:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L208 | `def test_lru_cache_with_complex_values(lru_engine: LRUCacheEngine) -> None:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L227 | `def test_lru_cache_stats_accuracy(lru_engine: LRUCacheEngine) -> None:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L288 | `assert isinstance(engine, LRUCacheEngine)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L298 | `assert isinstance(engine, LRUCacheEngine)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L327 | `assert isinstance(engine, LRUCacheEngine)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L346 | `assert isinstance(engine, LRUCacheEngine)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L401 | `def test_lru_maxsize(lru_engine: LRUCacheEngine[Any, Any]) -> None:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L416 | `def test_lru_clear(lru_engine: LRUCacheEngine[Any, Any]) -> None:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py` | L429 | `def test_lru_stats(lru_engine: LRUCacheEngine[Any, Any]) -> None:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L138 | `+ from twat_cache.engines.lru import LRUCacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L163 | `+ def lru_engine(base_config: CacheConfig) -> LRUCacheEngine:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L165 | `+     return LRUCacheEngine(base_config)` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L168 | `+ def test_lru_cache_get_set(lru_engine: LRUCacheEngine) -> None:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L181 | `+ def test_lru_cache_clear(lru_engine: LRUCacheEngine) -> None:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L191 | `+ def test_lru_cache_maxsize(lru_engine: LRUCacheEngine) -> None:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L1440 | `E           23 | from twat_cache.engines.lru import LRUCacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L1499 | `23 | from twat_cache.engines.lru import LRUCacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L1530 | `from twat_cache.engines.lru import LRUCacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L3590 | `from twat_cache.engines.lru import LRUCacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L3591 | `E   ImportError: cannot import name 'LRUCacheEngine' from 'twat_cache.engi` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L3692 | `I see we have an issue with importing `LRUCacheEngine`. Let me check the `lru.py` file:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L3724 | `I see the issue - in `__init__.py` it's importing `LRUEngine` but in `lru.py` the class is named `LRUCacheEngine`. Let me fix this:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L3734 | `+ from twat_cache.engines.lru import LRUCacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L3740 | `+     "LRUCacheEngine",` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L3787 | `from twat_cache.engines.lru import LRUCacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L3799 | `"LRUCacheEngine",` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L3998 | `from twat_cache.engines.lru import LRUCacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L3999 | `E   ImportError: cannot import name 'LRUCacheEngine' from 'twat_cache.engi` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L4346 | `from twat_cache.engines.lru import LRUCacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L4347 | `E   ImportError: cannot import name 'LRUCacheEngine' from 'twat_cache.engi` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L4447 | `I see we're still having an issue with importing `LRUCacheEngine`. Let me check the contents of the `lru.py` file again to see what might be wrong:` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L4858 | `from twat_cache.engines.lru import LRUCacheEngine` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L4859 | `E   ImportError: cannot import name 'LRUCacheEngine' from 'twat_cache.engi` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md` | L4961 | `We're still having the same issue with importing `LRUCacheEngine`. Let me check the test file to see how it's importing the class:` |
+
+| File                                                                                                                                                                               | Line  | Match                                                                                                                                                 |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_twat_cache.py`                                                  | L21   | `from twat_cache.engines.lru import LRUCacheEngine`                                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_twat_cache.py`                                                  | L46   | `def lru_engine(base_config: CacheConfig) -> LRUCacheEngine:`                                                                                         |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_twat_cache.py`                                                  | L48   | `return LRUCacheEngine(base_config)`                                                                                                                  |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_twat_cache.py`                                                  | L51   | `def test_lru_cache_get_set(lru_engine: LRUCacheEngine) -> None:`                                                                                     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_twat_cache.py`                                                  | L64   | `def test_lru_cache_clear(lru_engine: LRUCacheEngine) -> None:`                                                                                       |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_twat_cache.py`                                                  | L74   | `def test_lru_cache_maxsize(lru_engine: LRUCacheEngine) -> None:`                                                                                     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/merging-files-from-wrong-location.md`                   | L378  | `self._register_engine("memory", LRUCacheEngine)`                                                                                                     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/src/twat_cache/engines/__init__.py`                                        | L9    | `from twat_cache.engines.lru import LRUCacheEngine`                                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/src/twat_cache/engines/__init__.py`                                        | L21   | `"LRUCacheEngine",`                                                                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L95   | `⟪ 143 characters skipped ⟫hould always work, falling back to the `LRUCacheEngine` if no other backends are available.`                               |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1113 | `- Add tests for `LRUCacheEngine`:`                                                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1183 | `- Ensure `ucache`always works, falling back to`LRUCacheEngine`.`                                                                                     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1356 | `class LRUCacheEngine(BaseCacheEngine[P, R]):`                                                                                                        |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/untitled.md`                                            | L149  | `- class LRUCacheEngine(BaseCacheEngine[P, R]):`                                                                                                      |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/TODO.md`                                                                   | L60   | `- Add tests for `LRUCacheEngine`:`                                                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/TODO.md`                                                                   | L130  | `- Ensure `ucache`always works, falling back to`LRUCacheEngine`.`                                                                                     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/src/twat_cache/engines/manager.py`                                         | L25   | `from .lru import LRUCacheEngine`                                                                                                                     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/src/twat_cache/engines/manager.py`                                         | L110  | `self._register_engine("memory", LRUCacheEngine)`                                                                                                     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L24   | `from twat_cache.engines.lru import LRUCacheEngine`                                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L87   | `return LRUCacheEngine(base_config)`                                                                                                                  |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L91   | `def lru_engine(base_config: TestCacheConfig) -> LRUCacheEngine[Any, Any]:`                                                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L93   | `return LRUCacheEngine(base_config)`                                                                                                                  |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L171  | `engine = LRUCacheEngine(test_config)`                                                                                                                |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L177  | `def test_lru_cache_maxsize_enforcement(lru_engine: LRUCacheEngine) -> None:`                                                                         |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L192  | `def test_lru_cache_clear(lru_engine: LRUCacheEngine) -> None:`                                                                                       |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L208  | `def test_lru_cache_with_complex_values(lru_engine: LRUCacheEngine) -> None:`                                                                         |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L227  | `def test_lru_cache_stats_accuracy(lru_engine: LRUCacheEngine) -> None:`                                                                              |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L288  | `assert isinstance(engine, LRUCacheEngine)`                                                                                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L298  | `assert isinstance(engine, LRUCacheEngine)`                                                                                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L327  | `assert isinstance(engine, LRUCacheEngine)`                                                                                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L346  | `assert isinstance(engine, LRUCacheEngine)`                                                                                                           |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L401  | `def test_lru_maxsize(lru_engine: LRUCacheEngine[Any, Any]) -> None:`                                                                                 |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L416  | `def test_lru_clear(lru_engine: LRUCacheEngine[Any, Any]) -> None:`                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/tests/test_engines.py`                                                     | L429  | `def test_lru_stats(lru_engine: LRUCacheEngine[Any, Any]) -> None:`                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L138  | `+ from twat_cache.engines.lru import LRUCacheEngine`                                                                                                 |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L163  | `+ def lru_engine(base_config: CacheConfig) -> LRUCacheEngine:`                                                                                       |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L165  | `+     return LRUCacheEngine(base_config)`                                                                                                            |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L168  | `+ def test_lru_cache_get_set(lru_engine: LRUCacheEngine) -> None:`                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L181  | `+ def test_lru_cache_clear(lru_engine: LRUCacheEngine) -> None:`                                                                                     |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L191  | `+ def test_lru_cache_maxsize(lru_engine: LRUCacheEngine) -> None:`                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L1440 | \`E 23                                                                                                                                                |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L1499 | \`23                                                                                                                                                  |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L1530 | `from twat_cache.engines.lru import LRUCacheEngine`                                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L3590 | `from twat_cache.engines.lru import LRUCacheEngine`                                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L3591 | `E   ImportError: cannot import name 'LRUCacheEngine' from 'twat_cache.engi`                                                                          |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L3692 | `I see we have an issue with importing `LRUCacheEngine`. Let me check the `lru.py` file:`                                                             |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L3724 | `I see the issue - in `__init__.py`it's importing`LRUEngine`but in`lru.py`the class is named`LRUCacheEngine`. Let me fix this:`                       |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L3734 | `+ from twat_cache.engines.lru import LRUCacheEngine`                                                                                                 |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L3740 | `+     "LRUCacheEngine",`                                                                                                                             |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L3787 | `from twat_cache.engines.lru import LRUCacheEngine`                                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L3799 | `"LRUCacheEngine",`                                                                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L3998 | `from twat_cache.engines.lru import LRUCacheEngine`                                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L3999 | `E   ImportError: cannot import name 'LRUCacheEngine' from 'twat_cache.engi`                                                                          |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L4346 | `from twat_cache.engines.lru import LRUCacheEngine`                                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L4347 | `E   ImportError: cannot import name 'LRUCacheEngine' from 'twat_cache.engi`                                                                          |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L4447 | `I see we're still having an issue with importing `LRUCacheEngine`. Let me check the contents of the `lru.py` file again to see what might be wrong:` |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L4858 | `from twat_cache.engines.lru import LRUCacheEngine`                                                                                                   |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L4859 | `E   ImportError: cannot import name 'LRUCacheEngine' from 'twat_cache.engi`                                                                          |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/twat-packages/_good/twat/plugins/repos/twat_cache/.specstory/history/implementing-todo-item.md`                              | L4961 | `We're still having the same issue with importing `LRUCacheEngine`. Let me check the test file to see how it's importing the class:`                  |
 
 </details>
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now I'll update all the references to use the new module name:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from twat_cache.engines.cachetools import CacheToolsEngine
@@ -465,9 +444,9 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from twat_cache.types import BackendType, CacheConfig, CacheEngine, P, R
@@ -484,9 +463,9 @@ _****_
           # Register optional engines
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine
@@ -555,9 +534,9 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from twat_cache.engines.aiocache import AioCacheEngine
@@ -609,17 +588,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's verify that the changes work by running the tests:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test
@@ -1091,23 +1068,21 @@ ERROR tests/test_twat_cache.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see we have several issues to fix:
 
 1. Missing dependencies:
+
    - loguru
    - fakeredis
    - sqlalchemy
    - numpy
 
-2. Linter errors in the functools.py file:
+1. Linter errors in the functools.py file:
+
    - Module name shadows standard library
    - Unused method arguments
    - Undefined name F
@@ -1116,9 +1091,9 @@ Let's fix these issues one by one.
 
 First, let's fix the functools.py linter errors:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from loguru import logger
@@ -1155,19 +1130,15 @@ _****_
           # functools.lru_cache handles storage internally
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's install the missing dependencies:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install loguru fakeredis sqlalchemy numpy
@@ -1181,19 +1152,15 @@ Audited 4 packages in 7ms
 (twat_cache) adam@Hamlet twat_cache %
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's try installing the package and running the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test
@@ -1623,19 +1590,15 @@ ERROR tests/test_twat_cache.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see we need to install the package in editable mode with all dependencies. Let's try a different approach:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e ".[all,dev,test]"
@@ -1647,19 +1610,15 @@ Audited 1 package in 8ms
 (twat_cache) adam@Hamlet twat_cache %
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the tests:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run test
@@ -1779,41 +1738,31 @@ ERROR tests/test_twat_cache.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Let's check the pyproject.toml to see what dependencies are defined:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: pyproject.toml
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see the issue. The dependencies are defined as optional dependencies, but we need to install them for development. Let's install them:
 
----
+______________________________________________________________________
 
 _**User**_
 
 test_sql_cache and test_redis_cache are no longer ndeed as we removed these custom implementations, right? Then update @LOG.md and @TODO.md and continue work on TODO
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
@@ -1821,29 +1770,23 @@ Yes, you're correct. Since we've removed the custom SQL and Redis implementation
 
 Let me first remove those files:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
+_\*\*\*\*_
 
----
+______________________________________________________________________
 
-_****_
-
-
-
----
-
-_****_
-
-
+_\*\*\*\*_
 
 Now let me update the LOG.md with recent changes:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       - Updated imports and implemented `_get_cached_value` and `_set_cached_value` in `cachebox.py`, `cachetools.py`, `diskcache.py`, and `joblib.py`.
@@ -1872,19 +1815,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let me update TODO.md to reflect the current state:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   ## Implemented Features
@@ -1949,21 +1888,17 @@ _****_
   * **2.8. Documentation:**
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now that we've updated both files, let's continue with the next tasks. Looking at the TODO list, we should focus on completing the test suite for all engines. The test files are already in place, but we need to implement the actual test cases.
 
 Let's run the tests again to see what's still failing:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e ".[all,dev,test]" && hatch run test
@@ -2058,21 +1993,15 @@ ERROR tests/test_twat_cache.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 We still have some dependency issues. Let's fix them by updating the pyproject.toml:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   [tool.hatch.envs.default]
@@ -2170,21 +2099,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's try installing and running the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e ".[all,dev,test]" && hatch run test
@@ -2323,21 +2246,15 @@ ERROR tests/test_twat_cache.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 We're missing pydantic. Let me add it to the dependencies:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       'loguru>=0.7.2',
@@ -2347,21 +2264,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's try running the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e ".[all,dev,test]" && hatch run test
@@ -2489,17 +2400,15 @@ ERROR tests/test_twat_cache.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see we're missing the `pydantic-settings` package. Let me add that to the dependencies:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       'platformdirs>=4.3.0',
@@ -2509,17 +2418,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's try installing and running the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e ".[all,dev,test]" && hatch run test
@@ -2654,47 +2561,39 @@ ERROR tests/test_twat_cache.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see we have a new error - it seems the `get_cache_dir` function is missing from `paths.py`. Let me check the contents of that file:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/paths.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see the issue - the function is named `get_cache_path` but it's being imported as `get_cache_dir`. Let me check the config file to see where this is being imported:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/config.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see the issue - in `config.py` we're importing `get_cache_dir` but the function is actually named `get_cache_path`. Let me fix this:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from pydantic_settings import BaseSettings
@@ -2711,19 +2610,15 @@ _****_
       )
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's try running the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e ".[all,dev,test]" && hatch run test
@@ -2843,35 +2738,27 @@ llipsis, ParamSpec, or Conca...
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now we have a different error in `types.py`. Let me check that file:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/types.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see the issue - we're using `TypeVar` for `P` and `R` in the `CacheEngine` class, but we need to use `ParamSpec` for `P` since it represents function parameters. Let me fix this:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       Literal,
@@ -2887,21 +2774,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's try running the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e ".[all,dev,test]" && hatch run test
@@ -3033,25 +2914,20 @@ ERROR tests/test_twat_cache.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now we have two issues:
+
 1. `test_config.py` is still trying to import `get_cache_dir` instead of `get_cache_path`
-2. `aiocache.py` is trying to import `F` from `types.py` but it doesn't exist
+1. `aiocache.py` is trying to import `F` from `types.py` but it doesn't exist
 
 Let me fix these one by one. First, let's update `test_config.py`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -3068,39 +2944,27 @@ _****_
       assert config.default_use_sql is False
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's check `aiocache.py` to see what's going on with the `F` import:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/aiocache.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 I see - `F` is a type variable used for the `cached` decorator. Let me add it to `types.py`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   P = ParamSpec("P")
@@ -3115,23 +2979,15 @@ _****_
       "P",
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's try running the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e ".[all,dev,test]" && hatch run test
@@ -3222,69 +3078,44 @@ ERROR tests/test_twat_cache.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now we have two new issues:
+
 1. `ucache` is missing from `cache.py`
-2. `lru.py` module is missing (it was renamed to `functools.py` but the tests haven't been updated)
+1. `lru.py` module is missing (it was renamed to `functools.py` but the tests haven't been updated)
 
 Let me fix these one by one. First, let's check `cache.py`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/cache.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 I see - `ucache` is missing from `cache.py`. Let me check the decorators module to see where it should be imported from:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/decorators.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 I see - we need to import `ucache` from `decorators.py` in `cache.py`. Let me update that:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from .config import CacheConfig
@@ -3294,25 +3125,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's update the test files to use `functools.py` instead of `lru.py`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -3415,29 +3236,25 @@ _****_
       # Add some items and access them
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
-
-
-
-
----
+______________________________________________________________________
 
 _**User**_
 
 go on
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
 Let me update `test_twat_cache.py` to use `functools.py` instead of `lru.py`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   import pytest
@@ -3478,17 +3295,15 @@ _****_
       for i in range(150):  # More than maxsize
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's fix the linter errors in `cache.py`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   """
@@ -3516,19 +3331,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's try running the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e ".[all,dev,test]" && hatch run test
@@ -3606,41 +3417,32 @@ ERROR tests/test_engines.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 We have two new issues:
+
 1. `test_cache.py` is trying to import `scache` from `decorators.py` but it doesn't exist
-2. `test_engines.py` is trying to import `DiskCacheEngine` from `disk.py` but it should be `diskcache.py`
+1. `test_engines.py` is trying to import `DiskCacheEngine` from `disk.py` but it should be `diskcache.py`
 
 Let me fix these one by one. First, let's check `test_cache.py`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: tests/test_cache.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 I see the issue - `test_cache.py` is trying to import `CacheSettings` which doesn't exist anymore (it's now `CacheConfig`), and it's trying to import `scache` which doesn't exist. Let me fix this:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   import pytest
@@ -3673,23 +3475,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's fix the import in `test_engines.py`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from twat_cache.engines.base import BaseCacheEngine
@@ -3700,25 +3494,15 @@ _****_
   from twat_cache.types import CacheConfig, CacheKey, P, R, CacheEngine
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's try running the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e ".[all,dev,test]" && hatch run test
@@ -3782,63 +3566,39 @@ ERROR tests/test_cache.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 We still have an issue with `scache` being imported in `__init__.py`. Let me check that file:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/__init__.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 I see the issue - `scache` is being imported from `decorators.py` but it doesn't exist. Let me check `decorators.py` to see what we have:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/decorators.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 I see - `scache` was renamed to `mcache` (memory cache). Let me update `__init__.py`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -3854,27 +3614,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's try running the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e ".[all,dev,test]" && hatch run test
@@ -4886,59 +4634,54 @@ Protocols cannot be instantiated
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see several issues in the test results that need to be addressed. Let me check the relevant files to understand what's going on.
 
 First, let's look at the types.py file since many errors are related to type issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/types.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's look at the config.py file since there are issues with configuration:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/config.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see several issues that need to be fixed:
 
 1. The `CacheConfig` class is defined as a Protocol in types.py but is being used as a concrete class in config.py. We need to fix this by:
+
    - Making `CacheConfig` in types.py a base class instead of a Protocol
    - Updating the implementation in config.py to inherit from it
 
-2. The `CacheConfig` validation methods are not properly implemented, causing the "no attribute 'validate'" errors.
+1. The `CacheConfig` validation methods are not properly implemented, causing the "no attribute 'validate'" errors.
 
-3. The `Path` handling in `GlobalConfig` needs to be fixed to handle string comparisons correctly.
+1. The `Path` handling in `GlobalConfig` needs to be fixed to handle string comparisons correctly.
 
 Let me fix these issues one by one.
 
 First, let's update types.py:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -4983,17 +4726,15 @@ _****_
           """Validate the configuration settings."""
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's update config.py to properly implement the CacheConfig base class:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -5071,17 +4812,15 @@ _****_
           Get cache configuration with defaults.
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's fix the Path handling in GlobalConfig:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -5122,33 +4861,27 @@ _****_
           self,
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's check the manager.py file since there are issues with the EngineManager:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/manager.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see the issue with the EngineManager. The problem is that we're using a TypeVar for the EngineManager type hint, which is causing the "'typing.TypeVar' object is not callable" error. Let's fix this:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   EngineType = type[BaseCacheEngine[Any, Any]]
@@ -5172,35 +4905,27 @@ _****_
           if cls._instance is None:
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's check the functools.py file since there are issues with the LRU cache implementation:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/functools.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see the issue with the FunctoolsCacheEngine. The problem is that we're not properly handling the LRU cache instance and its statistics. Let's fix this:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -5300,19 +5025,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the tests again to see if we've fixed the issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 python -m pytest
@@ -5431,19 +5152,15 @@ ERROR tests/test_twat_cache.py - NameError: Fields must not use names with
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see the issue. Pydantic doesn't allow field names with leading underscores. Let's fix the CacheConfig class in config.py:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       """
@@ -5508,19 +5225,15 @@ _****_
                   if preferred_engine is not None
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's fix the GlobalConfig class to handle Path comparisons correctly:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
           env="TWAT_CACHE_DEBUG",
@@ -5537,21 +5250,15 @@ _****_
       def model_post_init(self, __context: Any) -> None:
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the tests again to see if we've fixed the issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 python -m pytest
@@ -5678,21 +5385,15 @@ ERROR tests/test_twat_cache.py - TypeError: argument of type 'NoneType' is
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 I see the issue. The `model_post_init` method in GlobalConfig is trying to access `__context` which can be None. Let's fix this:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
           super().model_post_init(__context)
@@ -5702,21 +5403,15 @@ _****_
                   self.default_maxsize = int(__context["TWAT_CACHE_DEFAULT_MAXSIZE"])
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 python -m pytest
@@ -6728,21 +6423,17 @@ CacheConfig() takes no arguments
 
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
-
-
-
-
----
+______________________________________________________________________
 
 _**User**_
 
 Read @T@TODO.md ODO.md from 2.1.4. onwards. Rewrite that section, mark what's done, update @LOG.md and then continue on what's still TODO
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
@@ -6751,7 +6442,7 @@ I'll help analyze the TODO.md and LOG.md files and update them based on the curr
 From TODO.md, starting at 2.1.4:
 
 1. ✅ 2.1.4 "Remove custom SQL and Redis implementations" is marked as completed
-2. 2.1.5 "Add unit tests for each engine" is partially complete:
+1. 2.1.5 "Add unit tests for each engine" is partially complete:
    - ✅ Created `tests/test_twat_cache.py`
    - ✅ Added basic test structure
    - ✅ Added tests for most engines
@@ -6759,21 +6450,14 @@ From TODO.md, starting at 2.1.4:
 
 Let me update the TODO.md and LOG.md files to reflect the current state:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
+_\*\*\*\*_
 
----
+______________________________________________________________________
 
-_****_
-
-
-
----
-
-
-
----
-
+______________________________________________________________________

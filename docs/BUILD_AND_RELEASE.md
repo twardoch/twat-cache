@@ -11,8 +11,8 @@ The project uses git-tag-based semantic versioning with automated CI/CD for mult
 ### Local Development
 
 1. **Python 3.10+** - The project supports Python 3.10, 3.11, and 3.12
-2. **Git** - For version control and tag management
-3. **Make** (optional) - For convenient command shortcuts
+1. **Git** - For version control and tag management
+1. **Make** (optional) - For convenient command shortcuts
 
 ### Setup Development Environment
 
@@ -31,6 +31,7 @@ pip install -e .[dev,test,all]
 ## Build System
 
 The project uses:
+
 - **Hatch** - Primary build backend and environment management
 - **hatch-vcs** - Git-based versioning
 - **Build** - PEP 517 compatible build tool
@@ -62,17 +63,18 @@ python3 scripts/build.py check
 ### Development Cycle
 
 1. **Make changes** to the code
-2. **Format code**: `make format`
-3. **Run tests**: `make test`
-4. **Check linting**: `make lint`
-5. **Build package**: `make build`
-6. **Run full check**: `make release-check`
+1. **Format code**: `make format`
+1. **Run tests**: `make test`
+1. **Check linting**: `make lint`
+1. **Build package**: `make build`
+1. **Run full check**: `make release-check`
 
 ## Version Management
 
 ### Git Tag-Based Versioning
 
 The project uses git tags for versioning:
+
 - Tags follow the pattern `v<major>.<minor>.<patch>` (e.g., `v1.2.3`)
 - Version is automatically extracted from git tags using `hatch-vcs`
 - Development versions use git commit hash
@@ -99,30 +101,34 @@ python3 scripts/version.py list
 ### Automated Release (Recommended)
 
 1. **Ensure clean working directory**:
+
    ```bash
    git status  # Should be clean
    git checkout main
    git pull origin main
    ```
 
-2. **Run pre-release checks**:
+1. **Run pre-release checks**:
+
    ```bash
    make release-check
    ```
 
-3. **Create and push release**:
+1. **Create and push release**:
+
    ```bash
    # Patch release (1.2.3 -> 1.2.4)
    make release
-   
+
    # Minor release (1.2.3 -> 1.3.0)
    make release-minor
-   
+
    # Major release (1.2.3 -> 2.0.0)
    make release-major
    ```
 
 The release script will:
+
 - Run all tests and checks
 - Determine the next version number
 - Create and push a git tag
@@ -162,10 +168,12 @@ python3 scripts/release.py release patch --dry-run
 #### 1. CI Workflow (`.github/workflows/ci.yml`)
 
 Triggers on:
+
 - Push to `main` or `develop` branches
 - Pull requests to `main` or `develop`
 
 Jobs:
+
 - **Test**: Runs on Ubuntu, Windows, macOS with Python 3.10, 3.11, 3.12
 - **Security**: Runs security scans with `safety` and `bandit`
 - **Build**: Builds package and uploads artifacts
@@ -173,9 +181,11 @@ Jobs:
 #### 2. Release Workflow (`.github/workflows/release.yml`)
 
 Triggers on:
+
 - Git tags matching `v*` pattern
 
 Jobs:
+
 - **Test**: Multi-platform testing (Ubuntu, Windows, macOS)
 - **Build**: Creates source distribution and wheel
 - **Publish**: Publishes to PyPI
@@ -184,6 +194,7 @@ Jobs:
 ### Multiplatform Support
 
 The project is tested on:
+
 - **Operating Systems**: Ubuntu, Windows, macOS
 - **Python Versions**: 3.10, 3.11, 3.12
 - **Architectures**: x64 (primary), arm64 (via GitHub's runners)
@@ -193,12 +204,14 @@ The project is tested on:
 ### PyPI Publication
 
 Packages are automatically published to PyPI when tags are pushed:
+
 - **Source distribution** (`.tar.gz`)
 - **Universal wheel** (`.whl`)
 
 ### GitHub Releases
 
 Each release includes:
+
 - Source code archives
 - Distribution files
 - Automatically generated release notes
@@ -209,14 +222,15 @@ Each release includes:
 ### Pre-Release Checks
 
 The release process includes:
+
 1. **Code formatting** (Ruff)
-2. **Linting** (Ruff with multiple rule sets)
-3. **Type checking** (MyPy)
-4. **Unit tests** (Pytest)
-5. **Integration tests**
-6. **Benchmark tests**
-7. **Security scanning** (Safety, Bandit)
-8. **Build verification**
+1. **Linting** (Ruff with multiple rule sets)
+1. **Type checking** (MyPy)
+1. **Unit tests** (Pytest)
+1. **Integration tests**
+1. **Benchmark tests**
+1. **Security scanning** (Safety, Bandit)
+1. **Build verification**
 
 ### Test Coverage
 
@@ -237,6 +251,7 @@ The release process includes:
 ### Secrets Management
 
 Required secrets for CI/CD:
+
 - `PYPI_TOKEN` - PyPI API token for publishing
 - `GITHUB_TOKEN` - Automatically provided by GitHub
 
@@ -245,20 +260,24 @@ Required secrets for CI/CD:
 ### Common Issues
 
 1. **Version not updating**:
+
    - Ensure git tags are pushed: `git push origin --tags`
    - Check tag format: should be `v1.2.3`
 
-2. **Build fails**:
+1. **Build fails**:
+
    - Run `make release-check` locally first
    - Check Python version compatibility
    - Verify all dependencies are installed
 
-3. **Tests fail on CI**:
+1. **Tests fail on CI**:
+
    - Check platform-specific issues
    - Verify environment variables
    - Check for race conditions in tests
 
-4. **Release fails**:
+1. **Release fails**:
+
    - Check PyPI token validity
    - Verify package name availability
    - Check GitHub permissions
@@ -284,6 +303,7 @@ python3 -m pytest tests/test_specific.py -v
 ### Custom Build Configuration
 
 To customize the build process, modify:
+
 - `pyproject.toml` - Project metadata and build configuration
 - `scripts/build.py` - Build script logic
 - `scripts/release.py` - Release script logic
@@ -314,10 +334,10 @@ hatch env show
 ### Development Setup
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Run `make release-check`
-5. Submit a pull request
+1. Create a feature branch
+1. Make your changes
+1. Run `make release-check`
+1. Submit a pull request
 
 ### Release Schedule
 
@@ -328,6 +348,7 @@ hatch env show
 ### Versioning Policy
 
 We follow [Semantic Versioning](https://semver.org/):
+
 - `MAJOR.MINOR.PATCH`
 - Pre-release versions: `MAJOR.MINOR.PATCH-dev.N`
 - Development versions: `MAJOR.MINOR.PATCH.dev.N+commit.hash`

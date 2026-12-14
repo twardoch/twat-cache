@@ -4,45 +4,41 @@
 
 _**User**_
 
-Read Re@TODO.md @README.md .md from 2.1. onwards. Rewrite that section, mark what's done, update @LOG.md As you develop, run `uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;` and continue on what's still TODO. Keep an eye on the bigger picture. Why are we doing this? What's the useful purpose of the package? 
+Read Re@TODO.md @README.md .md from 2.1. onwards. Rewrite that section, mark what's done, update @LOG.md As you develop, run `uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;` and continue on what's still TODO. Keep an eye on the bigger picture. Why are we doing this? What's the useful purpose of the package?
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
 I'll help analyze and update the TODO list. First, let me understand the current state by reading the key files.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: README.md
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me read LOG.md to understand the project's progress.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: LOG.md
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me run the development command to see the current state.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test
@@ -215,30 +211,30 @@ ERROR tests/test_engines.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Based on the output and my analysis, let me explain the bigger picture and then update the TODO list.
 
 The `twat_cache` package serves a crucial purpose: it provides a unified interface for caching function results using various high-performance backends. This is particularly useful for:
+
 1. Scientific computing (with `klepto` and `joblib` backends)
-2. Web applications (with `aiocache` and disk caching)
-3. High-performance computing (with Rust-based `cachebox`)
-4. General-purpose caching (with built-in LRU cache)
+1. Web applications (with `aiocache` and disk caching)
+1. High-performance computing (with Rust-based `cachebox`)
+1. General-purpose caching (with built-in LRU cache)
 
 The current issues we're seeing are primarily around:
+
 1. Configuration system (CacheConfig initialization)
-2. Cache engine implementation (stats tracking, maxsize enforcement)
-3. Test failures (particularly in test_engines.py)
+1. Cache engine implementation (stats tracking, maxsize enforcement)
+1. Test failures (particularly in test_engines.py)
 
 Let me update the TODO list from Phase 2 onwards, taking into account what's been done and what's still needed:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   * **2.1. Fix Configuration System:**
@@ -333,17 +329,15 @@ _****_
   ## Phase 3: Advanced Features
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let me update the LOG.md with our current progress and next steps:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   to ensure that the code is linted and tested. This will inform your next steps. 
@@ -460,49 +454,44 @@ _****_
   [1.7.7]: https://github.com/twardoch/twat-cache/compare/v1.7.6...v1.7.7
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me check the base.py file to understand the CacheEngine import issue:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/base.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see the issue - the file defines `BaseCacheEngine` but test_engines.py is trying to import `CacheEngine`. Let me check test_engines.py:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: tests/test_engines.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see the issue now. The test is trying to import `CacheEngine` but we only have `BaseCacheEngine`. We need to either:
+
 1. Create a `CacheEngine` class that inherits from `BaseCacheEngine`, or
-2. Update the tests to use `BaseCacheEngine` instead
+1. Update the tests to use `BaseCacheEngine` instead
 
 Let's go with option 1 since it provides a better abstraction layer. I'll create the `CacheEngine` class:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -557,17 +546,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's run the development command again to see if this fixed the import issue:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test
@@ -1519,81 +1506,67 @@ Protocols cannot be instantiated
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 We have several issues to fix:
 
 1. CacheConfig is defined as a Protocol but being used as a concrete class
-2. FunctoolsCacheEngine is missing required methods (set, get)
-3. Stats is a property but being called as a method
-4. Cache decorator implementation is incorrect
+1. FunctoolsCacheEngine is missing required methods (set, get)
+1. Stats is a property but being called as a method
+1. Cache decorator implementation is incorrect
 
 Let me check the types.py file to see how CacheConfig is defined:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/types.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let me check config.py to see how CacheConfig is implemented:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/config.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let me check functools.py to see how FunctoolsCacheEngine is implemented:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/functools.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see several issues that need to be fixed:
 
 1. CacheConfig is defined as a Protocol but we're trying to instantiate it directly
-2. FunctoolsCacheEngine inherits from BaseCacheEngine but should inherit from CacheEngine
-3. FunctoolsCacheEngine is missing the get/set methods expected by tests
-4. The cache decorator implementation is incorrect
+1. FunctoolsCacheEngine inherits from BaseCacheEngine but should inherit from CacheEngine
+1. FunctoolsCacheEngine is missing the get/set methods expected by tests
+1. The cache decorator implementation is incorrect
 
 Let me fix these issues one by one:
 
 1. First, let's fix the CacheConfig issue:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
           "arbitrary_types_allowed": True,
@@ -1611,19 +1584,15 @@ _****_
   def create_cache_config(**kwargs: Any) -> CacheConfigProtocol:
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 2. Now let's fix FunctoolsCacheEngine to inherit from CacheEngine and add get/set methods:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -1664,19 +1633,15 @@ _****_
           """
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 3. Let's fix the cache decorator implementation in base.py:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
           """
@@ -1751,19 +1716,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the development command again to see if we've fixed the issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test
@@ -2635,44 +2596,36 @@ Protocols cannot be instantiated
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 We still have several issues to fix:
 
 1. CacheConfig is still being used as a concrete class in tests but it's a Protocol
-2. stats is being called as a function but it's a property
-3. cache decorator is missing the func argument
-4. Some tests are using dict instead of CacheConfigImpl
+1. stats is being called as a function but it's a property
+1. cache decorator is missing the func argument
+1. Some tests are using dict instead of CacheConfigImpl
 
 Let me fix these issues:
 
 1. First, let's update test_twat_cache.py to use CacheConfigImpl:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: tests/test_twat_cache.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Let me update the base_config fixture to use CacheConfigImpl:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from twat_cache.engines.aiocache import AioCacheEngine
@@ -2706,39 +2659,27 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let me update test_cache.py to use CacheConfigImpl:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: tests/test_cache.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Let me update test_cache.py to use CacheConfigImpl:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   """Tests for the main cache interface."""
@@ -2816,41 +2757,29 @@ _****_
               return x * x
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let me check the decorators.py file to fix the cache decorator:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/decorators.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Let me update the ucache decorator to use create_cache_config:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
-```diff
+````diff
   
   from twat_cache.engines.manager import get_engine_manager
 - from twat_cache.config import CacheConfig
@@ -2889,23 +2818,17 @@ _****_
 +         )
   
       # Get engine manager
-```
+````
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let me run the development command again to see if we've fixed the issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test
@@ -3489,51 +3412,37 @@ or: assert None == 'test_value'
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 We still have several issues to fix:
 
 1. CacheConfig is still being used directly in cache.py
-2. stats is being called as a function but it's a property
-3. cache decorator is missing the func argument
-4. The cache key generation is not working correctly for kwargs
-5. The backend engines are not properly implementing get/set
+1. stats is being called as a function but it's a property
+1. cache decorator is missing the func argument
+1. The cache key generation is not working correctly for kwargs
+1. The backend engines are not properly implementing get/set
 
 Let me fix these issues one by one:
 
 1. First, let's update cache.py to use create_cache_config:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/cache.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 Let me update cache.py to use create_cache_config:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   from loguru import logger
@@ -3556,49 +3465,30 @@ _****_
           preferred_engine=preferred_engine,
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
-
-
+_\*\*\*\*_
 
 2. Now let's fix the stats property in FunctoolsCacheEngine:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
+_\*\*\*\*_
 
----
-
-_****_
-
-
-
-
-
----
+______________________________________________________________________
 
 _**User**_
 
 go on
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
+______________________________________________________________________
 
-
----
-
-
-
----
-
+______________________________________________________________________

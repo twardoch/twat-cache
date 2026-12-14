@@ -1,10 +1,8 @@
 ---
+null
 ---
-this_file: REVIEW/FILES-cod.md
-title: Repository File Catalog
-generated_by: codex-cli
-generated_reason: repository review and documentation
----
+
+## this_file: REVIEW/FILES-cod.md title: Repository File Catalog generated_by: codex-cli generated_reason: repository review and documentation
 
 # Repository Catalog
 

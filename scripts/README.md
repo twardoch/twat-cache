@@ -6,12 +6,12 @@ This directory contains build, release, and development scripts for the twat-cac
 
 ### Core Scripts
 
-| Script | Purpose | Usage |
-|--------|---------|-------|
-| `build.py` | Build and test management | `python3 scripts/build.py <command>` |
-| `release.py` | Release automation | `python3 scripts/release.py <command>` |
-| `version.py` | Version management | `python3 scripts/version.py <command>` |
-| `setup-dev.sh` | Development environment setup | `./scripts/setup-dev.sh` |
+| Script         | Purpose                       | Usage                                  |
+| -------------- | ----------------------------- | -------------------------------------- |
+| `build.py`     | Build and test management     | `python3 scripts/build.py <command>`   |
+| `release.py`   | Release automation            | `python3 scripts/release.py <command>` |
+| `version.py`   | Version management            | `python3 scripts/version.py <command>` |
+| `setup-dev.sh` | Development environment setup | `./scripts/setup-dev.sh`               |
 
 ### Quick Start
 
@@ -67,6 +67,7 @@ Version management script with the following commands:
 ### setup-dev.sh
 
 Development environment setup script that:
+
 - Checks Python version compatibility
 - Installs build tools and dependencies
 - Sets up pre-commit hooks
@@ -144,6 +145,7 @@ make version        # Show current version
 ## Error Handling
 
 All scripts include proper error handling and will:
+
 - Exit with non-zero code on failure
 - Provide meaningful error messages
 - Check prerequisites before running
@@ -152,6 +154,7 @@ All scripts include proper error handling and will:
 ## Customization
 
 Scripts can be customized by:
+
 - Modifying the Python scripts directly
 - Setting environment variables
 - Updating the `pyproject.toml` configuration
@@ -162,13 +165,14 @@ Scripts can be customized by:
 ### Common Issues
 
 1. **Permission denied**: Make scripts executable with `chmod +x scripts/*.py`
-2. **Python not found**: Ensure Python 3.10+ is in PATH
-3. **Git not found**: Install git and ensure it's in PATH
-4. **Module not found**: Run `pip install -e .[dev,test,all]`
+1. **Python not found**: Ensure Python 3.10+ is in PATH
+1. **Git not found**: Install git and ensure it's in PATH
+1. **Module not found**: Run `pip install -e .[dev,test,all]`
 
 ### Debug Mode
 
 Enable debug output:
+
 ```bash
 export TWAT_CACHE_DEBUG=1
 python3 scripts/build.py test
@@ -177,11 +181,12 @@ python3 scripts/build.py test
 ## Contributing
 
 When adding new scripts:
+
 1. Follow the existing naming convention
-2. Include proper error handling
-3. Add documentation
-4. Update this README
-5. Test on multiple platforms
+1. Include proper error handling
+1. Add documentation
+1. Update this README
+1. Test on multiple platforms
 
 ## License
 

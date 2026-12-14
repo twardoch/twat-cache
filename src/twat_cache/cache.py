@@ -14,10 +14,10 @@ including registration, statistics tracking, and batch operations.
 Components:
     CacheStats: NamedTuple for cache performance metrics.
         Tracks hits, misses, size, and capacity for each cache.
-    
+
     CacheEntry: Registry entry containing cache instance and metadata.
         Stores the engine, wrapper function, and statistics.
-    
+
     Global Registry: Thread-safe registry of all active caches.
         Enables centralized management and monitoring.
 
@@ -40,24 +40,24 @@ Use Cases:
 
 Example:
     Managing multiple caches::
-    
+
         from twat_cache.cache import list_caches, clear_all_caches, get_all_stats
         from twat_cache import ucache
-        
+
         @ucache
         def compute1(x): return x ** 2
-        
+
         @ucache
         def compute2(x): return x ** 3
-        
+
         # List all active caches
         print(list_caches())
         # Output: ['compute1', 'compute2']
-        
+
         # Get aggregate statistics
         stats = get_all_stats()
         print(f"Total hits: {stats['total_hits']}")
-        
+
         # Clear all caches at once
         clear_all_caches()
 

@@ -4,9 +4,9 @@
 
 _**User**_
 
-Read @T@TODO.md ODO.md from 2.1.4. onwards. Rewrite that section, mark what's done, update @LOG.md 
+Read @T@TODO.md ODO.md from 2.1.4. onwards. Rewrite that section, mark what's done, update @LOG.md
 
-As you develop, run 
+As you develop, run
 
 ```
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -14,16 +14,15 @@ uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run
 
 then continue on what's still TODO
 
-
----
+______________________________________________________________________
 
 _**Assistant**_
 
 Let me help you update the TODO list and LOG based on the current state. First, I'll check the project status.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test
@@ -378,17 +377,15 @@ d_validator` cannot be appli...                                           !!!!!!
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see there are some issues with the tests and linting that need to be addressed. Let me first update the TODO.md and LOG.md with the current status and then we can work on fixing these issues.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
     + ✅ **2.1.4.** Remove custom SQL and Redis implementations.
@@ -458,17 +455,15 @@ _****_
   * **2.5. `ucache` Decorator Refinement:**
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let me update the LOG.md with our current status and next steps.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
      - Add migration guide for users of removed implementations
@@ -516,31 +511,27 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let's start by fixing the most critical issue - the Pydantic field validator error. I'll examine the config file first.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/config.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see the issue. In Pydantic v2, `@field_validator` is a class method decorator, but we're using it as an instance method. Let me fix this by updating the validators to be class methods.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       }
@@ -594,17 +585,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's run the tests again to see if this fixed the Pydantic validator issues.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run test
@@ -1410,19 +1399,17 @@ CacheConfig() takes no arguments
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see several issues that need to be fixed. Let me address them one by one:
 
 1. First, let's fix the CacheConfig initialization issue. The error `TypeError: CacheConfig() takes no arguments` suggests we need to update the model configuration.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -1454,17 +1441,15 @@ _****_
       @classmethod
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's fix the GlobalConfig class to properly handle environment variables and default values.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
           "extra": "ignore",
@@ -1553,35 +1538,27 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's fix the FunctoolsCacheEngine to properly handle cache stats and maxsize enforcement.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/functools.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Let me fix the FunctoolsCacheEngine implementation to properly handle cache stats and maxsize enforcement.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
           """
@@ -1660,19 +1637,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the tests again to see if these changes have fixed the issues.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run test
@@ -2560,41 +2533,33 @@ CacheConfig() takes no arguments
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see several issues that need to be fixed:
 
 1. CacheConfig initialization is still not working properly
-2. Environment variables are not being picked up in GlobalConfig
-3. Cache stats and maxsize enforcement in FunctoolsCacheEngine need fixing
+1. Environment variables are not being picked up in GlobalConfig
+1. Cache stats and maxsize enforcement in FunctoolsCacheEngine need fixing
 
 Let's fix these issues one by one. First, let's fix the CacheConfig initialization.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/types.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see the issue. The CacheConfig in types.py is an abstract base class, but we're trying to use it directly in config.py. Let's fix this by updating the CacheConfig class in config.py to properly implement the abstract base class.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -2705,21 +2670,15 @@ _****_
           """Validate cache type setting."""
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's fix the GlobalConfig class to properly handle environment variables.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
           "from_attributes": True,
@@ -2837,21 +2796,15 @@ _****_
       def configure_logging(self) -> None:
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's fix the FunctoolsCacheEngine to properly handle cache stats and maxsize enforcement.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
               return
@@ -2881,21 +2834,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the tests again to see if these changes have fixed the issues.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run test
@@ -3021,33 +2968,25 @@ ERROR tests/test_twat_cache.py - NameError: Fields must not use names with
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see the issue. Pydantic doesn't allow field names with leading underscores. Let's fix the CacheConfig class to use proper field names.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
-
----
-
-_****_
-
-
+_\*\*\*\*_
 
 I apologize for the confusion. Let me try again with the correct changes.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -3158,21 +3097,15 @@ _****_
   class GlobalConfig(BaseSettings):
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the tests again to see if these changes have fixed the issues.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run test
@@ -3981,46 +3914,34 @@ CacheConfig() takes no arguments
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 I see several issues that need to be fixed:
 
 1. CacheConfig initialization is still not working properly
-2. Cache stats are not being tracked correctly
-3. LRU cache maxsize enforcement is not working
-4. Environment variables are not being handled correctly
+1. Cache stats are not being tracked correctly
+1. LRU cache maxsize enforcement is not working
+1. Environment variables are not being handled correctly
 
 Let's fix these issues one by one. First, let's fix the CacheConfig initialization.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/types.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 I see the issue. The CacheConfig in types.py is an abstract base class, but we're trying to use it directly. Let's update the CacheConfig class in config.py to properly implement the abstract base class.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -4040,21 +3961,15 @@ _****_
   class GlobalConfig(BaseSettings):
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Let me try a different approach. We need to make CacheConfig a proper implementation of CacheConfigBase.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -4160,26 +4075,24 @@ _****_
           """Validate cache type setting."""
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I've made several key changes to properly implement the CacheConfigBase abstract base class:
 
 1. Made CacheConfig inherit from both BaseModel and CacheConfigBase
-2. Changed field names to use underscores with aliases to maintain the public API
-3. Added properties to expose the private fields, matching the abstract base class interface
-4. Updated the model_config to handle underscore attributes properly
-5. Updated all validators to work with the private field names
-6. Added proper type hints and docstrings
+1. Changed field names to use underscores with aliases to maintain the public API
+1. Added properties to expose the private fields, matching the abstract base class interface
+1. Updated the model_config to handle underscore attributes properly
+1. Updated all validators to work with the private field names
+1. Added proper type hints and docstrings
 
 Let me check if this resolves the test failures.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 python -m pytest
@@ -4191,17 +4104,15 @@ gins/repos/twat_cache/.venv/bin/python: No module named pytest
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I apologize for the error. Let's install pytest first using uv as specified in the instructions.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install pytest pytest-asyncio
@@ -4218,17 +4129,15 @@ Installed 5 packages in 9ms
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's run the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 python -m pytest
@@ -4320,19 +4229,15 @@ ERROR tests/test_twat_cache.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see the issue now. The package is not installed in development mode, so Python can't find the `twat_cache` module. Let's install it in development mode:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv pip install -e .
@@ -4355,21 +4260,17 @@ h/pub/twat-packages/_good/twat/plugins/repos/twat_cache)
 
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
-
-
-
-
----
+______________________________________________________________________
 
 _**User**_
 
-Read @TODO.md from 2.1. onwards. Rewrite that section, mark what's done, update @LOG.md 
+Read @TODO.md from 2.1. onwards. Rewrite that section, mark what's done, update @LOG.md
 
-As you develop, run 
+As you develop, run
 
 ```
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -4377,16 +4278,10 @@ uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run
 
 then continue on what's still TODO
 
-
----
+______________________________________________________________________
 
 _**Assistant**_
 
+______________________________________________________________________
 
-
----
-
-
-
----
-
+______________________________________________________________________

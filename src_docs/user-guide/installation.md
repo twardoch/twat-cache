@@ -197,8 +197,8 @@ pip install "twat-cache[all]"
 Some backends may require Visual C++ build tools:
 
 1. Download [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022)
-2. Install "Desktop development with C++"
-3. Retry installation
+1. Install "Desktop development with C++"
+1. Retry installation
 
 ## Troubleshooting
 
@@ -288,8 +288,8 @@ Now that you have TWAT-Cache installed:
 If you encounter issues:
 
 1. Check the [FAQ](../faq.md)
-2. Search [existing issues](https://github.com/twat-framework/twat-cache/issues)
-3. Open a new issue with:
+1. Search [existing issues](https://github.com/twat-framework/twat-cache/issues)
+1. Open a new issue with:
    - Python version
    - Operating system
    - Full error message

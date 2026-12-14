@@ -4,14 +4,14 @@
 
 _**User**_
 
-1. Read @README.md to understand again what the project is about. 
+1. Read @README.md to understand again what the project is about.
 
-2. Run: 
-uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
+1. Run:
+   uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
 
-3. R@TODO.md O.md and start implementing the TODO steps. Periodically move the accomplished changes into @LOG.md and remove them from @TODO.md to keep it focused.
+1. R@TODO.md O.md and start implementing the TODO steps. Periodically move the accomplished changes into @LOG.md and remove them from @TODO.md to keep it focused.
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
@@ -19,59 +19,59 @@ I'll help you with this step by step.
 
 1. First, let me understand the project by reading the README.md.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 <details>
             <summary>Searched codebase "README.md" • **25** results</summary>
-        
-| File | Lines |
-|------|-------|
-| `README.md` | L1-71 |
-| `README.md` | L71-164 |
-| `README.md` | L164-262 |
-| `.specstory/history/project-overview-and-todo-execution.md` | L3003-3238 |
-| `PROMPT.txt` | L1-23 |
-| `README.md` | L566-618 |
-| `README.md` | L618-639 |
-| `README.md` | L688-740 |
-| `.specstory/history/.what-is-this.md` | L1-54 |
-| `README.md` | L758-809 |
-| `README.md` | L740-758 |
-| `README.md` | L809-876 |
-| `README.md` | L433-514 |
-| `LOG.md` | L1-67 |
-| `README.md` | L262-314 |
-| `README.md` | L639-688 |
-| `.specstory/history/project-setup-and-implementation-steps.md` | L1-95 |
-| `.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L94-143 |
-| `LOG.md` | L230-289 |
-| `.specstory/history/implementing-todo-item.md` | L6092-6168 |
-| `LOG.md` | L353-439 |
+
+| File                                                                        | Lines      |
+| --------------------------------------------------------------------------- | ---------- |
+| `README.md`                                                                 | L1-71      |
+| `README.md`                                                                 | L71-164    |
+| `README.md`                                                                 | L164-262   |
+| `.specstory/history/project-overview-and-todo-execution.md`                 | L3003-3238 |
+| `PROMPT.txt`                                                                | L1-23      |
+| `README.md`                                                                 | L566-618   |
+| `README.md`                                                                 | L618-639   |
+| `README.md`                                                                 | L688-740   |
+| `.specstory/history/.what-is-this.md`                                       | L1-54      |
+| `README.md`                                                                 | L758-809   |
+| `README.md`                                                                 | L740-758   |
+| `README.md`                                                                 | L809-876   |
+| `README.md`                                                                 | L433-514   |
+| `LOG.md`                                                                    | L1-67      |
+| `README.md`                                                                 | L262-314   |
+| `README.md`                                                                 | L639-688   |
+| `.specstory/history/project-setup-and-implementation-steps.md`              | L1-95      |
+| `.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L94-143    |
+| `LOG.md`                                                                    | L230-289   |
+| `.specstory/history/implementing-todo-item.md`                              | L6092-6168 |
+| `LOG.md`                                                                    | L353-439   |
 | `.specstory/history/codebase-improvement-and-dependency-management-plan.md` | L1028-1095 |
-| `TODO.md` | L267-325 |
-| `.specstory/history/documentation-update-and-task-management.md` | L1-75 |
-| `README.md` | L314-384 |
+| `TODO.md`                                                                   | L267-325   |
+| `.specstory/history/documentation-update-and-task-management.md`            | L1-75      |
+| `README.md`                                                                 | L314-384   |
 
 </details>
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Based on my analysis of the project files and current state, let me summarize the key points and propose updates:
 
 1. Core Purpose:
-The project aims to provide a simple, unified caching interface that leverages existing high-performance caching libraries rather than reinventing the wheel. The key value proposition is:
+   The project aims to provide a simple, unified caching interface that leverages existing high-performance caching libraries rather than reinventing the wheel. The key value proposition is:
+
 - Simple decorator-based API
 - Automatic fallback mechanism
 - Minimal code overhead
 - Direct access to underlying cache implementations when needed
 
 2. Current State:
+
 - Basic structure is in place
 - Multiple cache backends are integrated
 - Type system is implemented
@@ -80,11 +80,11 @@ The project aims to provide a simple, unified caching interface that leverages e
 
 Let me update the TODO.md to reflect our current priorities and progress:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
-```diff
+````diff
   
   # TODO List for twat-cache
 - 
@@ -489,19 +489,17 @@ _****_
 +    - Provide clear examples
 +    - Document fallback behavior
 +    - Include troubleshooting tips
-```
+````
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let me update the LOG.md with our current progress:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
      - Add performance optimization guide
@@ -679,19 +677,17 @@ _****_
   [1.7.8]: https://github.com/twardoch/twat-cache/compare/v1.7.7...v1.7.8
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now that we've updated both TODO.md and LOG.md to reflect our current priorities and progress, let's start addressing the most critical issues. The first thing we should tackle is the linter errors, particularly the magic numbers in tests.
 
 Let's create a test constants file:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # this_file: tests/test_constants.py
@@ -758,17 +754,15 @@ _****_
   TEST_INT = 123
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's update one of the test files to use these constants. Let's start with `test_config.py`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # this_file: tests/test_config.py
@@ -957,17 +951,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see we have a linter error because we're trying to import from `twat_cache.test_constants` but we created the constants file in the `tests` directory. Let's fix that:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -978,19 +970,15 @@ _****_
       DEFAULT_CACHE_SIZE,
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the linter and tests to see if we've fixed the issues:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run lint:fix
@@ -1453,26 +1441,22 @@ Found 74 errors (29 fixed, 45 remaining).
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see we have several categories of linter errors to fix:
 
 1. Magic numbers in tests
-2. Unused imports (mostly in availability checks)
-3. Function complexity issues
-4. Redefined functions in tests
+1. Unused imports (mostly in availability checks)
+1. Function complexity issues
+1. Redefined functions in tests
 
 Let's address these systematically. First, let's fix the magic numbers in `test_cache.py` by using our constants:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # this_file: tests/test_cache.py
@@ -1676,19 +1660,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the linter again to see what issues remain:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run lint:fix
@@ -2201,26 +2181,22 @@ Found 49 errors (3 fixed, 46 remaining).
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 We still have several categories of linter errors to fix:
 
 1. Unused imports in availability checks
-2. Function complexity issues
-3. Redefined functions in tests
-4. Remaining magic numbers in tests
+1. Function complexity issues
+1. Redefined functions in tests
+1. Remaining magic numbers in tests
 
 Let's fix the unused imports first. These are mostly in the engine availability checks. We need to modify how we check for engine availability:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   import json
@@ -2249,19 +2225,15 @@ _****_
   class BaseCacheEngine(ABC, Generic[P, R]):
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's update one of the engine files to use this new utility function:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # this_file: src/twat_cache/engines/aiocache.py
@@ -2541,21 +2513,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's update the other engine files to use the same pattern. Let's start with `cachebox.py`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   which offers high-performance in-memory caching with advanced features.
@@ -2768,21 +2734,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's update the `cachetools.py` engine:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # this_file: src/twat_cache/engines/cachetools.py
@@ -3022,21 +2982,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Let's run the linter again to see what issues remain:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run lint:fix
@@ -3488,11 +3442,9 @@ Found 42 errors (1 fixed, 41 remaining).
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let's analyze the remaining linter issues and address them systematically:
 
@@ -3500,9 +3452,9 @@ Let's analyze the remaining linter issues and address them systematically:
 
 Let's start by updating the decorators.py file:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   )
@@ -3638,17 +3590,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's update the test files to use `importlib.util.find_spec` for availability checks. Let's start with `test_decorators.py`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -3856,17 +3806,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let's update the `__init__.py` file in the engines directory to use the same pattern:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   """Cache engine implementations."""
@@ -3943,19 +3891,15 @@ _****_
       "FunctoolsCacheEngine",
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's update the remaining engine files to use the same pattern for availability checks. Let's start with `diskcache.py`:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   """Disk-based cache engine using diskcache."""
@@ -4051,19 +3995,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's update the `klepto.py` engine file:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   import time
@@ -4213,19 +4153,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Let's run the linter again to see what issues remain:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run lint:fix
@@ -4651,21 +4587,17 @@ Found 52 errors (13 fixed, 39 remaining).
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Let's address the remaining issues systematically:
 
 1. First, let's fix the `__init__.py` file in the engines directory to properly handle imports and exports:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   HAS_KLEPTO = bool(importlib.util.find_spec("klepto"))
@@ -4732,19 +4664,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's update the test files to use constants instead of magic numbers. First, let's update the test constants:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
 + # this_file: tests/test_constants.py
@@ -4806,21 +4734,15 @@ _****_
   """Constants used in test files to avoid magic numbers."""
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's update `test_cache.py` to use these constants:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       TEST_LIST,
@@ -4881,21 +4803,15 @@ _****_
 +     assert result3 == TEST_RESULT
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's update `test_decorators.py` to use `importlib.util.find_spec` for availability checks:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       result1 = square(TEST_VALUE)
@@ -4996,21 +4912,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Let's run the linter again to see what issues remain:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 hatch run lint:fix
@@ -5428,21 +5338,15 @@ Found 44 errors (5 fixed, 39 remaining).
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Let's fix the remaining issues in the `engines/__init__.py` file:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -5475,21 +5379,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's fix the `klepto.py` engine file:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # this_file: src/twat_cache/engines/klepto.py
@@ -5635,23 +5533,14 @@ _****_
                   typed=True,
 ```
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
+_\*\*\*\*_
 
+______________________________________________________________________
 
-
----
-
-_****_
-
-
-
----
-
-
-
----
-
+______________________________________________________________________

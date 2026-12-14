@@ -6,17 +6,17 @@ _**User**_
 
 1. Read @README.md — note that in the .venv you have the actual code of the 3rd party libs to consult!
 
-2. Read @LOG.md and @TODO.md
+1. Read @LOG.md and @TODO.md
 
-3. Step back and reason about the rationale: we wanted a simple package that exposes some decorators and passes all the cache heavy lifting to the 3rd parties. Check the implementation and tell me how we match. 
+1. Step back and reason about the rationale: we wanted a simple package that exposes some decorators and passes all the cache heavy lifting to the 3rd parties. Check the implementation and tell me how we match.
 
-4. Reduce the common API of our code to the minimum, don't try to expose a universal API that does everything. For that, implement an easy passthru that just exposes the objects or functions provided by the 3rd parties
+1. Reduce the common API of our code to the minimum, don't try to expose a universal API that does everything. For that, implement an easy passthru that just exposes the objects or functions provided by the 3rd parties
 
-5. What DOES matter, though, is ease of use. We wanted the 3 specialized decorators (mcache, bcache, fcache) and a universal ucache decorator. What I want is a seamless integration of the engines so that if a given engine isn't available, we issue a logger warning but a fallback mechanism kicks in. 
+1. What DOES matter, though, is ease of use. We wanted the 3 specialized decorators (mcache, bcache, fcache) and a universal ucache decorator. What I want is a seamless integration of the engines so that if a given engine isn't available, we issue a logger warning but a fallback mechanism kicks in.
 
-6. Rewrite our goals in @TODO.md to match the above
+1. Rewrite our goals in @TODO.md to match the above
 
-7. Adjusts the tests so they’re sensible and realistic. 
+1. Adjusts the tests so they’re sensible and realistic.
 
 Run often:
 
@@ -28,7 +28,7 @@ REPEAT IT OFTEN.
 
 Then adjust our implementation, and continue TODO.
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
@@ -36,9 +36,9 @@ I'll help you analyze and adjust the project according to your requirements. Let
 
 First, let me check the project structure and dependencies.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; tree -h -I '*_cache' -I __pycache__ .; tree -h -I '*.dist-info' -I 'mypy' -I 'mypyc' -I 'data' .venv
@@ -104,64 +104,60 @@ zsh: no matches found: .[all,dev,test]
 (twat_cache) (twat_cache) adam@Hamlet twat_cache %
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me analyze the project and make the necessary adjustments. First, I'll check the current implementation.
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 <details>
             <summary>Searched codebase "How are the cache decorators currently implemented?" • **25** results</summary>
-        
-| File | Lines |
-|------|-------|
-| `src/twat_cache/decorators.py` | L165-218 |
-| `src/twat_cache/decorators.py` | L280-335 |
-| `src/twat_cache/decorators.py` | L218-280 |
-| `src/twat_cache/decorators.py` | L98-142 |
-| `src/twat_cache/engines/base.py` | L276-320 |
-| `src/twat_cache/decorators.py` | L335-392 |
-| `src/twat_cache/engines/functools.py` | L120-165 |
-| `src/twat_cache/engines/base.py` | L166-223 |
-| `src/twat_cache/decorators.py` | L1-71 |
-| `src/twat_cache/__main__.py` | L1-60 |
-| `src/twat_cache/__main__.py` | L60-118 |
-| `src/twat_cache/decorators.py` | L142-165 |
-| `src/twat_cache/decorators.py` | L71-98 |
-| `src/twat_cache/engines/aiocache.py` | L1-54 |
-| `src/twat_cache/types.py` | L107-161 |
-| `src/twat_cache/engines/aiocache.py` | L112-149 |
-| `src/twat_cache/engines/cachetools.py` | L63-81 |
-| `src/twat_cache/engines/diskcache.py` | L56-93 |
-| `src/twat_cache/engines/klepto.py` | L57-104 |
-| `src/twat_cache/engines/cachebox.py` | L1-72 |
-| `src/twat_cache/engines/functools.py` | L1-72 |
-| `src/twat_cache/engines/base.py` | L1-67 |
-| `src/twat_cache/__init__.py` | L1-23 |
-| `src/twat_cache/engines/functools.py` | L72-120 |
-| `src/twat_cache/engines/cachetools.py` | L1-63 |
+
+| File                                   | Lines    |
+| -------------------------------------- | -------- |
+| `src/twat_cache/decorators.py`         | L165-218 |
+| `src/twat_cache/decorators.py`         | L280-335 |
+| `src/twat_cache/decorators.py`         | L218-280 |
+| `src/twat_cache/decorators.py`         | L98-142  |
+| `src/twat_cache/engines/base.py`       | L276-320 |
+| `src/twat_cache/decorators.py`         | L335-392 |
+| `src/twat_cache/engines/functools.py`  | L120-165 |
+| `src/twat_cache/engines/base.py`       | L166-223 |
+| `src/twat_cache/decorators.py`         | L1-71    |
+| `src/twat_cache/__main__.py`           | L1-60    |
+| `src/twat_cache/__main__.py`           | L60-118  |
+| `src/twat_cache/decorators.py`         | L142-165 |
+| `src/twat_cache/decorators.py`         | L71-98   |
+| `src/twat_cache/engines/aiocache.py`   | L1-54    |
+| `src/twat_cache/types.py`              | L107-161 |
+| `src/twat_cache/engines/aiocache.py`   | L112-149 |
+| `src/twat_cache/engines/cachetools.py` | L63-81   |
+| `src/twat_cache/engines/diskcache.py`  | L56-93   |
+| `src/twat_cache/engines/klepto.py`     | L57-104  |
+| `src/twat_cache/engines/cachebox.py`   | L1-72    |
+| `src/twat_cache/engines/functools.py`  | L1-72    |
+| `src/twat_cache/engines/base.py`       | L1-67    |
+| `src/twat_cache/__init__.py`           | L1-23    |
+| `src/twat_cache/engines/functools.py`  | L72-120  |
+| `src/twat_cache/engines/cachetools.py` | L1-63    |
 
 </details>
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me analyze the current implementation and propose changes to match your requirements. I'll break this down into steps:
 
 1. First, let's update the goals in TODO.md to match your requirements:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   ## Core Goals
@@ -202,23 +198,21 @@ _****_
   ## Implementation Tasks
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now, let's analyze the current implementation and propose changes to match our simplified requirements. The main issues I see are:
 
 1. Too much abstraction with the engine system
-2. Complex configuration handling
-3. Not enough direct passthrough to underlying cache implementations
+1. Complex configuration handling
+1. Not enough direct passthrough to underlying cache implementations
 
 Let me propose a simplified implementation for the decorators:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   #   "functools",
@@ -650,32 +644,30 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let me explain the key changes I've made to simplify the implementation:
 
 1. Removed the complex engine abstraction layer
-2. Simplified the caching decorators to directly use the underlying libraries
-3. Implemented seamless fallback to memory cache when preferred backends aren't available
-4. Removed unnecessary stats tracking and configuration complexity
-5. Made the code more maintainable by reducing abstraction layers
+1. Simplified the caching decorators to directly use the underlying libraries
+1. Implemented seamless fallback to memory cache when preferred backends aren't available
+1. Removed unnecessary stats tracking and configuration complexity
+1. Made the code more maintainable by reducing abstraction layers
 
 The main changes are:
 
 1. `mcache`: Now directly uses `functools.lru_cache` as it's the most efficient for memory caching
-2. `bcache`: Uses `diskcache` with fallback to memory cache
-3. `fcache`: Uses `joblib` for file-based caching with fallback to memory cache
-4. `ucache`: Simplified to select the best available backend
+1. `bcache`: Uses `diskcache` with fallback to memory cache
+1. `fcache`: Uses `joblib` for file-based caching with fallback to memory cache
+1. `ucache`: Simplified to select the best available backend
 
 Let's also update the tests to match this simpler implementation:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # dependencies = [
@@ -992,17 +984,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me fix the linter errors in the test file:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   #   "diskcache",
@@ -1053,35 +1043,37 @@ _****_
       call_count = 0
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I've added `# type: ignore` comments to the decorator lines since we know they're properly typed but mypy can't verify that. The remaining linter errors about missing stubs for pytest and twat_cache.decorators are expected and can be ignored.
 
 Let me summarize the key changes and improvements made:
 
 1. Simplified Core Functionality:
+
    - Removed complex engine abstraction layer
    - Direct use of underlying cache implementations
    - Simple fallback mechanism to memory cache
    - Minimal configuration through kwargs
 
-2. Improved Decorator Design:
+1. Improved Decorator Design:
+
    - `mcache`: Uses `functools.lru_cache` directly
    - `bcache`: Uses `diskcache` with memory fallback
    - `fcache`: Uses `joblib` with memory fallback
    - `ucache`: Smart backend selection with fallback
 
-3. Simplified Testing:
+1. Simplified Testing:
+
    - Focused on core functionality
    - Clear test cases for each decorator
    - Tests fallback behavior
    - Removed unnecessary complexity
 
-4. Improved Error Handling:
+1. Improved Error Handling:
+
    - Simple warning logs for fallbacks
    - Direct passthrough of errors from cache backends
    - No complex error wrapping
@@ -1090,9 +1082,9 @@ Wait, but let me do some additional critical reasoning:
 
 1. Should we add some basic validation for the cache directory paths? Yes, let me add that:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -1128,28 +1120,27 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 2. Should we add some basic stats tracking? No - we want to keep it simple and let users access the underlying cache objects directly if they need stats.
 
-3. Should we add more complex configuration options? No - the current simple kwargs are sufficient and make the API easy to use.
+1. Should we add more complex configuration options? No - the current simple kwargs are sufficient and make the API easy to use.
 
-4. Should we add more backends? No - we have the essential ones covered:
+1. Should we add more backends? No - we have the essential ones covered:
+
    - Memory caching with `functools.lru_cache`
    - Disk caching with `diskcache`
    - File-based caching with `joblib`
 
-5. Should we add async support? No - it would add complexity and most caching needs are synchronous. Users can wrap our decorators in async code if needed.
+1. Should we add async support? No - it would add complexity and most caching needs are synchronous. Users can wrap our decorators in async code if needed.
 
 Let me update the implementation tasks in TODO.md to reflect our simplified approach:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   
@@ -1240,17 +1231,15 @@ _****_
      - Keep configuration minimal
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me run the development commands to check our progress:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -1807,17 +1796,15 @@ ERROR tests/test_twat_cache.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 We have a syntax error in `utils.py` that needs to be fixed. Let me fix that:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
 + #!/usr/bin/env -S uv run
@@ -1944,19 +1931,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let me run the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -2426,19 +2409,15 @@ ERROR tests/test_twat_cache.py
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 We have an import error because we renamed `get_cache_path` to `get_cache_dir`. Let me fix that:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       # Create a stable string representation
@@ -2450,19 +2429,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let me run the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -3485,39 +3460,31 @@ Can't instantiate abstract class FunctoolsCacheEngine with...
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 We have several issues to fix:
 
 1. The engine abstraction layer is causing problems - we need to remove it since we want to keep things simple
-2. The configuration system is too complex - we need to simplify it
-3. The test suite is testing too many things - we need to focus on core functionality
+1. The configuration system is too complex - we need to simplify it
+1. The test suite is testing too many things - we need to focus on core functionality
 
 Let me fix these issues one by one. First, let's simplify the configuration:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
-
----
-
-_****_
-
-
+_\*\*\*\*_
 
 Let me try again with the config file:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   # this_file: src/twat_cache/config.py
@@ -3626,19 +3593,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let's remove the engine abstraction layer and simplify the decorators:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   import json
@@ -3689,21 +3652,15 @@ _****_
                   if result is not None:
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's update the tests to focus on core functionality:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
   import time
@@ -3831,21 +3788,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
-
-
+_\*\*\*\*_
 
 Now let's run the tests again:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; hatch run lint:fix; hatch test;
@@ -4721,20 +4672,20 @@ Can't instantiate abstract class FunctoolsCacheEngine with...
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see several issues that need to be addressed. Let me analyze them:
 
 1. Abstract Class Implementation Issues:
+
 - `FunctoolsCacheEngine`, `CacheBoxEngine`, and `CacheToolsEngine` are abstract classes missing required method implementations
 - Need to implement `_get_cached_value` and `_set_cached_value` for `FunctoolsCacheEngine`
 - Need to implement `get` and `set` for `CacheBoxEngine` and `CacheToolsEngine`
 
 2. Configuration Issues:
+
 - `CacheConfig` is missing several expected methods/attributes:
   - `validate()`
   - `use_sql`
@@ -4744,43 +4695,40 @@ I see several issues that need to be addressed. Let me analyze them:
   - `cache_dir`
 
 3. Caching Behavior Issues:
+
 - List arguments are not being handled properly (unhashable type errors)
 - Cache clearing and stats tracking are not working as expected
 - Keyword arguments are not being cached properly
 
 Let me start fixing these issues one by one. First, let's look at the current implementation:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/functools.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me check the base engine class:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/base.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 I see the issue. The `FunctoolsCacheEngine` is missing implementations of the abstract methods `_get_cached_value` and `_set_cached_value`. Let me fix that:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
           """
@@ -4826,47 +4774,39 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let me check the CacheConfig implementation:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/types.py
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Now let me check the config implementation:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/config.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see the issues. Let me fix the `CacheConfig` class to implement the required protocol:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       preferred_engine: str | None = None
@@ -4921,19 +4861,15 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now I need to update the `create_cache_config` function to handle the new parameters:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```diff
       preferred_engine: str | None = None,
@@ -4970,61 +4906,47 @@ _****_
   
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 Now let me check the implementation of the other cache engines:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 Read file: src/twat_cache/engines/cachebox.py
 
----
+______________________________________________________________________
 
-_****_
-
-
-
-
+_\*\*\*\*_
 
 I see the issue. The `CacheBoxEngine` is missing the required `get` and `set` methods. Let me fix that:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
+_\*\*\*\*_
 
----
-
-_****_
-
-
-
-
-
----
+______________________________________________________________________
 
 _**User**_
 
 1. Read @README.md — note that in the .venv you have the actual code of the 3rd party libs to consult!
 
-2. Read @LOG.md and @TODO.md
+1. Read @LOG.md and @TODO.md
 
-3. We do want to u@klepto.py @cachebox.py ebox @cac@cachetools.py h@diskcache.py skca@joblib.py b@aiocache.py ach@functools.py ctools as backends. 
+1. We do want to u@klepto.py @cachebox.py ebox @cac@cachetools.py h@diskcache.py skca@joblib.py b@aiocache.py ach@functools.py ctools as backends.
 
-4. Make an analysis of each existing backend (scan the @site-packages folder)
+1. Make an analysis of each existing backend (scan the @site-packages folder)
 
-4. Simplify each backend's API as is exposed in our package to match our new general API
+1. Simplify each backend's API as is exposed in our package to match our new general API
 
-6. Make sure that I can select the appropriate backend with the usache decorator explicitly AND that I can select the APPROPRIATE backends in our specialized decorators!
+1. Make sure that I can select the appropriate backend with the usache decorator explicitly AND that I can select the APPROPRIATE backends in our specialized decorators!
 
 Run often:
 
@@ -5034,15 +4956,15 @@ uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; tree -h -
 
 ADJUST @TODO.md and then continue implementing TODO.
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
 I'll help you analyze and simplify the backend implementations. Let me first check the installed packages in the virtual environment:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
 ```bash
 uv venv; source .venv/bin/activate; uv pip install -e .[all,dev,test]; tree -h -I '*_cache' -I __pycache__ .; tree -h -I '*.dist-info' -I 'mypy' -I 'mypyc' -I 'data' .venv
@@ -5104,66 +5026,64 @@ zsh: no matches found: .[all,dev,test]
 
 ```
 
----
+______________________________________________________________________
 
-_****_
-
-
+_\*\*\*\*_
 
 Let me analyze each backend:
 
 1. **functools.lru_cache** (built-in)
+
 - Pros: Always available, fast in-memory caching
 - Cons: Memory-only, no persistence
 - Our API: `mcache` decorator for memory-only caching
 
 2. **diskcache** (disk-based)
+
 - Pros: Persistent, SQLite-based, thread-safe
 - Cons: Slower than memory
 - Our API: `bcache` decorator for basic disk caching
 
 3. **joblib** (file-based)
+
 - Pros: Good for large arrays/scientific data
 - Cons: File system overhead
 - Our API: `fcache` decorator for file-based caching
 
 4. **klepto** (scientific)
+
 - Pros: Flexible key mappings, multiple backends
 - Cons: Complex API
 - Our API: Should be available via `ucache`
 
 5. **cachebox** (Rust-based)
+
 - Pros: High performance, Rust implementation
 - Cons: Requires Rust toolchain
 - Our API: Should be available via `ucache`
 
 6. **cachetools** (in-memory)
+
 - Pros: Multiple cache types (LRU, TTL, etc.)
 - Cons: Memory-only
 - Our API: Should be available via `ucache`
 
 7. **aiocache** (async)
+
 - Pros: Async support, multiple backends
 - Cons: Complexity of async
 - Our API: Should be available via `ucache`
 
 Let me update the TODO.md to reflect our analysis and plan:
 
----
+______________________________________________________________________
 
-_****_
+_\*\*\*\*_
 
+______________________________________________________________________
 
+_\*\*\*\*_
 
----
+______________________________________________________________________
 
-_****_
-
-
-
----
-
-
-
----
-
+______________________________________________________________________

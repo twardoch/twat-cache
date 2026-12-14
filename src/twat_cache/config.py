@@ -40,9 +40,9 @@ Environment Variables:
 
 Example:
     Basic configuration::
-    
+
         from twat_cache.config import create_cache_config
-        
+
         # Create config with specific settings
         config = create_cache_config(
             maxsize=1000,
@@ -50,13 +50,13 @@ Example:
             policy="lru",
             compress=True
         )
-    
+
     Environment-based configuration::
-    
+
         import os
         os.environ["TWAT_CACHE_MAXSIZE"] = "500"
         os.environ["TWAT_CACHE_TTL"] = "300"
-        
+
         config = get_cache_config_from_env()
 
 Note:
@@ -77,10 +77,10 @@ CacheType = str | None
 
 class CacheConfig(BaseModel):
     """Cache configuration settings.
-    
+
     A Pydantic model that validates and manages all cache-related configuration.
     This class ensures type safety and provides sensible defaults for all settings.
-    
+
     Attributes:
         maxsize: Maximum number of items to store in cache. None means unlimited.
         folder_name: Name of the folder for disk/file-based caches. Auto-generated if None.
@@ -91,7 +91,7 @@ class CacheConfig(BaseModel):
         cache_dir: Deprecated. Use folder_name instead. Kept for backward compatibility.
         compress: Whether to compress cached values (for file/disk backends).
         secure: Whether to use secure key generation (handles more types but slower).
-    
+
     Example:
         >>> config = CacheConfig(maxsize=100, ttl=3600, policy="lfu")
         >>> print(config.maxsize)
@@ -169,7 +169,7 @@ class CacheConfig(BaseModel):
             # "use_sql": self.use_sql, # REMOVED
             "compress": self.compress,
             "secure": self.secure,
-            "cache_dir": self.cache_dir, # For backward compatibility
+            "cache_dir": self.cache_dir,  # For backward compatibility
         }
         # Removed Redis fields from dict
         return data

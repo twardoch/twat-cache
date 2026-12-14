@@ -68,8 +68,8 @@ pip install aiocache  # Async support
 You may need Visual C++ build tools:
 
 1. Download [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/)
-2. Install "Desktop development with C++"
-3. Retry installation
+1. Install "Desktop development with C++"
+1. Retry installation
 
 ## Usage Questions
 
@@ -323,7 +323,7 @@ Please report bugs on our [GitHub Issues](https://github.com/twat-framework/twat
 
 Yes! Check our [GitHub Sponsors](https://github.com/sponsors/twat-framework) page for sponsorship options.
 
----
+______________________________________________________________________
 
 Still have questions? Feel free to:
 

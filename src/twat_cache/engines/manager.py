@@ -31,6 +31,7 @@ E = TypeVar("E", bound=BaseCacheEngine[Any, Any])
 # Try to import optional backends
 try:
     from .aiocache import AioCacheEngine
+
     HAS_AIOCACHE = True
 except ImportError:
     HAS_AIOCACHE = False
@@ -38,6 +39,7 @@ except ImportError:
 
 try:
     from .cachetools import CacheToolsEngine
+
     HAS_CACHETOOLS = True
 except ImportError:
     HAS_CACHETOOLS = False
@@ -45,6 +47,7 @@ except ImportError:
 
 try:
     from .cachebox import CacheBoxEngine
+
     HAS_CACHEBOX = True
 except ImportError:
     HAS_CACHEBOX = False
@@ -52,6 +55,7 @@ except ImportError:
 
 try:
     from .diskcache import DiskCacheEngine
+
     HAS_DISKCACHE = True
 except ImportError:
     HAS_DISKCACHE = False
@@ -59,6 +63,7 @@ except ImportError:
 
 try:
     from .klepto import KleptoEngine
+
     HAS_KLEPTO = True
 except ImportError:
     HAS_KLEPTO = False
@@ -66,6 +71,7 @@ except ImportError:
 
 try:
     from .joblib import JoblibEngine
+
     HAS_JOBLIB = True
 except ImportError:
     HAS_JOBLIB = False
@@ -73,6 +79,7 @@ except ImportError:
 
 try:
     from .redis import RedisCacheEngine
+
     HAS_REDIS = True
 except ImportError:
     HAS_REDIS = False

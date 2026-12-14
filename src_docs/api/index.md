@@ -15,14 +15,14 @@ This section provides detailed API documentation for all TWAT-Cache modules, cla
 The main caching decorators that form the public API.
 
 ::: twat_cache.decorators
-    options:
-        show_source: false
-        members:
-            - ucache
-            - mcache
-            - bcache
-            - fcache
-            - acache
+options:
+show_source: false
+members:
+\- ucache
+\- mcache
+\- bcache
+\- fcache
+\- acache
 
 **Quick Reference:**
 
@@ -37,12 +37,12 @@ The main caching decorators that form the public API.
 Configuration system for cache behavior.
 
 ::: twat_cache.config
-    options:
-        show_source: false
-        members:
-            - CacheConfig
-            - create_cache_config
-            - get_cache_config_from_env
+options:
+show_source: false
+members:
+\- CacheConfig
+\- create_cache_config
+\- get_cache_config_from_env
 
 **Key Classes:**
 
@@ -54,11 +54,11 @@ Configuration system for cache behavior.
 Advanced context managers for cache lifecycle.
 
 ::: twat_cache.context
-    options:
-        show_source: false
-        members:
-            - CacheContext
-            - engine_context
+options:
+show_source: false
+members:
+\- CacheContext
+\- engine_context
 
 **Context Managers:**
 
@@ -70,14 +70,14 @@ Advanced context managers for cache lifecycle.
 Global cache registry and management utilities.
 
 ::: twat_cache.cache
-    options:
-        show_source: false
-        members:
-            - CacheStats
-            - register_cache
-            - list_caches
-            - clear_all_caches
-            - get_all_stats
+options:
+show_source: false
+members:
+\- CacheStats
+\- register_cache
+\- list_caches
+\- clear_all_caches
+\- get_all_stats
 
 ## Engine System
 
@@ -86,35 +86,35 @@ Global cache registry and management utilities.
 Abstract base classes and protocols for cache engines.
 
 ::: twat_cache.engines.base
-    options:
-        show_source: false
-        members:
-            - BaseCacheEngine
-            - CacheEngineProtocol
+options:
+show_source: false
+members:
+\- BaseCacheEngine
+\- CacheEngineProtocol
 
 ### Engine Manager
 
 Engine registration and selection system.
 
 ::: twat_cache.engines.manager
-    options:
-        show_source: false
-        members:
-            - CacheEngineManager
-            - register_engine
-            - list_engines
+options:
+show_source: false
+members:
+\- CacheEngineManager
+\- register_engine
+\- list_engines
 
 ### Available Engines
 
-| Engine | Module | Description | Optional |
-|--------|--------|-------------|----------|
-| FuncTools | `twat_cache.engines.functools_engine` | Built-in Python LRU cache | No |
-| CacheTools | `twat_cache.engines.cachetools` | Advanced memory caching | No |
-| CacheBox | `twat_cache.engines.cachebox` | High-performance Rust backend | Yes |
-| DiskCache | `twat_cache.engines.diskcache` | SQLite-based disk storage | No |
-| Joblib | `twat_cache.engines.joblib` | File caching for arrays | No |
-| AioCache | `twat_cache.engines.aiocache` | Async caching support | Yes |
-| Klepto | `twat_cache.engines.klepto` | Scientific computing cache | Yes |
+| Engine     | Module                                | Description                   | Optional |
+| ---------- | ------------------------------------- | ----------------------------- | -------- |
+| FuncTools  | `twat_cache.engines.functools_engine` | Built-in Python LRU cache     | No       |
+| CacheTools | `twat_cache.engines.cachetools`       | Advanced memory caching       | No       |
+| CacheBox   | `twat_cache.engines.cachebox`         | High-performance Rust backend | Yes      |
+| DiskCache  | `twat_cache.engines.diskcache`        | SQLite-based disk storage     | No       |
+| Joblib     | `twat_cache.engines.joblib`           | File caching for arrays       | No       |
+| AioCache   | `twat_cache.engines.aiocache`         | Async caching support         | Yes      |
+| Klepto     | `twat_cache.engines.klepto`           | Scientific computing cache    | Yes      |
 
 ## Type System
 
@@ -123,16 +123,16 @@ Engine registration and selection system.
 Core type definitions and protocols.
 
 ::: twat_cache.type_defs
-    options:
-        show_source: false
-        members:
-            - CacheKey
-            - CacheValue
-            - CacheDecorator
-            - AsyncCacheDecorator
-            - P
-            - R
-            - AsyncR
+options:
+show_source: false
+members:
+\- CacheKey
+\- CacheValue
+\- CacheDecorator
+\- AsyncCacheDecorator
+\- P
+\- R
+\- AsyncR
 
 **Type Variables:**
 
@@ -147,37 +147,37 @@ Core type definitions and protocols.
 Custom exceptions for error handling.
 
 ::: twat_cache.exceptions
-    options:
-        show_source: false
-        members:
-            - CacheError
-            - ConfigError
-            - EngineError
-            - KeyError
+options:
+show_source: false
+members:
+\- CacheError
+\- ConfigError
+\- EngineError
+\- KeyError
 
 ### Logging
 
 Logging configuration and utilities.
 
 ::: twat_cache.logging
-    options:
-        show_source: false
-        members:
-            - logger
-            - configure_logging
-            - set_log_level
+options:
+show_source: false
+members:
+\- logger
+\- configure_logging
+\- set_log_level
 
 ### Path Utilities
 
 Cache directory and file management.
 
 ::: twat_cache.paths
-    options:
-        show_source: false
-        members:
-            - get_cache_dir
-            - ensure_cache_dir
-            - clear_cache_dir
+options:
+show_source: false
+members:
+\- get_cache_dir
+\- ensure_cache_dir
+\- clear_cache_dir
 
 ## Public API Summary
 

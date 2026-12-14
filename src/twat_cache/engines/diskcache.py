@@ -87,7 +87,9 @@ class DiskCacheEngine(BaseCacheEngine[P, R]):
             # eviction.  The default 1 GB limit is fine for typical use-cases.
 
             self._disk_cache = Cache(**cache_kwargs)
-            logger.debug(f"CACHE_KWARGS: {cache_kwargs} SIZE_LIMIT: {getattr(self._disk_cache, 'size_limit', 'N/A')}")
+            logger.debug(
+                f"CACHE_KWARGS: {cache_kwargs} SIZE_LIMIT: {getattr(self._disk_cache, 'size_limit', 'N/A')}"
+            )
 
             logger.debug(f"Initialized DiskCache at {self._cache_path}")
         except Exception as e:
@@ -118,14 +120,16 @@ class DiskCacheEngine(BaseCacheEngine[P, R]):
             if cached_value is not None:
                 self._hits += 1
                 logger.trace(f"Cache hit for key {key}")
-                return cast(R, cached_value) # Value is directly the stored object
+                return cast(R, cached_value)  # Value is directly the stored object
             else:
                 self._misses += 1
-                logger.trace(f"Cache miss for key {key} (not found or expired by diskcache)")
+                logger.trace(
+                    f"Cache miss for key {key} (not found or expired by diskcache)"
+                )
                 return None
         except Exception as e:
             logger.exception("Error getting from DiskCache")
-            self._misses += 1 # Count as miss on error
+            self._misses += 1  # Count as miss on error
             return None
 
     def _set_cached_value(self, key: CacheKey, value: R) -> None:
@@ -147,7 +151,7 @@ class DiskCacheEngine(BaseCacheEngine[P, R]):
             except Exception:
                 # Fallback if volume() not available or other issue
                 # This is not ideal as it won't reflect true size.
-                pass # Avoid incrementing self._size without better logic
+                pass  # Avoid incrementing self._size without better logic
             logger.trace(f"Stored value for key {key}")
         except Exception as e:
             logger.exception("Error setting to DiskCache")
@@ -157,6 +161,7 @@ class DiskCacheEngine(BaseCacheEngine[P, R]):
         """
         Decorate a function to cache its results using DiskCache.
         """
+
         @wraps(func)
         def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
             key = self._make_key(func, args, kwargs)
@@ -170,6 +175,7 @@ class DiskCacheEngine(BaseCacheEngine[P, R]):
             result = func(*args, **kwargs)
             self._set_cached_value(key, result)
             return result
+
         return wrapper
 
     def clear(self) -> None:
