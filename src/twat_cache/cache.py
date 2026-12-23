@@ -24,12 +24,53 @@ def _identity(func: Callable[..., Any]) -> str:
     return f"{module}:{func.__qualname__}"
 
 
+def _is_async(func: Callable[..., Any]) -> bool:
+    """True for coroutine functions and objects with an ``async def __call__``."""
+    return inspect.iscoroutinefunction(func) or inspect.iscoroutinefunction(
+        type(func).__call__
+    )
+
+
+def _reject_awaitable(value: object) -> None:
+    """A sync function that returns an awaitable would cache a single-use object."""
+    if not inspect.isawaitable(value):
+        return
+    if inspect.iscoroutine(value):
+        value.close()
+    raise TypeError(
+        "ucache got an awaitable from a function that does not look async; put "
+        "@ucache directly on the async def, or mark the function with "
+        "inspect.markcoroutinefunction"
+    )
+
+
+def _disk_store(
+    func: Callable[..., Any],
+    folder: Path | None,
+    ttl: float | None,
+    key: Callable[..., Hashable] | None,
+) -> DiskStore:
+    """A disk store, only for functions whose identity survives a restart."""
+    name = getattr(func, "__qualname__", None)
+    if name is None:
+        raise TypeError(
+            f"disk=True needs a function or method, not {type(func).__name__}: "
+            "it has no qualified name to key on"
+        )
+    if "<lambda>" in name:
+        raise TypeError("disk=True cannot tell lambdas apart; use a def")
+    owner = getattr(inspect.unwrap(func), "__self__", None)
+    if inspect.ismodule(owner):  # builtins such as len
+        owner = None
+    return DiskStore(_identity(func), folder, ttl, key, owner)
+
+
 def _wrap(func: Callable[..., Any], store: Store) -> Callable[..., Any]:
     if inspect.isgeneratorfunction(func) or inspect.isasyncgenfunction(func):
         raise TypeError("ucache cannot cache generators: they can be read only once")
 
     wrapper: Any
-    if inspect.iscoroutinefunction(func):
+    if _is_async(func):
 
         async def async_wrapper(*args: Any, **kwargs: Any) -> Any:
             key = store.make_key(args, kwargs)
@@ -47,6 +88,7 @@ def _wrap(func: Callable[..., Any], store: Store) -> Callable[..., Any]:
             value = store.lookup(key)
             if value is MISS:
                 value = func(*args, **kwargs)
+                _reject_awaitable(value)
                 store.save(key, value)
             return value
 
@@ -105,7 +147,7 @@ def ucache(
 
     def decorate(target: Callable[..., Any]) -> Callable[..., Any]:
         store: Store = (
-            DiskStore(_identity(target), path, ttl, key)
+            _disk_store(target, path, ttl, key)
             if disk
             else MemoryStore(maxsize or DEFAULT_MAXSIZE, ttl, key)
         )

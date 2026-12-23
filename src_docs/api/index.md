@@ -19,6 +19,10 @@ Use bare or with arguments, on functions, methods and coroutines. The wrapper ha
 - `folder`: needs `disk=True`.
 - `key`: builds the key from the call's arguments.
 
+`TypeError`: generators; with `disk=True`, lambdas and callables without a
+qualified name; calls that return an awaitable from a function that does not look
+async.
+
 ## `clear_cache(folder: str | Path | None = None) -> None`
 
 `None` empties every cache made in this process (for disk caches, the entries of

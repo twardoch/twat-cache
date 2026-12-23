@@ -2,7 +2,10 @@
 """Behaviour of the ``ucache`` decorator."""
 
 import asyncio
+import functools
+import gc
 import inspect
+import math
 import threading
 import time
 from collections.abc import Callable
@@ -306,3 +309,114 @@ def test_ucache_when_defined_in_a_script_then_disk_key_uses_the_file() -> None:
     assert cached() == 1
     keys = list(open_disk(get_cache_dir()))
     assert __file__.encode() in keys[0]
+
+
+class Named:
+    """Picklable object whose bound method result depends on ``self``."""
+
+    def __init__(self, name: str) -> None:
+        self.name = name
+
+    def get(self) -> str:
+        return self.name
+
+
+@pytest.mark.parametrize("key", [None, lambda: "same"], ids=["args", "custom-key"])
+def test_ucache_when_bound_methods_of_two_objects_then_no_collision(
+    key: Callable[..., str] | None,
+) -> None:
+    first = ucache(disk=True, key=key)(Named("p").get)
+    second = ucache(disk=True, key=key)(Named("q").get)
+    assert (first(), second()) == ("p", "q")
+    assert ucache(disk=True, key=key)(Named("p").get)() == "p"
+
+
+def test_ucache_when_lambda_on_disk_then_type_error() -> None:
+    with pytest.raises(TypeError, match="lambda"):
+        ucache(disk=True)(lambda: "A")
+    assert ucache(lambda: "B")() == "B"
+
+
+@both
+def test_ucache_when_result_is_nan_then_nan_comes_back(disk: bool) -> None:
+    @ucache(disk=disk)
+    def undefined() -> float:
+        return float("nan")
+
+    undefined()
+    again = undefined()
+    assert isinstance(again, float) and math.isnan(again)
+    assert undefined.cache_info().hits == 1
+
+
+def test_clear_cache_when_function_was_collected_then_its_entries_go() -> None:
+    calls: list[Any] = []
+    counting(calls, disk=True)(1)
+    gc.collect()
+    clear_cache()
+    counting(calls, disk=True)(1)
+    assert len(calls) == 2
+
+
+@pytest.mark.parametrize("clear", ["every cache", "one function"])
+def test_clear_when_cache_dir_changed_then_earlier_folder_is_emptied(
+    tmp_path: Path, clear: str
+) -> None:
+    calls: list[Any] = []
+    double = counting(calls, disk=True)
+    set_cache_dir(tmp_path / "old")
+    double(1)
+    set_cache_dir(tmp_path / "new")
+    clear_cache() if clear == "every cache" else double.cache_clear()
+    set_cache_dir(tmp_path / "old")
+    double(1)
+    assert len(calls) == 2
+
+
+async def test_ucache_when_object_has_async_call_then_caches_awaited_value() -> None:
+    calls: list[int] = []
+
+    class Fetch:
+        async def __call__(self, x: int) -> int:
+            calls.append(x)
+            return x + 1
+
+    fetch = ucache(Fetch())
+    assert (await fetch(1), await fetch(1), calls) == (2, 2, [1])
+
+
+async def test_ucache_when_decorator_hides_async_def_then_type_error() -> None:
+    def passthrough(func: Callable[..., Any]) -> Callable[..., Any]:
+        @functools.wraps(func)
+        def inner(*args: Any) -> Any:
+            return func(*args)
+
+        return inner
+
+    async def fetch() -> int:
+        return 1
+
+    cached = ucache(passthrough(fetch))
+    for _ in range(2):
+        with pytest.raises(TypeError, match="markcoroutinefunction"):
+            cached()
+    marked = ucache(inspect.markcoroutinefunction(passthrough(fetch)))
+    assert (await marked(), await marked()) == (1, 1)
+
+
+def test_ucache_when_sync_decorator_runs_async_def_then_stays_sync() -> None:
+    async def fetch() -> int:
+        return 1
+
+    @functools.wraps(fetch)
+    def run() -> int:
+        return asyncio.run(fetch())
+
+    cached = ucache(run)
+    assert (cached(), cached()) == (1, 1)
+
+
+def test_ucache_when_partial_on_disk_then_type_error() -> None:
+    with pytest.raises(TypeError, match="partial"):
+        ucache(disk=True)(functools.partial(int, "2"))
+    assert ucache(functools.partial(int, "2"))() == 2

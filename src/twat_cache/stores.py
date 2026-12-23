@@ -29,6 +29,8 @@ class CacheInfo(NamedTuple):
 _stores: "weakref.WeakSet[Store]" = weakref.WeakSet()
 _disks: dict[Path, diskcache.Cache] = {}
 _disks_lock = threading.Lock()
+# (folder, identity) of every disk entry written by this process.
+_written: set[tuple[Path, str]] = set()
 
 
 def open_disk(folder: Path) -> diskcache.Cache:
@@ -40,12 +42,18 @@ def open_disk(folder: Path) -> diskcache.Cache:
         return _disks[folder]
 
 
+def _evict(folder: Path, identity: str) -> None:
+    if (folder / "cache.db").exists():  # never create a cache just to clear it
+        open_disk(folder).evict(identity)
+
+
 def _pickled(value: object) -> bytes:
     try:
         return pickle.dumps(value, protocol=5)
     except (pickle.PicklingError, TypeError, AttributeError) as error:
         raise TypeError(
-            f"cannot build a cache key from these arguments ({error}); pass key="
+            "cannot build a cache key from these arguments or the bound object "
+            f"({error}); pass key= or make them picklable"
         ) from error
 
 
@@ -135,9 +143,12 @@ class DiskStore(Store):
         folder: Path | None,
         ttl: float | None,
         key: Callable[..., Hashable] | None,
+        owner: object = None,
     ) -> None:
         super().__init__(key)
         self.identity = identity
+        # The object a bound method belongs to; its state is part of the key.
+        self.owner = owner
         self.folder = folder
         self.ttl = ttl
 
@@ -148,17 +159,28 @@ class DiskStore(Store):
 
     def make_key(self, args: tuple[Any, ...], kwargs: dict[str, Any]) -> Hashable:
         if self.custom_key:
-            return _pickled((self.identity, self.custom_key(*args, **kwargs)))
-        return _pickled((self.identity, args, sorted(kwargs.items())))
+            parts: tuple[Any, ...] = (self.custom_key(*args, **kwargs),)
+        else:
+            parts = (args, sorted(kwargs.items()))
+        return _pickled((self.identity, self.owner, *parts))
 
     def save(self, key: Hashable, value: Any) -> None:
-        self.disk.set(key, value, expire=self.ttl, tag=self.identity)
+        folder = (self.folder or get_cache_dir()).resolve()
+        # Wrapped in a tuple: SQLite would store a bare NaN as NULL.
+        open_disk(folder).set(key, (value,), expire=self.ttl, tag=self.identity)
+        with _disks_lock:
+            _written.add((folder, self.identity))
 
     def _get(self, key: Hashable) -> Any:
-        return self.disk.get(key, default=MISS)
+        stored = self.disk.get(key, default=MISS)
+        return MISS if stored is MISS else stored[0]
 
     def _clear(self) -> None:
-        self.disk.evict(self.identity)
+        with _disks_lock:
+            folders = {f for f, identity in _written if identity == self.identity}
+        folders.add((self.folder or get_cache_dir()).resolve())
+        for folder in folders:
+            _evict(folder, self.identity)
 
 
 def clear_cache(folder: str | Path | None = None) -> None:
@@ -166,6 +188,10 @@ def clear_cache(folder: str | Path | None = None) -> None:
     if folder is None:
         for store in list(_stores):
             store.clear()
+        with _disks_lock:
+            written = list(_written)
+        for entry in written:  # includes functions already garbage-collected
+            _evict(*entry)
         return
     path = Path(folder).expanduser()
     if (path / "cache.db").exists():  # never create a cache just to clear it

@@ -45,8 +45,13 @@ square.cache_clear()
 - Lists, dicts and other unhashable arguments are keyed on their pickled
   contents. Arguments that cannot be pickled raise `TypeError`: pass `key=`.
 - Disk entries are keyed on the function's module and qualified name plus the
-  arguments. Two closures made by one factory share that name: give them
-  separate folders or a `key`.
+  arguments, plus `self` or `cls` for a bound method. Two closures made by one
+  factory share that name: give them separate folders or a `key`.
+- `disk=True` rejects lambdas, `functools.partial` objects and other callables
+  without a qualified name (`TypeError`).
+- A function that returns a coroutine without looking async, such as an
+  `async def` behind a plain decorator, raises `TypeError`: put `@ucache` directly
+  on the `async def`, or use `inspect.markcoroutinefunction`.
 - Disk arguments and results must be picklable. Methods pickle `self`; use `key=`
   to leave it out. Disk reads and writes are blocking, also in async functions.
 - The memory cache is thread-safe. Concurrent first calls may each run the
@@ -64,7 +69,7 @@ from twat_cache import clear_cache, get_cache_dir, set_cache_dir
 
 set_cache_dir("/tmp/my-cache")
 get_cache_dir()
-clear_cache()                    # every cache made in this process
+clear_cache()                    # all this process cached, in any folder
 clear_cache("/tmp/my-cache")     # one disk folder
 ```
 
