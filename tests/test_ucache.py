@@ -267,9 +267,9 @@ def test_get_cache_dir_when_env_set_then_it_wins_over_platform_default(
     cache_dir: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     assert get_cache_dir() == cache_dir
+    monkeypatch.setattr("twat_cache.paths.user_cache_dir", lambda app: cache_dir / app)
     monkeypatch.delenv("TWAT_CACHE_DIR")
-    assert get_cache_dir().name == "cache"
-    assert "twat" in str(get_cache_dir())
+    assert get_cache_dir() == cache_dir / "twat" / "cache"
 
 
 def test_set_cache_dir_when_called_after_decoration_then_disk_uses_it(

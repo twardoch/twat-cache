@@ -82,13 +82,14 @@ clear_cache("/tmp/my-cache")     # one disk folder
 
 ```bash
 twat-cache version
-twat-cache info                  # folder, entry count, size in bytes
+twat-cache info --folder 2024_01 # folder, entry count, size in bytes
 twat-cache clear                 # empty the default disk cache
 twat-cache clear --folder PATH
+twat-cache clear --help          # show help without clearing anything
 ```
 
-Each verb also has its own script: `twat-cache-version`, `twat-cache-info`,
-`twat-cache-clear`.
+Use `--folder` in full. Unknown options stop the command before it runs.
+You can also use `twat cache`, `twat-cache-version`, `twat-cache-info` or `twat-cache-clear`.
 
 ## Upgrading from 2.x
 

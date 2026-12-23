@@ -20,8 +20,8 @@ classifiers = [
 dependencies = [
   "cachetools>=5.5.0",
   "diskcache>=5.6.3",
-  "fire>=0.7.0",
   "platformdirs>=4.3.0",
+  "twat>=3.0.0",
 ]
 
 [[project.authors]]
@@ -83,5 +83,5 @@ disallow_untyped_defs = true
 warn_unused_ignores = true
 
 [[tool.mypy.overrides]]
-module = ["fire", "diskcache"]
+module = ["diskcache"]
 ignore_missing_imports = true

@@ -1,14 +1,13 @@
 # this_file: src/twat_cache/__main__.py
 """The ``twat-cache`` command line: ``version``, ``info`` and ``clear``."""
 
+from functools import partial
 from pathlib import Path
-from typing import Any
 
-import fire
+from twat.common.cli import run_cli
 
-from twat_cache.__version__ import __version__
-from twat_cache.paths import get_cache_dir
-from twat_cache.stores import clear_cache, open_disk
+from twat_cache import __version__, clear_cache, get_cache_dir
+from twat_cache.stores import open_disk
 
 
 def version() -> str:
@@ -16,7 +15,7 @@ def version() -> str:
     return __version__
 
 
-def info(folder: str | None = None) -> dict[str, Any]:
+def info(folder: str | None = None) -> dict[str, str | int]:
     """Show a disk cache directory, its entry count and its size."""
     path = Path(folder).expanduser() if folder else get_cache_dir()
     entries = size = 0
@@ -34,19 +33,12 @@ def clear(folder: str | None = None) -> str:
 
 
 def main() -> None:
-    fire.Fire({"version": version, "info": info, "clear": clear}, name="twat-cache")
+    run_cli({"version": version, "info": info, "clear": clear}, name="twat-cache")
 
 
-def version_cli() -> None:
-    fire.Fire(version, name="twat-cache-version")
-
-
-def info_cli() -> None:
-    fire.Fire(info, name="twat-cache-info")
-
-
-def clear_cli() -> None:
-    fire.Fire(clear, name="twat-cache-clear")
+version_cli = partial(run_cli, version, name="twat-cache-version")
+info_cli = partial(run_cli, info, name="twat-cache-info")
+clear_cli = partial(run_cli, clear, name="twat-cache-clear")
 
 
 if __name__ == "__main__":
