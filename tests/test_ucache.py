@@ -331,6 +331,15 @@ def test_ucache_when_bound_methods_of_two_objects_then_no_collision(
     assert ucache(disk=True, key=key)(Named("p").get)() == "p"
 
 
+def test_ucache_when_bound_object_is_unpicklable_then_explains_class_body_key() -> None:
+    class Local(Named):
+        pass
+
+    cached = ucache(disk=True, key=lambda: "same")(Local("p").get)
+    with pytest.raises(TypeError, match=r"class body.*key="):
+        cached()
+
+
 def test_ucache_when_lambda_on_disk_then_type_error() -> None:
     with pytest.raises(TypeError, match="lambda"):
         ucache(disk=True)(lambda: "A")
@@ -383,6 +392,17 @@ async def test_ucache_when_object_has_async_call_then_caches_awaited_value() -> 
 
     fetch = ucache(Fetch())
     assert (await fetch(1), await fetch(1), calls) == (2, 2, [1])
+
+
+async def test_ucache_when_sync_function_returns_future_then_reuses_it() -> None:
+    @ucache
+    def fetch() -> asyncio.Future[int]:
+        return asyncio.get_running_loop().create_future()
+
+    future = fetch()
+    future.set_result(42)
+    assert fetch() is future
+    assert await fetch() == 42
 
 
 async def test_ucache_when_decorator_hides_async_def_then_type_error() -> None:

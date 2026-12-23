@@ -32,13 +32,12 @@ def _is_async(func: Callable[..., Any]) -> bool:
 
 
 def _reject_awaitable(value: object) -> None:
-    """A sync function that returns an awaitable would cache a single-use object."""
-    if not inspect.isawaitable(value):
+    """A cached coroutine cannot be awaited twice."""
+    if not inspect.iscoroutine(value):
         return
-    if inspect.iscoroutine(value):
-        value.close()
+    value.close()
     raise TypeError(
-        "ucache got an awaitable from a function that does not look async; put "
+        "ucache got a coroutine from a function that does not look async; put "
         "@ucache directly on the async def, or mark the function with "
         "inspect.markcoroutinefunction"
     )

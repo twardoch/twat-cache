@@ -52,8 +52,13 @@ square.cache_clear()
 - A function that returns a coroutine without looking async, such as an
   `async def` behind a plain decorator, raises `TypeError`: put `@ucache` directly
   on the `async def`, or use `inspect.markcoroutinefunction`.
-- Disk arguments and results must be picklable. Methods pickle `self`; use `key=`
-  to leave it out. Disk reads and writes are blocking, also in async functions.
+- Disk keys and results must be picklable. To omit `self`, decorate the method
+  in the class body and use `key=` to ignore `self`. If you decorate an already
+  bound method, the disk key always includes the bound object, even with `key=`.
+- Equal arguments can produce different pickles, for example sets of strings
+  in processes with different hash seeds. A disk cache miss then recomputes
+  the result. This costs time but never affects correctness.
+- Disk reads and writes are blocking, also in async functions.
 - The memory cache is thread-safe. Concurrent first calls may each run the
   function.
 - Generators are rejected: they can be read only once.

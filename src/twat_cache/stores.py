@@ -1,7 +1,7 @@
 # this_file: src/twat_cache/stores.py
 """The two cache backends behind ``ucache``: memory (cachetools) and disk (diskcache)."""
 
-import pickle
+import pickle  # nosec B403  # Only dumps cache keys.
 import threading
 import weakref
 from collections.abc import Callable, Hashable
@@ -47,14 +47,16 @@ def _evict(folder: Path, identity: str) -> None:
         open_disk(folder).evict(identity)
 
 
-def _pickled(value: object) -> bytes:
+def _pickled(value: object, *, bound: bool = False) -> bytes:
     try:
         return pickle.dumps(value, protocol=5)
     except (pickle.PicklingError, TypeError, AttributeError) as error:
-        raise TypeError(
-            "cannot build a cache key from these arguments or the bound object "
-            f"({error}); pass key= or make them picklable"
-        ) from error
+        advice = (
+            "decorate the method in the class body and use key= to omit self"
+            if bound
+            else "pass key= or make the arguments picklable"
+        )
+        raise TypeError(f"cannot build a cache key ({error}); {advice}") from error
 
 
 class Store:
@@ -162,7 +164,9 @@ class DiskStore(Store):
             parts: tuple[Any, ...] = (self.custom_key(*args, **kwargs),)
         else:
             parts = (args, sorted(kwargs.items()))
-        return _pickled((self.identity, self.owner, *parts))
+        return _pickled(
+            (self.identity, self.owner, *parts), bound=self.owner is not None
+        )
 
     def save(self, key: Hashable, value: Any) -> None:
         folder = (self.folder or get_cache_dir()).resolve()
