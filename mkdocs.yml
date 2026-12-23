@@ -1,10 +1,10 @@
 # this_file: mkdocs.yml
 site_name: TWAT-Cache Documentation
-site_description: Advanced Python caching library with multiple backends
+site_description: One caching decorator for memory and disk
 site_author: TWAT Framework Team
-site_url: https://github.com/twat-framework/twat-cache
-repo_name: twat-framework/twat-cache
-repo_url: https://github.com/twat-framework/twat-cache
+site_url: https://github.com/twardoch/twat-cache
+repo_name: twardoch/twat-cache
+repo_url: https://github.com/twardoch/twat-cache
 edit_uri: edit/main/src_docs/
 # Build directories
 docs_dir: src_docs
@@ -134,7 +134,7 @@ extra:
     default: stable
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/twat-framework/twat-cache
+      link: https://github.com/twardoch/twat-cache
     - icon: fontawesome/brands/python
       link: https://pypi.org/project/twat-cache/
   analytics:
@@ -146,44 +146,11 @@ extra:
       We use cookies to recognize your repeated visits and preferences, as well as to measure the effectiveness of our documentation and whether users find what they're searching for. With your consent, you're helping us to make our documentation better.
 # Navigation
 nav:
-  - Home:
-      - index.md
-      - getting-started.md
-      - changelog.md
-  - User Guide:
-      - user-guide/index.md
-      - user-guide/installation.md
-      - user-guide/quickstart.md
-      - user-guide/decorators.md
-      - user-guide/configuration.md
-      - user-guide/context-management.md
-      - user-guide/caching-strategies.md
-      - user-guide/engines.md
-      - user-guide/advanced-usage.md
-  - API Reference:
-      - api/index.md
-      - api/decorators.md
-      - api/config.md
-      - api/context.md
-      - api/cache.md
-      - api/engines.md
-      - api/exceptions.md
-      - api/utils.md
-  - Developer Guide:
-      - dev-guide/index.md
-      - dev-guide/contributing.md
-      - dev-guide/development-setup.md
-      - dev-guide/testing.md
-      - dev-guide/build-release.md
-      - dev-guide/architecture.md
-  - Examples:
-      - examples/index.md
-      - examples/basic-usage.md
-      - examples/async-caching.md
-      - examples/disk-caching.md
-      - examples/context-managers.md
-      - examples/custom-engines.md
+  - Home: index.md
+  - Getting started: getting-started.md
+  - API: api/index.md
   - FAQ: faq.md
+  - Changelog: changelog.md
 # Watch for changes
 watch:
   - src/twat_cache

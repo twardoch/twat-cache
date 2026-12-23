@@ -314,3 +314,13 @@ Thumbs.db
 # Project specific
 __version__.py
 _private
+
+# Agent and tool debris
+.specstory/
+.cursor*
+.sisyphus/
+.omc/
+CLEANUP.txt
+REPO_CONTENT.txt
+llms.txt
+*.log
