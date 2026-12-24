@@ -1,4 +1,7 @@
-<!-- this_file: TODO.md -->
+---
+this_file: TODO.md
+---
+
 # TODO
 
 No open items.
